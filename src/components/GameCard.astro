@@ -1,0 +1,113 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import { getCover } from '../lib/covers';
+import { gamePath, statusLabel, type Game } from '../lib/games';
+
+interface Props {
+  game: Game;
+  heading?: 'h2' | 'h3';
+  /** Load the cover eagerly (only for the first card above the fold). */
+  eager?: boolean;
+}
+
+const { game, heading = 'h3', eager = false } = Astro.props;
+const d = game.data;
+const cover = getCover(d.coverKey);
+const Heading = heading;
+const host = new URL(d.url).host;
+
+const searchText = [d.name, d.tagline, ...d.genres, ...d.tags].join(' ').toLocaleLowerCase('en');
+const genreText = d.genres.join('|').toLocaleLowerCase('en');
+---
+
+<article
+  class="group flex h-full flex-col overflow-hidden rounded-card border border-line bg-raised"
+  data-game-card
+  data-id={game.id}
+  data-title={d.name.toLocaleLowerCase('en')}
+  data-genres={genreText}
+  data-search={searchText}
+  data-released={d.releasedOn}
+  data-updated={d.updatedOn}
+  data-order={String(d.order)}
+  data-href={gamePath(game)}
+  data-play-url={d.url}
+>
+  <div class="relative aspect-16/10 overflow-hidden bg-elevated">
+    <Picture
+      src={cover}
+      alt={d.coverAlt}
+      formats={['avif', 'webp']}
+      widths={[480, 800, 1200]}
+      sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"
+      class="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.02]"
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : undefined}
+      decoding={eager ? 'sync' : 'async'}
+    />
+    <p class="pill pill-media absolute top-3 left-3">
+      <span
+        class:list={['dot', d.status === 'live' ? 'dot-media' : 'dot-media-idle']}
+        aria-hidden="true"></span>
+      {statusLabel(d.status)}
+    </p>
+    <button
+      type="button"
+      class="icon-btn icon-btn-sm icon-btn-media absolute top-2.5 right-2.5"
+      data-save-game={game.id}
+      data-game-name={d.name}
+      aria-pressed="false"
+      title={`Save ${d.name} to My games`}
+    >
+      <span data-save-icon-off><Icon name="bookmark" class="size-4" /></span>
+      <span data-save-icon-on class="hidden"><Icon name="bookmark-on" class="size-4" /></span>
+    </button>
+    <p
+      class="pill pill-media absolute bottom-3 left-3 hidden"
+      data-played-badge={game.id}
+      title="You selected Play for this game on this device before"
+    >
+      Played before
+    </p>
+  </div>
+
+  <div class="flex flex-1 flex-col p-6">
+    <Heading class="text-section">{d.name}</Heading>
+    <p class="mt-2 text-small text-ink-muted">{d.tagline}</p>
+
+    <ul class="mt-4 flex flex-wrap gap-1.5" aria-label={`${d.name} genres`}>
+      {
+        d.genres.map((genre) => (
+          <li class="pill" data-genre-label={genre.toLocaleLowerCase('en')}>
+            {genre}
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-6">
+      <a
+        href={d.url}
+        target="_blank"
+        rel="noopener"
+        class="btn btn-primary"
+        data-play-game={game.id}
+        title={`Play ${d.name} at ${host} (opens in a new tab)`}
+      >
+        {d.playLabel}
+        <Icon name="external" class="size-4" />
+        <span class="sr-only"> (opens in a new tab)</span>
+      </a>
+      <a
+        href={gamePath(game)}
+        class="inline-flex items-center gap-1.5 text-small font-medium text-action transition-colors hover:text-action-hover"
+        aria-label={`Full details about ${d.name}`}
+        title={`Full details about ${d.name}: features, controls and platforms`}
+      >
+        Full details
+        <Icon name="arrow-right" class="size-4" />
+      </a>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,281 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../data/site';
+import { getGames } from '../lib/games';
+import shot1 from '../assets/games/planet-shot-1.jpg';
+import shot2 from '../assets/games/planet-shot-2.jpg';
+import {
+  organizationSchema,
+  websiteSchema,
+  webPageSchema,
+  breadcrumbSchema,
+} from '../lib/schema';
+
+const games = await getGames();
+
+const title = 'Press kit — Logos, facts and assets | Ceptile Games';
+const description =
+  'Logos, app icons, screenshots, brand colours, facts and ready-to-use boilerplate for writing about Ceptile Games and its free browser game Planet.';
+
+const facts = [
+  { label: 'Name', value: 'Ceptile Games' },
+  { label: 'Publisher', value: 'Ceptile Games, a division of Ceptile' },
+  { label: 'Parent company', value: 'Ceptile — AI search engine at ceptile.com' },
+  { label: 'Website', value: 'games.ceptile.com' },
+  { label: 'Launched', value: 'December 2026' },
+  { label: 'First release', value: 'Planet — endless 3D off-road driving game' },
+  { label: 'Games live', value: String(games.length) },
+  { label: 'Price', value: 'Free; ad-supported inside the games' },
+  { label: 'Contact', value: SITE.email },
+];
+
+const colours = [
+  { name: 'Canvas', hex: '#000000', cls: 'bg-[#000000]' },
+  { name: 'Surface', hex: '#101014', cls: 'bg-[#101014]' },
+  { name: 'Action', hex: '#26BBFF', cls: 'bg-[#26bbff]' },
+  { name: 'Ink', hex: '#FFFFFF', cls: 'bg-[#ffffff]' },
+];
+
+const assets = [
+  {
+    name: 'Ceptile Games logo — dark backgrounds',
+    note: 'SVG · gamepad mark',
+    href: '/brand/ceptile-games-logo-dark.svg',
+    preview: '/brand/ceptile-games-logo-dark.svg',
+    dark: true,
+  },
+  {
+    name: 'Ceptile Games logo — light backgrounds',
+    note: 'SVG · gamepad mark',
+    href: '/brand/ceptile-games-logo-light.svg',
+    preview: '/brand/ceptile-games-logo-light.svg',
+    light: true,
+  },
+  {
+    name: 'Ceptile Games logo — PNG, dark backgrounds',
+    note: 'PNG · 1200 × 803',
+    href: '/brand/ceptile-games-logo-dark.png',
+    preview: '/brand/ceptile-games-logo-dark.png',
+    dark: true,
+  },
+  {
+    name: 'Ceptile Games logo — PNG, light backgrounds',
+    note: 'PNG · 1200 × 803',
+    href: '/brand/ceptile-games-logo-light.png',
+    preview: '/brand/ceptile-games-logo-light.png',
+    light: true,
+  },
+  {
+    name: 'Favicon',
+    note: 'SVG · app-ready mark',
+    href: '/favicon.svg',
+    preview: '/favicon.svg',
+  },
+  {
+    name: 'App icon',
+    note: 'PNG · 512 × 512',
+    href: '/web-app-manifest-512x512.png',
+    preview: '/web-app-manifest-512x512.png',
+  },
+  {
+    name: 'Social card — Planet gameplay',
+    note: 'JPEG · 1200 × 630',
+    href: '/og/ceptile-games.jpg',
+    preview: '/og/ceptile-games.jpg',
+  },
+  {
+    name: 'Ceptile logo (parent company) — dark backgrounds',
+    note: 'PNG · 312 × 104 · white artwork',
+    href: '/brand/ceptile-ai-logo-dark.png',
+    preview: '/brand/ceptile-ai-logo-dark.png',
+    dark: true,
+  },
+  {
+    name: 'Ceptile logo (parent company) — light backgrounds',
+    note: 'PNG · 312 × 104 · black artwork',
+    href: '/brand/ceptile-ai-logo-light.png',
+    preview: '/brand/ceptile-ai-logo-light.png',
+    light: true,
+  },
+  {
+    name: 'Planet screenshot — first planet',
+    note: 'JPEG · 1280 × 720',
+    href: shot1.src,
+    preview: shot1.src,
+  },
+  {
+    name: 'Planet screenshot — nitro boost',
+    note: 'JPEG · 1280 × 720',
+    href: shot2.src,
+    preview: shot2.src,
+  },
+];
+
+const jsonLd = [
+  organizationSchema(),
+  websiteSchema(),
+  webPageSchema({ path: '/press/', name: title, description }),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Press kit', path: '/press/' },
+  ]),
+];
+---
+
+<BaseLayout title={title} description={description} path="/press/" jsonLd={jsonLd}>
+  <PageHeader
+    title="Press kit"
+    lead="Logos, icons, screenshots, brand colours, facts and ready-to-use copy for anyone writing about Ceptile Games or Planet."
+    breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Press kit' }]}
+  />
+
+  <section class="wrap py-16 md:py-20" aria-labelledby="boilerplate-heading">
+    <SectionHead
+      id="boilerplate-heading"
+      title="Boilerplate"
+      description="Copy any of these as written. They describe Ceptile Games accurately and need no edits."
+    />
+    <div class="mt-8 grid gap-px overflow-hidden rounded-card border border-line bg-line lg:grid-cols-3">
+      <div class="bg-raised p-6">
+        <p class="text-label font-semibold text-ink-soft">One line</p>
+        <p class="mt-2 text-body text-ink">
+          Ceptile Games is the games division of Ceptile, building free browser games that open in a
+          tab.
+        </p>
+      </div>
+      <div class="bg-raised p-6">
+        <p class="text-label font-semibold text-ink-soft">Short</p>
+        <p class="mt-2 text-body text-ink">
+          Ceptile Games is the games division of Ceptile, the AI search company behind ceptile.com. It
+          publishes free, ad-supported browser games that need no download or account, starting with
+          Planet, an endless 3D off-road driving game.
+        </p>
+      </div>
+      <div class="bg-raised p-6">
+        <p class="text-label font-semibold text-ink-soft">Full</p>
+        <p class="mt-2 text-body text-ink">
+          Ceptile Games is the games division of Ceptile (ceptile.com), an AI-powered search engine
+          with real-time web search and verifiable live citations. The studio builds free browser
+          games that run in any modern browser: no download, no install and no account. Its first
+          release, Planet (planet.ceptile.com), is an endless 3D off-road driving game with evolving
+          vehicles, eight alien biomes, a daily challenge and offline play as a Progressive Web App.
+          The catalog lives at games.ceptile.com. Games are funded by advertising shown inside them;
+          the catalog website itself carries no ads, no analytics and no third-party scripts.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-canvas" aria-labelledby="facts-heading">
+    <div class="wrap grid gap-10 py-16 md:py-20 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+      <div>
+        <h2 id="facts-heading" class="text-section">Facts</h2>
+        <p class="mt-3 max-w-[36ch] text-body text-ink-muted">
+          The numbers and names a story about Ceptile Games needs.
+        </p>
+      </div>
+      <dl class="border-t border-line">
+        {
+          facts.map((fact) => (
+            <div class="flex flex-wrap items-start justify-between gap-4 border-b border-line py-3 text-small">
+              <dt class="text-ink-soft">{fact.label}</dt>
+              <dd class="text-right font-medium text-ink">{fact.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap py-16 md:py-20" aria-labelledby="assets-heading">
+    <SectionHead
+      id="assets-heading"
+      title="Brand assets"
+      description="Right-click to preview, or use the download link. All files are free to use in editorial coverage of Ceptile Games."
+    />
+    <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        assets.map((asset) => (
+          <li class="panel flex flex-col overflow-hidden">
+            <div
+              class:list={[
+                'flex h-36 items-center justify-center border-b border-line p-4',
+                asset.dark ? 'bg-[#101014]' : 'bg-white',
+              ]}
+            >
+              <img
+                src={asset.preview}
+                alt=""
+                width="240"
+                height="120"
+                loading="lazy"
+                class="max-h-full w-auto max-w-full rounded-[0.5rem] object-contain"
+              />
+            </div>
+            <div class="flex flex-1 flex-col gap-1 p-4">
+              <p class="font-display text-[1.0625rem] font-semibold text-ink">{asset.name}</p>
+              <p class="text-label text-ink-soft">{asset.note}</p>
+              <div class="mt-auto pt-3">
+                <a
+                  href={asset.href}
+                  download
+                  class="btn btn-quiet btn-sm"
+                  title={`Download ${asset.name} (${asset.note})`}
+                >
+                  <Icon name="arrow-up" class="size-4 rotate-180" />
+                  Download
+                </a>
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="border-t border-line" aria-labelledby="colours-heading">
+    <div class="wrap grid gap-10 py-16 md:py-20 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+      <div>
+        <h2 id="colours-heading" class="text-section">Colours and usage</h2>
+        <p class="mt-3 max-w-[40ch] text-body text-ink-muted">
+          The site's brand palette, plus what to keep and what to leave alone.
+        </p>
+        <ul class="mt-5 max-w-[44ch] list-disc space-y-2 pl-5 text-small text-ink-muted">
+          <li><strong class="text-ink">Ceptile Games</strong> uses the gamepad mark; <strong class="text-ink">Ceptile</strong> (the AI search engine at ceptile.com) uses the spiral icon with the “Ceptile” wordmark — black on light backgrounds, white on dark backgrounds.</li>
+          <li>Link back to <a href="https://games.ceptile.com/" class="text-link" title="Ceptile Games home">games.ceptile.com</a> when you cover a game.</li>
+          <li>Do not stretch, recolour or redraw either logo.</li>
+          <li>Do not imply endorsement or partnership that does not exist.</li>
+          <li>Game artwork and screenshots belong to Ceptile Games.</li>
+        </ul>
+      </div>
+      <ul class="grid gap-4 sm:grid-cols-2">
+        {
+          colours.map((colour) => (
+            <li class="panel overflow-hidden">
+              <div
+                class:list={['h-20 border-b border-line', colour.cls]}
+                aria-hidden="true"
+              />
+              <div class="flex items-baseline justify-between gap-3 p-4">
+                <span class="font-display text-[1.0625rem] font-semibold text-ink">{colour.name}</span>
+                <span class="text-small text-ink-soft">{colour.hex}</span>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Writing about Ceptile Games?"
+    text="Email support@ceptile.com for interviews, extra screenshots or anything missing from this kit."
+  >
+    <a href="/games/planet/" class="btn btn-primary" title="Open the Planet page">Planet page</a>
+    <a href="/contact/" class="btn btn-quiet" title="Contact the Ceptile Games team">Contact us</a>
+  </CtaBand>
+</BaseLayout>

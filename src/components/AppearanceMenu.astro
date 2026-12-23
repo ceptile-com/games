@@ -1,0 +1,116 @@
+---
+/**
+ * Appearance & display settings popover.
+ * Every control is a native element styled by the universal UI kit:
+ * segmented radios for the theme, a range input for text size, a switch
+ * for reduced motion. State lives in localStorage and is applied by
+ * /theme.js before first paint, so there is no theme flash.
+ */
+import Icon from './Icon.astro';
+
+const sizeStops = ['Small', 'Default', 'Large', 'Larger', 'Largest'];
+---
+
+<details class="relative" data-appearance-menu>
+  <summary
+    class="icon-btn list-none [&::-webkit-details-marker]:hidden"
+    title="Appearance and display settings"
+    aria-label="Appearance and display settings"
+  >
+    <Icon name="moon" class="appearance-icon appearance-icon-dark size-5" />
+    <Icon name="sun" class="appearance-icon appearance-icon-light size-5" />
+  </summary>
+
+  <div class="menu top-[calc(100%+1rem)] right-0 w-[19rem]">
+    <p class="menu-section" id="appearance-theme-label">Theme</p>
+    <div class="segmented" role="radiogroup" aria-labelledby="appearance-theme-label">
+      <label class="segmented-item" title="Follow the theme set on your device">
+        <input
+          class="segmented-input"
+          type="radio"
+          name="theme"
+          value="system"
+          data-setting="theme"
+        />
+        <span class="segmented-label">System</span>
+      </label>
+      <label class="segmented-item" title="Always use the light theme">
+        <input
+          class="segmented-input"
+          type="radio"
+          name="theme"
+          value="light"
+          data-setting="theme"
+        />
+        <span class="segmented-label">Light</span>
+      </label>
+      <label class="segmented-item" title="Always use the dark theme">
+        <input
+          class="segmented-input"
+          type="radio"
+          name="theme"
+          value="dark"
+          data-setting="theme"
+        />
+        <span class="segmented-label">Dark</span>
+      </label>
+    </div>
+
+    <div class="mt-4 px-0.5">
+      <div class="flex items-center justify-between gap-3">
+        <label for="setting-size" class="field-label" title="Scale all text on this site">
+          Text size
+        </label>
+        <output
+          id="setting-size-value"
+          for="setting-size"
+          class="text-label font-medium text-ink-soft"
+          data-size-value
+        >
+          {sizeStops[1]}
+        </output>
+      </div>
+      <input
+        id="setting-size"
+        class="range mt-1"
+        type="range"
+        min="0"
+        max="4"
+        step="1"
+        value="1"
+        list="setting-size-stops"
+        data-setting="size"
+        title="Drag to change the size of all text"
+      />
+      <datalist id="setting-size-stops">
+        {sizeStops.map((label, index) => <option value={index} label={label}></option>)}
+      </datalist>
+    </div>
+
+    <div class="mt-2 px-0.5">
+      <label class="switch" title="Turn off animations and smooth scrolling">
+        <input
+          class="switch-input"
+          type="checkbox"
+          role="switch"
+          data-setting="motion"
+        />
+        <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+        <span class="switch-text">Reduce motion</span>
+      </label>
+    </div>
+
+    <div class="menu-divider"></div>
+    <button
+      type="button"
+      class="menu-item"
+      data-settings-reset
+      title="Restore the default appearance settings"
+    >
+      <Icon name="sliders" class="size-4" />
+      Reset appearance
+    </button>
+
+    <p class="sr-only" aria-live="polite" data-settings-status></p>
+  </div>
+</details>

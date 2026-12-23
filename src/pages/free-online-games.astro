@@ -1,0 +1,247 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SectionHead from '../components/SectionHead.astro';
+import GameCard from '../components/GameCard.astro';
+import Faq from '../components/Faq.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import CtaBand from '../components/CtaBand.astro';
+import CeptileSuite from '../components/CeptileSuite.astro';
+import Icon from '../components/Icon.astro';
+import { getGames, gamePath } from '../lib/games';
+import {
+  organizationSchema,
+  websiteSchema,
+  collectionPageSchema,
+  breadcrumbSchema,
+  itemListSchema,
+  faqSchema,
+} from '../lib/schema';
+import { freeOnlineGamesFaqs as faqs, faqHubAll } from '../data/faq';
+
+const games = await getGames();
+const featured = games[0];
+
+const title = 'Free Online Games to Play Now, No Download | Ceptile Games';
+const description =
+  'Play free online games in your browser at Ceptile Games. No downloads, no accounts, no installs — Planet, our free 3D off-road driving game, is live now.';
+const ogImage = '/og/free-online-games.jpg';
+const ogImageAlt = 'Planet gameplay screenshot with the caption: free online games to play now.';
+
+
+const jsonLd = [
+  organizationSchema(),
+  websiteSchema(),
+  collectionPageSchema({ path: '/free-online-games/', name: title, description }),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Free online games', path: '/free-online-games/' },
+  ]),
+  itemListSchema(games, '/free-online-games/', 'Free online games on Ceptile Games'),
+  faqSchema(faqs),
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path="/free-online-games/"
+  ogImage={ogImage}
+  ogImageAlt={ogImageAlt}
+  jsonLd={jsonLd}
+>
+  <PageHeader
+    title="Free online games to play now"
+    lead="Play free online games right in your browser. No download, no install and no account — open a page, press Play and you are in."
+    breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Free online games' }]}
+  >
+    {
+      featured && (
+        <>
+          <a
+            href={featured.data.url}
+            target="_blank"
+            rel="noopener"
+            class="btn btn-primary"
+            title={`Play ${featured.data.name} at ${new URL(featured.data.url).host} (opens in a new tab)`}
+          >
+            {featured.data.playLabel}
+            <Icon name="external" class="size-4" />
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+          <a href="/games/" class="btn btn-quiet" title="Browse every Ceptile Games title">
+            All games
+          </a>
+        </>
+      )
+    }
+  </PageHeader>
+
+  <section class="wrap py-16 md:py-20" aria-labelledby="intro-heading">
+    <h2 id="intro-heading" class="text-section">Free online games, without the friction</h2>
+    <div class="mt-4 space-y-4">
+      <p class="max-w-[68ch] text-body text-ink-muted">
+        Free online games are the quickest way to play: open a web page, press Play and you are in.
+        Ceptile Games publishes small, fast browser games that work on a laptop, a phone, a tablet
+        and a Chromebook, and every title in the catalog is free from the first click.
+      </p>
+      <p class="max-w-[68ch] text-body text-ink-muted">
+        There are no paywalls, no sign-up screens and no launchers. The games are funded by ads
+        shown inside them, so the lights stay on without charging players. Ceptile Games is the
+        games division of <a href="https://ceptile.com/" target="_blank" rel="noopener" class="text-link" title="Ceptile — AI search engine with live citations (opens in a new tab)">Ceptile</a>,
+        an AI search engine with live web citations. Today the catalog has one live release, {featured && (<a href={gamePath(featured)} class="text-link" title={`Read about ${featured.data.name}`}>{featured.data.name}</a>)},
+        with more free online games already in development.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-t border-line" aria-labelledby="play-heading">
+    <div class="wrap py-16 md:py-20">
+      <SectionHead
+        id="play-heading"
+        title="Free online games you can play right now"
+        description="Every title below opens in your browser, needs no download and costs nothing to play."
+      >
+        <a
+          slot="action"
+          href="/games/"
+          class="inline-flex items-center gap-1.5 text-small font-medium text-action transition-colors hover:text-action-hover"
+          title="Search, filter and sort the full catalog"
+        >
+          Open the catalog
+          <Icon name="arrow-right" class="size-4" />
+        </a>
+      </SectionHead>
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {games.map((game) => <GameCard game={game} heading="h3" />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-canvas" aria-labelledby="guide-heading">
+    <div class="wrap grid gap-10 py-16 md:py-20 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+      <div>
+        <h2 id="guide-heading" class="text-section">What you get with our free online games</h2>
+        <p class="mt-3 max-w-[36ch] text-body text-ink-muted">
+          How the catalog works and what to expect before you press Play.
+        </p>
+      </div>
+      <div class="space-y-8">
+        <div>
+          <h3 class="font-display text-[1.125rem] font-bold tracking-[-0.01em]">
+            Free to play, without a paywall
+          </h3>
+          <p class="mt-2 max-w-[68ch] text-body text-ink-muted">
+            Every game in the catalog is free from the first click to the last. Nothing in Planet is
+            locked behind a purchase: vehicles, wheels, nitro racks, armour and paint are unlocked by
+            playing. There are no loot boxes and no energy timers that stop you mid-run.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-display text-[1.125rem] font-bold tracking-[-0.01em]">
+            Nothing to install and nothing to sign up for
+          </h3>
+          <p class="mt-2 max-w-[68ch] text-body text-ink-muted">
+            You do not create an account to play, and you do not install an app. Progress in Planet
+            saves inside your own browser, so closing the tab and coming back later picks up where
+            you left off on the same device.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-display text-[1.125rem] font-bold tracking-[-0.01em]">
+            Free online games that run on any device
+          </h3>
+          <p class="mt-2 max-w-[68ch] text-body text-ink-muted">
+            Our games are built with modern web standards such as WebGL, so the same link works on
+            Windows, macOS, Linux, ChromeOS, iOS and Android. Desktop and Chromebook players use the
+            keyboard; phones and tablets switch to on-screen controls automatically.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-display text-[1.125rem] font-bold tracking-[-0.01em]">
+            Are free online games safe to play?
+          </h3>
+          <p class="mt-2 max-w-[68ch] text-body text-ink-muted">
+            A browser game never asks you to download an installer or approve app permissions, which
+            removes most of the risk people worry about. This catalog website sets no cookies, runs
+            no third-party scripts and stores only your display settings, saved games and recently
+            played list on your device. Ads run inside the games on their own addresses, and each
+            game has its own privacy policy covering its advertising.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-display text-[1.125rem] font-bold tracking-[-0.01em]">
+            How to start playing in three steps
+          </h3>
+          <ol class="mt-2 max-w-[68ch] list-decimal space-y-2 pl-5 text-body text-ink-muted">
+            <li>Open the game page and press Play — it opens in a new tab.</li>
+            <li>Follow the arrow on screen to your objectives, then reach the glowing portal.</li>
+            <li>Spend what you collect in the Garage and continue to the next planet.</li>
+          </ol>
+        </div>
+        <div>
+          <h3 class="font-display text-[1.125rem] font-bold tracking-[-0.01em]">
+            More free online games are on the way
+          </h3>
+          <p class="mt-2 max-w-[68ch] text-body text-ink-muted">
+            Planet is the first release, not the last. New browser games are added to the catalog as
+            they are finished, each with its own page covering controls, devices and answers to
+            common questions. Release notes are posted on the
+            <a href="/updates/" class="text-link" title="Read release notes">Updates</a> page, so you can follow along without an account.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-line" aria-labelledby="faq-heading">
+    <div class="wrap grid gap-10 py-16 md:py-20 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+      <div>
+        <h2 id="faq-heading" class="text-section">Free online games: questions</h2>
+        <p class="mt-3 max-w-[38ch] text-body text-ink-muted">
+          Something still unclear? <a href="/contact/" class="text-link" title="Contact Ceptile Games">Send us a message</a>
+          or browse <a href="/faq/" class="text-link" title="Every frequently asked question on Ceptile Games">all {faqHubAll.length} questions</a>.
+        </p>
+      </div>
+      <Faq items={faqs} idPrefix="free-online-games-faq" />
+    </div>
+  </section>
+
+  <CeptileSuite
+    lead="Ceptile Games is the games division of Ceptile, an AI search engine that searches the live web and answers with live citations. The catalog and these guides are published by the same team that builds the rest of the Ceptile suite."
+  />
+
+  <RelatedLinks
+    title="More ways to find a game"
+    links={[
+      { href: '/free-online-games/', label: 'Free online games', description: 'Play free online games in your browser with no download.' },
+      { href: '/best-free-online-games/', label: 'Best free online games', description: 'How we choose the best free online games to play.' },
+      { href: '/browser-games/', label: 'Browser games', description: 'What browser games are and what makes a good one.' },
+      { href: '/no-download-games/', label: 'No-download games', description: 'Why instant-play games load faster and safer.' },
+      { href: '/online-games-for-pc/', label: 'Online games for PC', description: 'Free games for PC with no download and no install.' },
+      { href: '/games-for-kids/', label: 'Free games for kids', description: 'A parent-friendly look at accounts, ads and content.' },
+    ]}
+  />
+
+  <CtaBand
+    title="Play a free online game now"
+    text="Planet is free, ad-supported and runs in your browser with no download."
+  >
+    {
+      featured && (
+        <a
+          href={featured.data.url}
+          target="_blank"
+          rel="noopener"
+          class="btn btn-primary"
+          title={`Play ${featured.data.name} at ${new URL(featured.data.url).host} (opens in a new tab)`}
+        >
+          {featured.data.playLabel}
+          <Icon name="external" class="size-4" />
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      )
+    }
+    <a href="/browser-games/" class="btn btn-quiet" title="Learn about browser games">Browser games</a>
+  </CtaBand>
+</BaseLayout>

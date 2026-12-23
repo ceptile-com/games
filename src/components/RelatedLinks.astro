@@ -1,0 +1,38 @@
+---
+/**
+ * Internal-link block used at the bottom of landing pages so every page
+ * links back into the catalog and across the other guides.
+ */
+interface Props {
+  title?: string;
+  links: { href: string; label: string; description: string }[];
+}
+
+const { title = 'Keep exploring', links } = Astro.props;
+---
+
+<section class="border-t border-line" aria-labelledby="related-heading">
+  <div class="wrap py-16 md:py-20">
+    <h2 id="related-heading" class="text-section">{title}</h2>
+    <ul
+      class="mt-6 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 lg:grid-cols-3"
+    >
+      {
+        links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="flex h-full flex-col bg-raised p-6 transition-colors hover:bg-elevated"
+              title={link.description}
+            >
+              <span class="font-display text-[1.0625rem] font-semibold tracking-[-0.01em] text-ink">
+                {link.label}
+              </span>
+              <span class="mt-2 text-small text-ink-muted">{link.description}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

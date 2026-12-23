@@ -1,0 +1,25 @@
+---
+/**
+ * Every other error page: /400/, /403/, /408/, /410/, /429/, /451/, /500/,
+ * /502/, /503/, /504/, /505/, Cloudflare's 520-530, and the generic /4xx/ and
+ * /5xx/ templates. 404 is handled by src/pages/404.astro so that dist/404.html
+ * exists at the site root.
+ */
+import ErrorPage from '../components/ErrorPage.astro';
+import { ERROR_ENTRIES, type ErrorEntry } from '../data/errors';
+
+export function getStaticPaths() {
+  return ERROR_ENTRIES.filter((entry) => entry.code !== '404').map((entry) => ({
+    params: { code: entry.code },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: ErrorEntry;
+}
+
+const { entry } = Astro.props;
+---
+
+<ErrorPage entry={entry} />

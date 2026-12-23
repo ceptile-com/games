@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Faq from '../components/Faq.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { faqHubGroups, faqHubAll } from '../data/faq';
+import { getGames } from '../lib/games';
+import {
+  organizationSchema,
+  websiteSchema,
+  webPageSchema,
+  breadcrumbSchema,
+  faqSchema,
+} from '../lib/schema';
+
+const games = await getGames();
+const featured = games[0];
+const total = faqHubAll.length;
+
+const title = 'Free Online Games FAQ — Questions Answered | Ceptile Games';
+const description =
+  'Answers to the most common questions about Ceptile Games: free online games, no downloads, devices, kids’ safety, ads, privacy, saving progress and Planet.';
+
+const jsonLd = [
+  organizationSchema(),
+  websiteSchema(),
+  webPageSchema({ path: '/faq/', name: title, description }),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'FAQ', path: '/faq/' },
+  ]),
+  faqSchema(faqHubAll),
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path="/faq/"
+  ogImage="/og/faq.jpg"
+  ogImageAlt="Ceptile Games frequently asked questions: free online games, devices, saves, kids and privacy."
+  jsonLd={jsonLd}
+>
+  <PageHeader
+    title="Frequently asked questions"
+    lead={`Straight answers about Ceptile Games and our free online browser games: pricing, devices, controls, kids’ safety, privacy, saves, technical help and our first game, Planet. ${total} questions, grouped by topic.`}
+    breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'FAQ' }]}
+  />
+
+  <div class="wrap py-10 md:py-14">
+    <h2 id="faq-topics" class="text-section">Browse {total} questions by topic</h2>
+    <ul class="toc mt-5" aria-label="FAQ topics">
+      {
+        faqHubGroups.map((group) => (
+          <li>
+            <a
+              href={`#${group.id}`}
+              class="toc-link"
+              title={`Jump to ${group.title} (${group.items.length} questions)`}
+            >
+              {group.title} ({group.items.length})
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="mt-12 space-y-14 md:space-y-16">
+      {
+        faqHubGroups.map((group) => (
+          <section id={group.id} aria-labelledby={`${group.id}-heading`}>
+            <h2 id={`${group.id}-heading`} class="text-section">
+              {group.title}
+            </h2>
+            {group.description && (
+              <p class="mt-2 max-w-[60ch] text-body text-ink-muted">{group.description}</p>
+            )}
+            <div class="mt-5">
+              <Faq items={group.items} idPrefix={`faq-${group.id}`} />
+            </div>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+
+  <RelatedLinks
+    title="Find a game to play"
+    links={[
+      { href: '/free-online-games/', label: 'Free online games', description: 'How the catalog works and what is free to play now.' },
+      { href: '/browser-games/', label: 'Browser games', description: 'What browser games are and what makes a good one.' },
+      { href: '/no-download-games/', label: 'Games with no downloads', description: 'Why instant-play games load faster and safer.' },
+      { href: '/games-for-kids/', label: 'Free games for kids', description: 'A parent-friendly look at accounts, ads and content.' },
+      { href: '/games/', label: 'All games', description: 'Search, filter and sort the full Ceptile Games catalog.' },
+      { href: '/games/planet/', label: 'Planet', description: 'Controls, features, platforms and answers for our first release.' },
+    ]}
+  />
+
+  <CtaBand
+    title="Still have a question?"
+    text="Email support@ceptile.com and we aim to reply within two working days. Or skip ahead and play a free game right now."
+  >
+    {
+      featured && (
+        <a
+          href={featured.data.url}
+          target="_blank"
+          rel="noopener"
+          class="btn btn-primary"
+          title={`Play ${featured.data.name} at ${new URL(featured.data.url).host} (opens in a new tab)`}
+        >
+          {featured.data.playLabel}
+          <Icon name="external" class="size-4" />
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      )
+    }
+    <a href="/contact/" class="btn btn-quiet" title="Contact the Ceptile Games team">Contact us</a>
+  </CtaBand>
+</BaseLayout>

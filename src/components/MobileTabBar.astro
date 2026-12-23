@@ -1,0 +1,62 @@
+---
+/**
+ * Android-style bottom navigation for phones and small tablets (< 768px).
+ * Material 3 pattern: 5 destinations, icon in a pill indicator, text label,
+ * safe-area padding, 48px+ touch targets. Hidden from md upwards, where the
+ * header navigation takes over. The Menu tab opens the header's mobile menu.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  /** Current pathname, e.g. "/games/planet/". */
+  path: string;
+}
+
+const { path } = Astro.props;
+
+const isActive = (href: string) =>
+  href === '/' ? path === '/' : path === href || path.startsWith(href);
+
+const tabs = [
+  { href: '/', label: 'Home', icon: 'home' as const },
+  { href: '/games/', label: 'Games', icon: 'grid' as const },
+  { href: '/best-free-online-games/', label: 'Guides', icon: 'book' as const },
+  { href: '/faq/', label: 'FAQ', icon: 'help' as const },
+];
+---
+
+<nav class="tabbar md:hidden" aria-label="Primary" data-tabbar>
+  <ul class="tabbar-list">
+    {
+      tabs.map((tab) => (
+        <li>
+          <a
+            href={tab.href}
+            class="tabbar-item"
+            aria-current={isActive(tab.href) ? 'page' : undefined}
+            title={tab.label}
+          >
+            <span class="tabbar-icon">
+              <Icon name={tab.icon} class="size-5" />
+            </span>
+            <span class="tabbar-label">{tab.label}</span>
+          </a>
+        </li>
+      ))
+    }
+    <li>
+      <button
+        type="button"
+        class="tabbar-item"
+        data-mobile-menu-toggle
+        aria-label="Open the menu"
+        title="Menu"
+      >
+        <span class="tabbar-icon">
+          <Icon name="menu" class="size-5" />
+        </span>
+        <span class="tabbar-label">Menu</span>
+      </button>
+    </li>
+  </ul>
+</nav>

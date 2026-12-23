@@ -1,0 +1,58 @@
+---
+/**
+ * /offline/ — the page the service worker shows for a navigation that fails
+ * while the device has no connection and the page was never cached.
+ * noindex, never linked from navigation, precached by public/sw.js.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+
+const title = 'You are offline — Ceptile Games';
+const description = 'This page needs a connection. Pages you already opened may still work offline.';
+---
+
+<BaseLayout title={title} description={description} path="/offline/" noindex jsonLd={[]}>
+  <section class="bg-canvas" aria-labelledby="offline-heading" data-error-page>
+    <div class="wrap flex min-h-[60vh] flex-col justify-center py-16 md:py-24">
+      <div class="max-w-2xl">
+        <p class="error-eyebrow">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Offline</span>
+        </p>
+        <h1
+          id="offline-heading"
+          class="mt-4 text-masthead focus:outline-none md:text-[3.25rem] md:leading-[1.05]"
+          tabindex="-1"
+          data-error-heading
+        >
+          You are offline.
+        </h1>
+        <p class="mt-5 max-w-[54ch] text-lead text-ink-muted">
+          This page needs a connection, and your device is not online right now. Pages you have
+          already opened — including Planet if you installed it — may still work.
+        </p>
+        <p class="panel mt-8 flex max-w-[54ch] items-start gap-3 p-4 text-small text-ink-muted">
+          <Icon name="shield" class="mt-0.5 size-4 shrink-0 text-ink-soft" />
+          <span>
+            Reconnect, then press Try again. Nothing was lost: your settings, saved games and saves
+            live in this browser.
+          </span>
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a
+            href=""
+            class="btn btn-primary"
+            data-error-retry
+            title="Reload this page after reconnecting"
+          >
+            Try again
+          </a>
+          <a href="/" class="btn btn-quiet" title="Go to the home page">Home</a>
+          <a href="/games/" class="btn btn-quiet" title="Browse every Ceptile Games title">
+            All games
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,311 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SectionHead from '../components/SectionHead.astro';
+import GameCard from '../components/GameCard.astro';
+import Faq from '../components/Faq.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import CtaBand from '../components/CtaBand.astro';
+import CeptileSuite from '../components/CeptileSuite.astro';
+import Icon from '../components/Icon.astro';
+import { getGames, gamePath } from '../lib/games';
+import {
+  organizationSchema,
+  websiteSchema,
+  collectionPageSchema,
+  breadcrumbSchema,
+  itemListSchema,
+  faqSchema,
+} from '../lib/schema';
+import { bestFreeOnlineGamesFaqs as faqs, faqHubAll } from '../data/faq';
+
+const games = await getGames();
+const featured = games[0];
+
+const title = 'Best Free Online Games to Play Right Now | Ceptile Games';
+const description =
+  'The best free online games and best online games to play now, judged on speed, controls, privacy and no paywall. Play Planet free — no download, no login.';
+const ogImage = '/og/best-free-online-games.jpg';
+const ogImageAlt =
+  'Planet gameplay screenshot with the caption: the best free online games to play right now.';
+
+const criteria = [
+  {
+    title: 'Starts in one click',
+    text: 'The best free online games open from a cold tab in a few seconds. No launcher, no install screen and no account wall between you and Play.',
+  },
+  {
+    title: 'Controls that fit the device',
+    text: 'Good browser games switch between keyboard on a PC and touch on a phone automatically, and explain the controls on the first screen.',
+  },
+  {
+    title: 'No paywall, no timers',
+    text: 'The best online games are complete for free. No energy timers, no loot boxes and no purchase needed to finish a run.',
+  },
+  {
+    title: 'Saves in your browser',
+    text: 'Progress stays in your own browser on that device, so there is no account to create and nothing personal stored on a server.',
+  },
+  {
+    title: 'Safe and private by default',
+    text: 'A browser game cannot install software or read your files. The catalog site sets no cookies, runs no analytics and loads no third-party scripts.',
+  },
+  {
+    title: 'Playable offline',
+    text: 'Planet installs as a Progressive Web App, so it keeps working when the connection drops — a feature even downloaded games rarely match.',
+  },
+];
+
+const jsonLd = [
+  organizationSchema(),
+  websiteSchema(),
+  collectionPageSchema({ path: '/best-free-online-games/', name: title, description }),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Best free online games', path: '/best-free-online-games/' },
+  ]),
+  itemListSchema(games, '/best-free-online-games/', 'The best free online games on Ceptile Games'),
+  faqSchema(faqs),
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path="/best-free-online-games/"
+  ogImage={ogImage}
+  ogImageAlt={ogImageAlt}
+  jsonLd={jsonLd}
+>
+  <PageHeader
+    title="The best free online games to play right now"
+    lead="The best free online games start in one click, play fair and never ask for money or an account. Here is how we choose them — and what to play first."
+    breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Best free online games' }]}
+  >
+    {
+      featured && (
+        <>
+          <a
+            href={featured.data.url}
+            target="_blank"
+            rel="noopener"
+            class="btn btn-primary"
+            title={`Play ${featured.data.name} at ${new URL(featured.data.url).host} (opens in a new tab)`}
+          >
+            {featured.data.playLabel}
+            <Icon name="external" class="size-4" />
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+          <a href="/games/" class="btn btn-quiet" title="Browse every Ceptile Games title">
+            All games
+          </a>
+        </>
+      )
+    }
+  </PageHeader>
+
+  <section class="wrap py-16 md:py-20" aria-labelledby="intro-heading">
+    <h2 id="intro-heading" class="text-section">What “best” means for free online games</h2>
+    <div class="mt-4 space-y-4">
+      <p class="max-w-[68ch] text-body text-ink-muted">
+        There are thousands of free online games on the web, so the real question is which ones are
+        worth your time. The best free online games are not the loudest or the most cluttered — they
+        are the ones that start fast, control well, look good on the screen you are using and never
+        ask you for money, a download or an account.
+      </p>
+      <p class="max-w-[68ch] text-body text-ink-muted">
+        Ceptile Games publishes browser games judged against the same six criteria every time. Today
+        the list has one entry — Planet, an endless 3D off-road driving game — and every future
+        release will be held to the same bar. The best online games here also respect your privacy:
+        this site sets no cookies, runs no analytics and loads no third-party scripts.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-t border-line" aria-labelledby="play-heading">
+    <div class="wrap py-16 md:py-20">
+      <SectionHead
+        id="play-heading"
+        title="The best free online games to play right now"
+        description="Our featured pick, free to play in your browser with no download, no login and no install."
+      >
+        <a
+          slot="action"
+          href="/games/"
+          class="inline-flex items-center gap-1.5 text-small font-medium text-action transition-colors hover:text-action-hover"
+          title="Search, filter and sort the full catalog"
+        >
+          Open the catalog
+          <Icon name="arrow-right" class="size-4" />
+        </a>
+      </SectionHead>
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {games.map((game) => <GameCard game={game} heading="h3" />)}
+      </div>
+      <p class="mt-6 max-w-[68ch] text-body text-ink-muted">
+        {featured ? (
+          <>
+            <a href={gamePath(featured)} class="text-link" title={`Read about ${featured.data.name}`}>
+              {featured.data.name}
+            </a>{' '}
+            is a full 3D game that starts in a browser tab: eight alien biomes, evolving vehicles and
+            a daily challenge, with keyboard controls on a PC and touch controls on a phone. There
+            is nothing to install and no account to create, and you can install it as an app if you
+            want to play offline.
+          </>
+        ) : (
+          'New free online games are added to the catalog as they are finished.'
+        )}
+      </p>
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-canvas" aria-labelledby="criteria-heading">
+    <div class="wrap py-16 md:py-20">
+      <SectionHead
+        id="criteria-heading"
+        title="How we choose the best free online games"
+        description="Six checks every browser game has to pass before it is published on Ceptile Games."
+      />
+      <ul class="mt-8 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+        {
+          criteria.map((item) => (
+            <li class="bg-raised p-6">
+              <h3 class="font-display text-[1.0625rem] leading-snug font-bold tracking-[-0.01em]">
+                {item.title}
+              </h3>
+              <p class="mt-2 text-small text-ink-muted">{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="border-b border-line" aria-labelledby="guide-heading">
+    <div class="wrap grid gap-10 py-16 md:py-20 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+      <div>
+        <h2 id="guide-heading" class="text-section">Best free online games, by device</h2>
+        <p class="mt-3 max-w-[36ch] text-body text-ink-muted">
+          The best browser games adapt to the screen they run on. Here is what to expect on each one.
+        </p>
+      </div>
+      <div class="space-y-8">
+        <div>
+          <h3 class="font-display text-[1.125rem] font-bold tracking-[-0.01em]">
+            Best browser games for a laptop, PC or Chromebook
+          </h3>
+          <p class="mt-2 max-w-[68ch] text-body text-ink-muted">
+            On Windows, macOS, Linux and ChromeOS the games use the keyboard: W or the up arrow to
+            accelerate, A and D to steer, Space to jump and Shift for nitro. The best browser games
+            for study or work breaks also need no install, which matters on school Chromebooks and
+            managed laptops where software cannot be added. See the
+            <a href="/online-games-for-pc/" class="text-link" title="Online games for PC">online games for PC</a>
+            guide for system details.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-display text-[1.125rem] font-bold tracking-[-0.01em]">
+            Best free online games on a phone or tablet
+          </h3>
+          <p class="mt-2 max-w-[68ch] text-body text-ink-muted">
+            The same address serves the mobile game: touch controls appear automatically, with
+            steering under your left thumb and GAS, REV, JMP and NOS buttons under your right. Free
+            mobile games usually mean an app store download and in-app purchases — these are the
+            best online games to play in a mobile browser because there is nothing to install and
+            nothing to buy.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-display text-[1.125rem] font-bold tracking-[-0.01em]">
+            Best online games for kids
+          </h3>
+          <p class="mt-2 max-w-[68ch] text-body text-ink-muted">
+            The best free games for kids have no chat, no social features, no accounts and no
+            purchases. Planet is a single-player off-road driving game with no shooting or combat,
+            and the games are funded by ads inside the game rather than by charging families. Our
+            <a href="/games-for-kids/" class="text-link" title="Free games for kids">free games for kids</a>
+            guide covers ads and classroom use for parents.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-display text-[1.125rem] font-bold tracking-[-0.01em]">
+            Free games to play online — or offline
+          </h3>
+          <p class="mt-2 max-w-[68ch] text-body text-ink-muted">
+            The best free online games still work when the connection drops. Planet installs as a
+            Progressive Web App from the browser menu and then opens without a connection, keeping
+            your save in your browser. Full details are on the
+            <a href="/no-download-games/" class="text-link" title="No-download games">no-download games</a>
+            page and the
+            <a href="/browser-games/" class="text-link" title="Browser games explained">browser games</a>
+            guide.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-display text-[1.125rem] font-bold tracking-[-0.01em]">
+            Free browser games versus downloaded games
+          </h3>
+          <p class="mt-2 max-w-[68ch] text-body text-ink-muted">
+            Downloaded games need storage, updates and often a launcher. The best free browser games
+            start in seconds, update themselves and take up no space. That is why the best free
+            games to play for a short break are usually browser games: open the
+            <a href="/free-online-games/" class="text-link" title="Free online games">free online games</a>
+            page or the catalog, press Play, and you are already playing.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-line" aria-labelledby="faq-heading">
+    <div class="wrap grid gap-10 py-16 md:py-20 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+      <div>
+        <h2 id="faq-heading" class="text-section">Best free online games: questions</h2>
+        <p class="mt-3 max-w-[38ch] text-body text-ink-muted">
+          Something still unclear? <a href="/contact/" class="text-link" title="Contact Ceptile Games">Send us a message</a>
+          or browse <a href="/faq/" class="text-link" title="Every frequently asked question on Ceptile Games">all {faqHubAll.length} questions</a>.
+        </p>
+      </div>
+      <Faq items={faqs} idPrefix="best-games-faq" />
+    </div>
+  </section>
+
+  <CeptileSuite
+    lead="Ceptile Games is the games division of Ceptile, an AI search engine that searches the live web and answers with live citations. The catalog and these guides are published by the same team that builds the rest of the Ceptile suite."
+  />
+
+  <RelatedLinks
+    title="More ways to find a game"
+    links={[
+      { href: '/free-online-games/', label: 'Free online games', description: 'Play free online games in your browser with no download.' },
+      { href: '/online-games-for-pc/', label: 'Online games for PC', description: 'Free games for PC with no download and no install.' },
+      { href: '/browser-games/', label: 'Browser games', description: 'What browser games are and what makes a good one.' },
+      { href: '/no-download-games/', label: 'No-download games', description: 'Why instant-play games load faster and safer.' },
+      { href: '/games-for-kids/', label: 'Free games for kids', description: 'A parent-friendly look at accounts, ads and content.' },
+      { href: '/games/', label: 'All games', description: 'Search, filter and sort the full Ceptile Games catalog.' },
+    ]}
+  />
+
+  <CtaBand
+    title="Play the best free online game now"
+    text="Planet is free, ad-supported and runs in your browser with no download and no login."
+  >
+    {
+      featured && (
+        <a
+          href={featured.data.url}
+          target="_blank"
+          rel="noopener"
+          class="btn btn-primary"
+          title={`Play ${featured.data.name} at ${new URL(featured.data.url).host} (opens in a new tab)`}
+        >
+          {featured.data.playLabel}
+          <Icon name="external" class="size-4" />
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      )
+    }
+    <a href="/games/" class="btn btn-quiet" title="Browse every Ceptile Games title">All games</a>
+  </CtaBand>
+</BaseLayout>

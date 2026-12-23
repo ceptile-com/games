@@ -1,0 +1,28 @@
+---
+interface Props {
+  items: { name: string; path?: string }[];
+  /** "media" keeps breadcrumb colours readable on artwork in every theme. */
+  tone?: 'default' | 'media';
+}
+
+const { items, tone = 'default' } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb">
+  <ol class:list={['breadcrumb', tone === 'media' && 'breadcrumb-media']}>
+    {
+      items.map((item, index) => (
+        <>
+          {index > 0 && <li aria-hidden="true">/</li>}
+          <li>
+            {item.path && index < items.length - 1 ? (
+              <a href={item.path}>{item.name}</a>
+            ) : (
+              <span aria-current="page">{item.name}</span>
+            )}
+          </li>
+        </>
+      ))
+    }
+  </ol>
+</nav>

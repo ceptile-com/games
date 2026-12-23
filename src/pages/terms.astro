@@ -1,0 +1,241 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE, LEGAL_UPDATED } from '../data/site';
+import { formatDate } from '../lib/format';
+import {
+  organizationSchema,
+  websiteSchema,
+  webPageSchema,
+  breadcrumbSchema,
+} from '../lib/schema';
+
+const title = 'Terms & Conditions — Ceptile Games';
+const description =
+  'The terms and conditions that apply to using games.ceptile.com, the Ceptile Games catalog website: licence, acceptable use, intellectual property, liability and governing law.';
+
+const jsonLd = [
+  organizationSchema(),
+  websiteSchema(),
+  webPageSchema({ path: '/terms/', name: title, description }),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Terms & Conditions', path: '/terms/' },
+  ]),
+];
+---
+
+<BaseLayout title={title} description={description} path="/terms/" jsonLd={jsonLd}>
+  <PageHeader
+    title="Terms & Conditions"
+    lead="The rules for using games.ceptile.com. They are written to be read, not to hide anything."
+    breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Terms & Conditions' }]}
+  />
+
+  <article class="wrap max-w-3xl py-12 md:py-16">
+    <p class="text-small text-ink-soft">
+      Effective date <time datetime={LEGAL_UPDATED}>{formatDate(LEGAL_UPDATED)}</time> · Version 1.0
+    </p>
+
+    <div class="panel mt-8 p-6 md:p-8">
+      <h2 class="font-display text-[1.125rem] font-bold tracking-[-0.01em] text-ink">
+        In plain words
+      </h2>
+      <ul class="mt-3 space-y-2 text-body text-ink-muted">
+        <li>The catalog is free to use and is an information site — there is nothing to buy, download or sign up for.</li>
+        <li>Our games are separate products with their own terms on their own addresses. They are free and funded by ads shown inside the game.</li>
+        <li>Browse, share links and quote briefly with credit. Do not copy the site, attack it or misuse it.</li>
+        <li>The names, logos, text and artwork belong to Ceptile or its licensors.</li>
+        <li>The site is provided &ldquo;as is&rdquo;. Nothing here removes rights you have under mandatory consumer law.</li>
+      </ul>
+    </div>
+
+    <div class="prose-cg mt-10">
+      <h2>1. Acceptance of these terms</h2>
+      <p>
+        These Terms &amp; Conditions (&ldquo;Terms&rdquo;) apply to <strong translate="no">{SITE.domain}</strong>,
+        the Ceptile Games catalog website (the &ldquo;Site&rdquo;). By accessing or using the Site
+        you agree to these Terms. If you do not agree, please do not use the Site.
+      </p>
+
+      <h2>2. About the Site and who we are</h2>
+      <p>
+        The Site is operated by Ceptile Games, a division of Ceptile (&ldquo;Ceptile Games&rdquo;,
+        &ldquo;we&rdquo;, &ldquo;us&rdquo;). It is an informational catalog that describes the games
+        published by Ceptile Games and links to where each game is played. Using the catalog is
+        free and needs no account.
+      </p>
+      <p>
+        Ceptile, the company behind the catalog, also operates the Ceptile AI search engine at
+        <a href="https://ceptile.com/" target="_blank" rel="noopener">ceptile.com</a>, which has its
+        own <a href="https://ceptile.com/terms" target="_blank" rel="noopener">Terms of Service</a>.
+      </p>
+
+      <h2>3. Eligibility</h2>
+      <p>
+        The Site is intended for a general audience. If you are under the age of majority where you
+        live, use the Site with the involvement of a parent or guardian, and check the age guidance
+        on a game’s own page before playing. Our games contain no chat or social features.
+      </p>
+
+      <h2>4. The catalog and our games</h2>
+      <p>
+        Every game listed on the Site is free to play. Games are funded by advertising shown inside
+        the game on the game’s own address. The Site itself carries no advertising.
+      </p>
+      <p>
+        Games are separate products. Each is served from its own address and has its own terms and
+        privacy policy — for Planet, these are the
+        <a href="https://planet.ceptile.com/terms" target="_blank" rel="noopener">Planet Terms &amp; Conditions</a>
+        and the <a href="https://planet.ceptile.com/privacy-policy" target="_blank" rel="noopener">Planet Privacy Policy</a>.
+        If anything in these Terms conflicts with a game’s own terms, the game’s terms apply to that
+        game.
+      </p>
+      <p>
+        Games, features and platform support may change over time, and a game may be updated or
+        withdrawn. Listings marked as in development describe work in progress and are not a
+        commitment that a particular game or feature will be released.
+      </p>
+
+      <h2>5. Licence to use the Site</h2>
+      <p>
+        Subject to these Terms, you may access and use the Site for your own personal,
+        non-commercial use, and you may share links to its pages. You may also quote short passages
+        from the Site with clear attribution and a link back.
+      </p>
+      <p>You may not:</p>
+      <ul>
+        <li>copy, mirror, frame or republish the Site or its artwork, except for brief quotation with credit</li>
+        <li>scrape, harvest or automate requests in a way that burdens the Site or other visitors</li>
+        <li>probe, scan or test the Site for vulnerabilities without permission (see section 12 for how to report security issues)</li>
+        <li>attempt to bypass security features, access controls or any network or school policy that restricts access to the Site</li>
+        <li>misrepresent an affiliation with Ceptile or Ceptile Games</li>
+        <li>use the Site for anything unlawful, or in a way that harms other people</li>
+      </ul>
+
+      <h2>6. Intellectual property and trademarks</h2>
+      <p>
+        The names &ldquo;Ceptile&rdquo;, &ldquo;Ceptile Games&rdquo; and &ldquo;Planet&rdquo;, the
+        logos and marks, and the Site’s design, text, code and artwork are owned by Ceptile or its
+        licensors and are protected by applicable intellectual-property laws. Nothing in these
+        Terms grants you a licence to use them beyond viewing and sharing the Site as permitted
+        above.
+      </p>
+      <p>
+        Logos, icons and screenshots are made available for editorial use in our
+        <a href="/press/">press kit</a>, subject to the usage notes published there. Artwork and
+        assets inside a game are covered by that game’s own notices and credits.
+      </p>
+
+      <h2>7. Feedback and ideas</h2>
+      <p>
+        If you send us feedback, a bug report or an idea, you do so voluntarily. You grant us a
+        non-exclusive, worldwide, royalty-free right to use that feedback to improve our games and
+        the Site, without obligation to you. Please do not send us confidential information you
+        would not want used in that way. Personal information in your message is handled as
+        described in our <a href="/privacy/">Privacy Policy</a>.
+      </p>
+
+      <h2>8. Third-party links and services</h2>
+      <p>
+        The Site links to games on their own addresses and to other Ceptile products, such as
+        Ceptile AI Search, Ceptile Chat, Ceptile AI Detector, Ceptile WebPage Builder and
+        DecodeWord. Those sites are governed by their own terms and privacy policies, and following
+        a link takes you to them.
+      </p>
+
+      <h2>9. No warranty and availability</h2>
+      <p>
+        The Site is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo;, for information
+        and convenience. To the fullest extent permitted by law, we make no warranties or
+        representations of any kind, express or implied, about the Site, its availability, its
+        accuracy or its fitness for a particular purpose.
+      </p>
+      <p>
+        Nothing in these Terms excludes or limits any right or remedy you have under mandatory
+        consumer-protection law that cannot be excluded or limited.
+      </p>
+
+      <h2>10. Limitation of liability</h2>
+      <p>
+        To the fullest extent permitted by law, Ceptile Games and Ceptile are not liable for any
+        indirect, incidental, special, consequential or punitive loss, or for loss of data,
+        profits, goodwill or business opportunity, arising out of or in connection with your use of
+        or inability to use the Site.
+      </p>
+      <p>
+        Nothing in these Terms limits liability for death or personal injury caused by negligence,
+        for fraud or fraudulent misrepresentation, or for any other liability that cannot be
+        limited or excluded by law.
+      </p>
+
+      <h2>11. Indemnity</h2>
+      <p>
+        To the extent permitted by law, you agree to indemnify Ceptile Games and Ceptile against
+        third-party claims, damages and reasonable legal costs arising from your misuse of the Site
+        in breach of these Terms or your unlawful use of the Site.
+      </p>
+
+      <h2>12. Security issues and responsible disclosure</h2>
+      <p>
+        If you find a security problem in the Site, please report it to
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a> with the subject &ldquo;Security
+        disclosure&rdquo;. Our contact details and disclosure policy are published at
+        <a href="/.well-known/security.txt">/.well-known/security.txt</a>. Please give us reasonable
+        time to fix an issue before publishing it.
+      </p>
+
+      <h2>13. Termination</h2>
+      <p>
+        You may stop using the Site at any time. We may restrict or suspend access to the Site for
+        anyone who breaches these Terms or uses the Site unlawfully. Sections 6, 9, 10, 11 and 14
+        continue to apply after your use of the Site ends.
+      </p>
+
+      <h2>14. Governing law and disputes</h2>
+      <p>
+        These Terms are governed by the laws applicable to the operator’s place of establishment,
+        without regard to conflict-of-law principles, and without removing any mandatory consumer
+        protections available to you in your country of residence.
+      </p>
+      <p>
+        Before starting formal proceedings, you agree to contact us at
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a> so that we can try to resolve the
+        disagreement informally and in good faith.
+      </p>
+
+      <h2>15. Changes to these Terms</h2>
+      <p>
+        We may update these Terms to reflect changes to the Site or to legal requirements. When we
+        do, we will change the effective date and version at the top of this page. Your continued
+        use of the Site after an update means you accept the revised Terms.
+      </p>
+
+      <h2>16. General</h2>
+      <p>
+        If any provision of these Terms is found to be invalid, the remaining provisions continue
+        in full force. If we do not enforce a provision, that is not a waiver of it. These Terms,
+        together with the Privacy Policy and any terms that apply to a specific game, form the
+        entire agreement between you and us about the Site. You may not assign your rights under
+        these Terms; we may assign ours in connection with a reorganisation or transfer of the
+        Site.
+      </p>
+
+      <h2>17. Contact</h2>
+      <p>
+        Questions about these Terms can go to <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or
+        through <a href="https://ceptile.com/contact" target="_blank" rel="noopener">ceptile.com/contact</a>.
+        See also our <a href="/privacy/">Privacy Policy</a>.
+      </p>
+    </div>
+  </article>
+
+  <CtaBand
+    title="Explore Ceptile Games"
+    text="See every title in the catalog, or get in touch with the team."
+  >
+    <a href="/games/" class="btn btn-primary" title="Open the game catalog">Browse games</a>
+    <a href="/contact/" class="btn btn-quiet" title="Contact the Ceptile Games team">Contact</a>
+  </CtaBand>
+</BaseLayout>

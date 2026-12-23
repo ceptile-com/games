@@ -1,0 +1,45 @@
+---
+/**
+ * "Go to Ceptile" button: a normal do-follow link to the parent company's
+ * AI search engine. Shows the Ceptile AI logo (spiral + wordmark) alongside
+ * the words "Go to", so the button reads "Go to Ceptile" while carrying the
+ * parent brand. Used in the header, every hero, every footer and the
+ * "Part of Ceptile" sections.
+ */
+import CeptileAiLogo from './CeptileAiLogo.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  /** Button classes (default: secondary button). Use "btn btn-media" on artwork. */
+  class?: string;
+  /** Kept for API compatibility; the visible label is always "Go to" + the Ceptile logo. */
+  label?: string;
+  /** Icon-only variant (logo only, needs aria-label). */
+  iconOnly?: boolean;
+}
+
+const { class: className = 'btn btn-quiet', iconOnly = false } = Astro.props;
+---
+
+<a
+  href="https://ceptile.com/"
+  target="_blank"
+  rel="noopener"
+  class={className}
+  title="Go to Ceptile — AI search engine with live citations (opens in a new tab)"
+  data-ceptile-link
+  aria-label={iconOnly ? 'Go to Ceptile — AI search engine (opens in a new tab)' : undefined}
+>
+  {
+    iconOnly ? (
+      <CeptileAiLogo class="h-5 w-auto" />
+    ) : (
+      <>
+        Go to
+        <CeptileAiLogo class="h-5 w-auto" alt="Ceptile" />
+        <Icon name="external" class="size-3.5 opacity-70" />
+      </>
+    )
+  }
+  <span class="sr-only"> (opens in a new tab)</span>
+</a>

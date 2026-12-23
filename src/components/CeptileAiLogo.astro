@@ -1,0 +1,31 @@
+---
+/**
+ * Ceptile AI logo (parent company: spiral icon + "Ceptile" wordmark), served
+ * from /brand/. The white artwork shows in dark theme, the black artwork in
+ * light theme; CSS (html[data-theme]) picks the right file. Both files are
+ * tiny PNG/WebP so they load eagerly and switch instantly with the theme.
+ */
+interface Props {
+  class?: string;
+  alt?: string;
+}
+
+const { class: className = 'h-5 w-auto', alt = '' } = Astro.props;
+---
+
+<img
+  src="/brand/ceptile-ai-logo-dark.webp"
+  alt={alt}
+  width="312"
+  height="104"
+  class:list={['ceptile-ai-logo ceptile-ai-logo--dark', className]}
+  decoding="async"
+/>
+<img
+  src="/brand/ceptile-ai-logo-light.webp"
+  alt={alt}
+  width="312"
+  height="104"
+  class:list={['ceptile-ai-logo ceptile-ai-logo--light', className]}
+  decoding="async"
+/>

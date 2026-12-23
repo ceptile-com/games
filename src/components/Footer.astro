@@ -1,0 +1,197 @@
+---
+import { SITE } from '../data/site';
+import { getGames } from '../lib/games';
+import Icon from './Icon.astro';
+import CeptileButton from './CeptileButton.astro';
+import CeptileGamesLogo from './CeptileGamesLogo.astro';
+
+const games = await getGames();
+const year = new Date().getFullYear();
+
+const companyLinks = [
+  { label: 'About', href: '/about/', title: 'About Ceptile Games' },
+  { label: 'Updates', href: '/updates/', title: 'Release notes and site updates' },
+  { label: 'FAQ', href: '/faq/', title: 'Frequently asked questions' },
+  { label: 'Contact', href: '/contact/', title: 'Contact the Ceptile Games team' },
+  { label: 'Press kit', href: '/press/', title: 'Logos, facts and assets for media' },
+  { label: 'RSS feed', href: '/rss.xml', title: 'Subscribe to updates by RSS' },
+];
+
+const browseLinks = [
+  { label: 'Free online games', href: '/free-online-games/', title: 'Free online games to play now' },
+  { label: 'Best free online games', href: '/best-free-online-games/', title: 'The best free online games to play right now' },
+  { label: 'Browser games', href: '/browser-games/', title: 'Browser games that run in any tab' },
+  { label: 'No-download games', href: '/no-download-games/', title: 'Free games with no downloads' },
+  { label: 'Online games for PC', href: '/online-games-for-pc/', title: 'Online games for PC with no download' },
+  { label: 'Games for kids', href: '/games-for-kids/', title: 'Free online games for kids' },
+  { label: 'All online games', href: '/games/', title: 'Browse every Ceptile Games title' },
+];
+
+const legalLinks = [
+  { label: 'Privacy Policy', href: '/privacy/', title: 'How this site handles data' },
+  { label: 'Terms of Use', href: '/terms/', title: 'Terms for using this site' },
+  {
+    label: 'Security',
+    href: '/.well-known/security.txt',
+    title: 'Security contact and disclosure policy (security.txt)',
+  },
+];
+---
+
+<footer class="border-t border-line bg-canvas">
+  <div class="wrap py-12 md:py-16">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))]">
+      <div>
+        <a
+          href="/"
+          class="inline-flex items-center gap-2.5 rounded-control transition-colors hover:text-action"
+          aria-label="Ceptile Games home"
+          title="Ceptile Games home"
+        >
+          <CeptileGamesLogo class="h-7 w-auto" />
+          <span class="font-display text-[1.0625rem] font-bold tracking-[-0.02em]" translate="no">
+            Ceptile Games
+          </span>
+        </a>
+        <p class="mt-4 max-w-[36ch] text-small text-ink-muted">
+          Free, ad-supported browser games from the Ceptile Games division. No downloads, no
+          accounts, and no trackers on this site.
+        </p>
+        <p class="mt-4 text-small">
+          <a
+            class="text-link"
+            href={`mailto:${SITE.email}`}
+            title={`Email ${SITE.email}`}>{SITE.email}</a
+          >
+        </p>
+        <div class="mt-5">
+          <CeptileButton class="btn btn-quiet btn-sm" />
+        </div>
+      </div>
+
+      <nav aria-label="Games">
+        <h2 class="text-label font-semibold tracking-[0.04em] text-ink">Games</h2>
+        <ul class="mt-4 space-y-3 text-small">
+          {
+            games.map((game) => (
+              <li>
+                <a
+                  href={game.data.url}
+                  target="_blank"
+                  rel="noopener"
+                  class="inline-flex items-center gap-1.5 text-ink-muted transition-colors hover:text-ink"
+                  title={`Play ${game.data.name} at ${new URL(game.data.url).host} (opens in a new tab)`}
+                >
+                  {game.data.name}
+                  <Icon name="external" class="size-3.5" />
+                  <span class="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <a href="/games/" class="text-ink-muted transition-colors hover:text-ink" title="Browse every Ceptile Games title">
+              All games
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Ceptile">
+        <h2 class="text-label font-semibold tracking-[0.04em] text-ink">Ceptile</h2>
+        <ul class="mt-4 space-y-3 text-small">
+          {
+            SITE.ecosystem.map((item) => (
+              <li>
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener"
+                  class="inline-flex items-center gap-1.5 text-ink-muted transition-colors hover:text-ink"
+                  title={`${item.name} at ${new URL(item.url).host} (opens in a new tab)`}
+                >
+                  {item.name}
+                  <Icon name="external" class="size-3.5" />
+                  <span class="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <nav aria-label="Company">
+        <h2 class="text-label font-semibold tracking-[0.04em] text-ink">Company</h2>
+        <ul class="mt-4 space-y-3 text-small">
+          {
+            companyLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="text-ink-muted transition-colors hover:text-ink"
+                  title={link.title}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+
+    <nav aria-label="Browse" class="mt-10 border-t border-line pt-6">
+      <ul class="flex flex-wrap items-center gap-x-5 gap-y-2 text-small">
+        <li class="text-label text-ink-soft">Browse</li>
+        {
+          browseLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="text-ink-muted transition-colors hover:text-ink"
+                title={link.title}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div
+      class="mt-6 flex flex-col gap-4 border-t border-line pt-6 text-label text-ink-soft md:flex-row md:items-center md:justify-between"
+    >
+      <p>
+        © {year} Ceptile Games, a division of <a
+          href="https://ceptile.com/"
+          target="_blank"
+          rel="noopener"
+          class="text-link"
+          title="Ceptile — AI search engine (opens in a new tab)">Ceptile</a
+        >. All rights reserved.
+      </p>
+      <ul class="flex flex-wrap items-center gap-x-5 gap-y-2">
+        {
+          legalLinks.map((link) => (
+            <li>
+              <a href={link.href} class="transition-colors hover:text-ink" title={link.title}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a
+            href="#top"
+            class="inline-flex items-center gap-1.5 transition-colors hover:text-ink"
+            title="Back to top of page"
+          >
+            Back to top
+            <Icon name="arrow-up" class="size-3.5" />
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</footer>

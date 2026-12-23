@@ -1,0 +1,24 @@
+---
+/**
+ * Standard closing band. Every page ends with the same full-width canvas
+ * band before the footer, so the page always resolves the same way.
+ */
+interface Props {
+  title: string;
+  text: string;
+}
+
+const { title, text } = Astro.props;
+---
+
+<section class="border-t border-line bg-canvas">
+  <div class="wrap flex flex-col gap-6 py-12 md:flex-row md:items-center md:justify-between md:py-14">
+    <div>
+      <h2 class="text-section">{title}</h2>
+      <p class="mt-2 max-w-[56ch] text-body text-ink-muted">{text}</p>
+    </div>
+    <div class="flex flex-wrap gap-3 self-start md:self-auto">
+      <slot />
+    </div>
+  </div>
+</section>

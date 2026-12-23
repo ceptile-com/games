@@ -1,0 +1,36 @@
+---
+/**
+ * Standard page header band: every interior page opens with the same
+ * canvas band, breadcrumb, title, lead and an actions row that always
+ * includes the "Go to Ceptile" button. Page-specific actions go in the slot.
+ */
+import Breadcrumbs from './Breadcrumbs.astro';
+import CeptileButton from './CeptileButton.astro';
+
+interface Props {
+  title: string;
+  lead?: string;
+  breadcrumbs?: { name: string; path?: string }[];
+}
+
+const { title, lead, breadcrumbs } = Astro.props;
+---
+
+<section class="border-b border-line bg-canvas">
+  <div class="wrap pt-10 pb-10 md:pt-14 md:pb-12">
+    {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
+    <h1
+      class:list={[
+        'text-masthead md:text-[3.25rem] md:leading-[1.05]',
+        breadcrumbs && 'mt-6',
+      ]}
+    >
+      {title}
+    </h1>
+    {lead && <p class="mt-4 max-w-[58ch] text-lead text-ink-muted">{lead}</p>}
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <slot />
+      <CeptileButton class="btn btn-quiet" />
+    </div>
+  </div>
+</section>

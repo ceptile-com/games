@@ -1,0 +1,163 @@
+---
+import { NAV_LINKS } from '../data/site';
+import { LOCALES, localePathFor } from '../i18n/locales';
+import { getGames } from '../lib/games';
+import CeptileGamesLogo from './CeptileGamesLogo.astro';
+import Icon from './Icon.astro';
+import AppearanceMenu from './AppearanceMenu.astro';
+import CeptileButton from './CeptileButton.astro';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => path === href || path.startsWith(href);
+// Keep the visitor on the same page when switching language, where that page
+// has a translated version (catalog and Planet page); otherwise go to its home.
+const langSuffix = path.startsWith('/games/planet')
+  ? 'games/planet'
+  : path === '/games/'
+    ? 'games'
+    : '';
+
+const games = await getGames();
+const featured = games.find((game) => game.data.status === 'live') ?? games[0];
+const featuredHost = featured ? new URL(featured.data.url).host : '';
+const playTitle = featured
+  ? `Play ${featured.data.name} at ${featuredHost} (opens in a new tab)`
+  : '';
+---
+
+<header class="sticky top-0 z-50 border-b border-line bg-surface/90 backdrop-blur-md">
+  <div class="wrap flex min-h-16 flex-wrap items-center justify-between gap-x-3 gap-y-2 py-2">
+    <a
+      href="/"
+      class="flex shrink-0 items-center gap-2.5 rounded-control py-1 transition-colors hover:text-action"
+      aria-label="Ceptile Games home"
+      title="Ceptile Games home"
+    >
+      <CeptileGamesLogo class="h-7 w-auto" />
+      <span class="font-display text-[1.0625rem] font-bold tracking-[-0.02em]" translate="no">
+        Ceptile Games
+      </span>
+    </a>
+
+    <nav aria-label="Main" class="hidden flex-wrap items-center gap-0.5 md:flex lg:gap-1">
+      {
+        NAV_LINKS.map((link) => (
+          <a
+            href={link.href}
+            aria-current={isActive(link.href) ? 'page' : undefined}
+            class:list={[
+              'rounded-control px-2 py-2 text-small font-medium transition-colors lg:px-3',
+              isActive(link.href)
+                ? 'bg-elevated text-ink'
+                : 'text-ink-muted hover:bg-raised hover:text-ink',
+            ]}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex flex-wrap items-center justify-end gap-2">
+      <details class="relative" data-lang-menu>
+        <summary
+          class="icon-btn list-none [&::-webkit-details-marker]:hidden"
+          title="Language — choose a language"
+          aria-label="Language"
+        >
+          <Icon name="globe" class="size-5" />
+        </summary>
+        <div class="menu end-0 top-[calc(100%+1rem)] w-60">
+          <p class="menu-label">Language</p>
+          <ul class="flex max-h-[70vh] flex-col overflow-y-auto">
+            {
+              LOCALES.map((item) => (
+                <li>
+                  <a
+                    href={localePathFor(item.code, langSuffix)}
+                    class="menu-item"
+                    hreflang={item.htmlLang}
+                    lang={item.htmlLang}
+                    aria-current={item.code === 'en' ? 'page' : undefined}
+                    title={`${item.label} (${item.english})`}
+                  >
+                    {item.label}
+                    <span class="ms-auto text-label text-ink-soft">{item.english}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </details>
+
+      <AppearanceMenu />
+
+      <CeptileButton class="btn btn-quiet hidden lg:inline-flex" />
+
+      {
+        featured && (
+          <a
+            href={featured.data.url}
+            target="_blank"
+            rel="noopener"
+            class="btn btn-primary hidden px-3 lg:inline-flex lg:px-4"
+            data-play-game={featured.id}
+            title={playTitle}
+          >
+            {featured.data.playLabel}
+            <Icon name="external" class="size-4" />
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        )
+      }
+
+      <details class="relative md:hidden" data-mobile-menu>
+        <summary
+          class="icon-btn list-none [&::-webkit-details-marker]:hidden"
+          title="Menu"
+          aria-label="Menu"
+        >
+          <Icon name="menu" class="size-5" />
+        </summary>
+        <div class="menu top-[calc(100%+1rem)] right-0 w-64">
+          <nav aria-label="Mobile">
+            <ul class="flex flex-col">
+              {
+                NAV_LINKS.map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      aria-current={isActive(link.href) ? 'page' : undefined}
+                      class="menu-item"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+          <div class="menu-divider"></div>
+          <CeptileButton class="menu-item" />
+          {
+            featured && (
+              <a
+                href={featured.data.url}
+                target="_blank"
+                rel="noopener"
+                class="btn btn-primary mt-1 w-full"
+                data-play-game={featured.id}
+                title={playTitle}
+              >
+                {featured.data.playLabel}
+                <Icon name="external" class="size-4" />
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            )
+          }
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

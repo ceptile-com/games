@@ -1,0 +1,82 @@
+---
+/**
+ * Inline icon set. Every icon is decorative (aria-hidden); the surrounding
+ * control always carries its own accessible name and title tooltip.
+ */
+type IconName =
+  | 'external'
+  | 'arrow-right'
+  | 'arrow-up'
+  | 'search'
+  | 'mail'
+  | 'menu'
+  | 'rss'
+  | 'shield'
+  | 'copy'
+  | 'plus'
+  | 'sun'
+  | 'moon'
+  | 'monitor'
+  | 'sliders'
+  | 'link'
+  | 'check'
+  | 'bookmark'
+  | 'bookmark-on'
+  | 'shuffle'
+  | 'x'
+  | 'arrow-left'
+  | 'home'
+  | 'grid'
+  | 'book'
+  | 'help'
+  | 'globe';
+
+interface Props {
+  name: IconName;
+  class?: string;
+}
+
+const { name, class: className = 'size-4' } = Astro.props;
+
+const paths: Record<IconName, string> = {
+  external: '<path d="M7 17 17 7"/><path d="M8 7h9v9"/>',
+  'arrow-right': '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
+  'arrow-up': '<path d="M12 19V5"/><path d="m6 11 6-6 6 6"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.6 7.2 8.4 5.8 8.4-5.8"/>',
+  menu: '<path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/>',
+  rss: '<path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1" fill="currentColor"/>',
+  shield: '<path d="M12 3.5 19 6v6c0 4.2-2.9 7.2-7 8.5-4.1-1.3-7-4.3-7-8.5V6l7-2.5Z"/><path d="m9 12 2 2 4-4.5"/>',
+  copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5H6a2 2 0 0 0-2 2v9"/>',
+  plus: '<path d="M12 5v14"/><path d="M5 12h14"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/>',
+  moon: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>',
+  monitor: '<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/>',
+  sliders: '<path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2.2"/><circle cx="8.5" cy="17" r="2.2"/>',
+  link: '<path d="M10 13.5a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.3 1.3"/><path d="M14 10.5a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.3-1.3"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7"/>',
+  bookmark: '<path d="M7 4.5h10a1 1 0 0 1 1 1V20l-6-3.5L6 20V5.5a1 1 0 0 1 1-1Z"/>',
+  'bookmark-on': '<path fill="currentColor" stroke="none" d="M7 3.8h10a1.7 1.7 0 0 1 1.7 1.7V20.4L12 16.7 5.3 20.4V5.5A1.7 1.7 0 0 1 7 3.8Z"/>',
+  shuffle: '<path d="M4 7h3.5l9 10H20"/><path d="M17 4l3 3-3 3"/><path d="M4 17h3.5l2.6-2.9"/><path d="M13.9 9.9 16.5 7"/><path d="M17 14l3 3-3 3"/>',
+  x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  'arrow-left': '<path d="M19 12H5"/><path d="m11 6-6 6 6 6"/>',
+  home: '<path d="m3 10.5 9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5.5h4V20"/>',
+  grid: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>',
+  book: '<path d="M6.5 3.5h12a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1h-12a2.5 2.5 0 0 1-2.5-2.5V6A2.5 2.5 0 0 1 6.5 3.5Z"/><path d="M4 17.5h15.5"/>',
+  help: '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.9 2.1c-.8.6-1.5 1.1-1.5 2"/><path d="M12 16.8h.01"/>',
+  globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.5 2.4 3.8 5.3 3.8 8.5s-1.3 6.1-3.8 8.5c-2.5-2.4-3.8-5.3-3.8-8.5S9.5 5.9 12 3.5Z"/>',
+};
+---
+
+<svg
+  class={className}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+  set:html={paths[name]}
+/>

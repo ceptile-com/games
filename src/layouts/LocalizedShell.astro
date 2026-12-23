@@ -1,0 +1,199 @@
+---
+/**
+ * Shared shell for every localized page (/{locale}/, /{locale}/games/,
+ * /{locale}/games/planet/): localized <head> with the full hreflang cluster,
+ * translated header/nav/language menu, translated footer and a <main> slot.
+ */
+import '../styles/global.css';
+import CeptileGamesLogo from '../components/CeptileGamesLogo.astro';
+import CeptileGamesLogoDefs from '../components/CeptileGamesLogoDefs.astro';
+import { CONTENT_UPDATED, SITE } from '../data/site';
+import { formatDate } from '../lib/format';
+import {
+  DEFAULT_LOCALE,
+  LOCALES,
+  localePathFor,
+  localizedAlternates,
+  type LocaleMeta,
+} from '../i18n/locales';
+import type { LocalizedPage } from '../i18n/types';
+
+interface Props {
+  locale: LocaleMeta;
+  /** Chrome strings (skip link, nav, footer, language labels). */
+  content: LocalizedPage;
+  /** Page suffix inside the locale, e.g. "" for home, "games", "games/planet". */
+  suffix?: string;
+  title: string;
+  description: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const { locale, content, suffix = '', title, description, jsonLd } = Astro.props;
+const path = localePathFor(locale.code, suffix);
+const canonical = new URL(path, SITE.url).toString();
+const alternates = localizedAlternates(suffix);
+const others = LOCALES.filter((item) => item.code !== locale.code);
+const planetHref = localePathFor(locale.code, 'games/planet');
+const ld =
+  jsonLd && Object.keys(jsonLd).length > 0
+    ? JSON.stringify({ '@context': 'https://schema.org', ...jsonLd }).replace(/</g, '\\u003c')
+    : '';
+void DEFAULT_LOCALE;
+---
+
+<!doctype html>
+<html lang={locale.htmlLang} dir={locale.dir} data-theme="dark" data-size="1">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {
+      alternates.map((alternate) => (
+        <link
+          rel="alternate"
+          hreflang={alternate.hreflang}
+          href={new URL(alternate.href, SITE.url).toString()}
+        />
+      ))
+    }
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#101014" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content={locale.htmlLang.replace('-', '_')} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/og/ceptile-games.jpg', SITE.url).toString()} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="apple-mobile-web-app-title" content="Ceptile Games" />
+    <meta name="application-name" content="Ceptile Games" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <script is:inline src="/theme.js"></script>
+
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <link rel="preload" href="/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-tight-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="alternate" type="application/rss+xml" title="Ceptile Games updates" href="/rss.xml" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+    <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+    {ld && <script is:inline type="application/ld+json" set:html={ld} />}
+  </head>
+
+  <body class="flex min-h-dvh flex-col bg-surface text-ink">
+    <CeptileGamesLogoDefs />
+    <a class="skip-link" href="#main">{content.skip}</a>
+
+    <header class="sticky top-0 z-50 border-b border-line bg-surface/90 backdrop-blur-md">
+      <div class="wrap flex min-h-16 flex-wrap items-center gap-x-3 gap-y-2 py-2">
+        <a href={localePathFor(locale.code)} class="flex shrink-0 items-center gap-2.5 rounded-control py-1" aria-label="Ceptile Games">
+          <CeptileGamesLogo class="h-7 w-auto" />
+          <span class="font-display text-[1.0625rem] font-bold tracking-[-0.02em]" translate="no">
+            Ceptile Games
+          </span>
+        </a>
+        <nav aria-label="Main" class="ms-auto flex flex-wrap items-center gap-1">
+          <a
+            href={localePathFor(locale.code, 'games')}
+            class="rounded-control px-3 py-2 text-small font-medium text-ink-muted transition-colors hover:bg-raised hover:text-ink"
+          >
+            {content.nav.games}
+          </a>
+          <a href="/about/" class="rounded-control px-3 py-2 text-small font-medium text-ink-muted transition-colors hover:bg-raised hover:text-ink">
+            {content.nav.about}
+          </a>
+          <a href="/contact/" class="rounded-control px-3 py-2 text-small font-medium text-ink-muted transition-colors hover:bg-raised hover:text-ink">
+            {content.nav.contact}
+          </a>
+        </nav>
+        <details class="relative" data-lang-menu>
+          <summary class="btn btn-quiet btn-sm list-none [&::-webkit-details-marker]:hidden" title={content.nav.language}>
+            {content.nav.language}
+          </summary>
+          <div class="menu end-0 top-[calc(100%+0.5rem)] w-60">
+            <ul class="flex flex-col">
+              {
+                LOCALES.map((item) => (
+                  <li>
+                    <a
+                      href={localePathFor(item.code, suffix)}
+                      class="menu-item"
+                      hreflang={item.htmlLang}
+                      lang={item.htmlLang}
+                      aria-current={item.code === locale.code ? 'page' : undefined}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </details>
+      </div>
+    </header>
+
+    <main id="main" class="flex-1 hyphens-auto break-words">
+      <slot />
+    </main>
+
+    <section class="border-t border-line bg-canvas" aria-labelledby="languages-heading">
+      <div class="wrap py-12 md:py-16">
+        <h2 id="languages-heading" class="text-section">{content.languagesHeading}</h2>
+        <p class="mt-2 max-w-[60ch] text-body text-ink-muted">{content.languagesNote}</p>
+        <ul class="mt-6 flex flex-wrap gap-2">
+          {
+            others.map((item) => (
+              <li>
+                <a
+                  href={localePathFor(item.code, suffix)}
+                  class="filter-pill"
+                  hreflang={item.htmlLang}
+                  lang={item.htmlLang}
+                  title={`${item.label} (${item.english})`}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <footer class="border-t border-line bg-surface">
+      <div class="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-8 text-small text-ink-muted">
+        <p>© {new Date().getUTCFullYear()} Ceptile Games — {content.footer.division}</p>
+        <nav aria-label="Footer" class="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <a href={localePathFor(locale.code, 'games')} class="text-link">{content.footer.games}</a>
+          <a href={planetHref} class="text-link">{content.planetName}</a>
+          <a href="/about/" class="text-link">{content.footer.about}</a>
+          <a href="/privacy/" class="text-link">{content.footer.privacy}</a>
+          <a href="/terms/" class="text-link">{content.footer.terms}</a>
+          <a href="/contact/" class="text-link">{content.footer.contact}</a>
+        </nav>
+        <p class="text-ink-soft">
+          <time datetime={CONTENT_UPDATED}>{formatDate(CONTENT_UPDATED)}</time>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

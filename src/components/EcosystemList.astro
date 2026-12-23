@@ -1,0 +1,37 @@
+---
+import { SITE } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<ul class:list={['border-t border-line', className]}>
+  {
+    SITE.ecosystem.map((item) => (
+      <li class="border-b border-line">
+        <a
+          href={item.url}
+          target="_blank"
+          rel="noopener"
+          class="group flex items-start justify-between gap-6 py-4 transition-colors"
+          title={`${item.name} at ${new URL(item.url).host} (opens in a new tab)`}
+        >
+          <span class="min-w-0">
+            <span class="flex items-center gap-1.5 font-display text-[1.0625rem] font-semibold tracking-[-0.01em] text-ink transition-colors group-hover:text-action">
+              {item.name}
+              <Icon name="external" class="size-3.5 text-ink-soft" />
+              <span class="sr-only"> (opens in a new tab)</span>
+            </span>
+            <span class="mt-1 block max-w-[52ch] text-small text-ink-muted">
+              {item.description}
+            </span>
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

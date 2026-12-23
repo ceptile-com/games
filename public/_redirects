@@ -1,0 +1,9 @@
+# Ceptile Games — Cloudflare Pages redirects
+
+# Short link used in bios and campaigns: opens the current flagship game.
+/play https://planet.ceptile.com/ 302
+
+# Friendly legacy paths.
+/privacy-policy /privacy/ 301
+/terms-and-conditions /terms/ 301
+/terms /terms/ 301

@@ -1,0 +1,27 @@
+# robots.txt — https://games.ceptile.com (Ceptile Games)
+#
+# Every crawler is welcome: search engines, AI search, AI assistants and web
+# archives. Everything is allowed except the paths listed below, which are not
+# content: error pages, Cloudflare's edge error assets and internals, and the
+# deployment status file used by the IndexNow workflow.
+#
+# One wildcard group is used on purpose. Under RFC 9309 a crawler that matches
+# a named "User-agent" group ignores the "*" group entirely, so a single
+# group can never accidentally drop a Disallow rule for a named bot.
+#
+# CSS, JavaScript, fonts and images stay crawlable because search engines need
+# them to render pages. The IndexNow key file and llms.txt are allowed too.
+#
+# Sitemap: https://games.ceptile.com/sitemap.xml
+# AI summary: https://games.ceptile.com/llms.txt
+# Full text for models: https://games.ceptile.com/llms-full.txt
+
+User-agent: *
+Allow: /
+
+Disallow: /404.html
+Disallow: /cloudflare/
+Disallow: /cdn-cgi/
+Disallow: /deploy.json
+
+Sitemap: https://games.ceptile.com/sitemap.xml

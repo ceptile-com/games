@@ -1,0 +1,217 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CtaBand from '../components/CtaBand.astro';
+import CeptileSuite from '../components/CeptileSuite.astro';
+import Faq from '../components/Faq.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../data/site';
+import { getGames, gamePath } from '../lib/games';
+import { contactFaqs, faqHubAll } from '../data/faq';
+import {
+  organizationSchema,
+  websiteSchema,
+  webPageSchema,
+  breadcrumbSchema,
+  faqSchema,
+} from '../lib/schema';
+
+const games = await getGames();
+const featured = games.find((game) => game.data.status === 'live') ?? games[0];
+
+const title = 'Contact Ceptile Games — support, privacy and security';
+const description =
+  'Reach the Ceptile Games team for game support, privacy requests, security disclosures and press questions. One email address handles all of them.';
+
+const emailLink = (subject: string) =>
+  `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`;
+
+const channels = [
+  {
+    title: 'Game support',
+    text: 'Questions about a game, a bug to report or feedback on how something plays. Include your device and browser so we can reproduce it.',
+    subject: 'Support',
+  },
+  {
+    title: 'Privacy requests',
+    text: 'Access, deletion or any other data request. This catalog stores nothing about you, so there is usually nothing to export or erase — but we answer every request.',
+    subject: 'Privacy request',
+  },
+  {
+    title: 'Security disclosures',
+    text: 'Found a vulnerability? Report it responsibly and we will look into it and fix it. Our security.txt lists the same address and our disclosure policy.',
+    subject: 'Security disclosure',
+  },
+  {
+    title: 'Press and partnerships',
+    text: 'Media questions, review access, or a proposal for the Ceptile Games division.',
+    subject: 'Press',
+  },
+];
+
+const jsonLd = [
+  organizationSchema(),
+  websiteSchema(),
+  webPageSchema({ path: '/contact/', name: title, description }),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Contact', path: '/contact/' },
+  ]),
+  faqSchema(contactFaqs),
+];
+---
+
+<BaseLayout title={title} description={description} path="/contact/" jsonLd={jsonLd}>
+  <PageHeader
+    title="Contact Ceptile Games"
+    lead="Email is the fastest way to reach the team. One address handles support, privacy, security and press."
+    breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Contact' }]}
+  >
+    <a
+      href={`mailto:${SITE.email}`}
+      class="btn btn-primary"
+      title={`Compose an email to ${SITE.email}`}
+    >
+      <Icon name="mail" class="size-4" />
+      {SITE.email}
+    </a>
+  </PageHeader>
+
+  <section class="wrap py-16 md:py-20" aria-labelledby="channels-heading">
+    <h2 id="channels-heading" class="text-section">What to include</h2>
+    <p class="mt-2 max-w-[56ch] text-body text-ink-muted">
+      Pick the closest subject so your message reaches the right place. Including your device,
+      browser and the exact step where something went wrong helps us answer in the first reply.
+    </p>
+
+    <ul class="mt-8 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2">
+      {
+        channels.map((channel) => (
+          <li class="flex flex-col bg-raised p-6">
+            <h3 class="font-display text-[1.0625rem] font-bold tracking-[-0.01em]">
+              {channel.title}
+            </h3>
+            <p class="mt-2 flex-1 text-small text-ink-muted">{channel.text}</p>
+            <a
+              href={emailLink(channel.subject)}
+              class="mt-5 inline-flex items-center gap-1.5 text-small font-medium text-action transition-colors hover:text-action-hover"
+              title={`Email ${SITE.email} about ${channel.title.toLocaleLowerCase('en')}`}
+            >
+              Email about {channel.title.toLocaleLowerCase('en')}
+              <Icon name="arrow-right" class="size-4" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="mt-10 grid gap-8 border-t border-line pt-10 md:grid-cols-2 md:gap-16">
+      <div>
+        <h2 class="text-section">How we handle messages</h2>
+        <ul class="mt-3 max-w-[52ch] space-y-2 text-body text-ink-muted">
+          <li class="flex gap-3">
+            <span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-action" aria-hidden="true"></span>
+            <span>We aim to reply within two working days.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-action" aria-hidden="true"></span>
+            <span>
+              There is no contact form. The catalog runs no server and no database, so a form would
+              mean collecting data we do not need — email sends your message straight to us.
+            </span>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-action" aria-hidden="true"></span>
+            <span>
+              We use your email only to reply, as described in our
+              <a href="/privacy/" class="text-link" title="Read the Privacy Policy">Privacy Policy</a>.
+            </span>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-section">Help with a game</h2>
+        <p class="mt-2 max-w-[52ch] text-body text-ink-muted">
+          Most questions about a game are answered on its page in the catalog — controls, platforms,
+          saving and offline play.
+        </p>
+        <p class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-small">
+          <a href="/games/" class="text-link" title="Browse every Ceptile Games title">All games</a>
+          {
+            featured && (
+              <a href={gamePath(featured)} class="text-link" title={`Open the ${featured.data.name} page`}>
+                {featured.data.name} page
+              </a>
+            )
+          }
+          <a href="/faq/" class="text-link" title="Read the frequently asked questions">FAQ</a>
+          <a href="/updates/" class="text-link" title="Read release notes">Release notes</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-10 grid gap-8 border-t border-line pt-10 md:grid-cols-2 md:gap-16">
+      <div>
+        <h2 class="text-section">Security</h2>
+        <p class="mt-2 max-w-[52ch] text-body text-ink-muted">
+          Our vulnerability disclosure contact and policy are published in a machine-readable file at
+          /.well-known/security.txt.
+        </p>
+        <p class="mt-4 text-small">
+          <a
+            href="/.well-known/security.txt"
+            class="text-link"
+            title="Security contact and disclosure policy (security.txt)"
+          >
+            Read security.txt
+          </a>
+        </p>
+      </div>
+      <div>
+        <h2 class="text-section">Other Ceptile products</h2>
+        <p class="mt-2 max-w-[52ch] text-body text-ink-muted">
+          Questions about Ceptile AI Search, Ceptile Chat, Ceptile AI Detector, Ceptile WebPage
+          Builder or DecodeWord are best sent through the Ceptile contact page.
+        </p>
+        <p class="mt-4 text-small">
+          <a
+            href="https://ceptile.com/contact"
+            target="_blank"
+            rel="noopener"
+            class="text-link"
+            title="Ceptile contact page (opens in a new tab)"
+          >
+            ceptile.com/contact
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-line" aria-labelledby="contact-faq-heading">
+    <div class="wrap grid gap-10 py-16 md:py-20 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+      <div>
+        <h2 id="contact-faq-heading" class="text-section">Before you write</h2>
+        <p class="mt-3 max-w-[38ch] text-body text-ink-muted">
+          Reply times, bug reports, privacy requests and security disclosures.
+          <a href="/faq/" class="text-link" title="Every frequently asked question">All {faqHubAll.length} questions</a>.
+        </p>
+      </div>
+      <Faq items={contactFaqs} idPrefix="contact-faq" />
+    </div>
+  </section>
+
+  <CeptileSuite
+    id="ceptile-contact-heading"
+    lead="Ceptile Games is part of Ceptile, an AI search engine with live web citations. Questions about Ceptile AI Search, Ceptile Chat, the AI Detector, the WebPage Builder or DecodeWord are best sent from the product's own site."
+  />
+
+  <CtaBand
+    title="See what is live"
+    text="The catalog lists every released title with its controls, platforms and answers."
+  >
+    <a href="/games/" class="btn btn-primary" title="Open the game catalog">Browse games</a>
+    <a href="/updates/" class="btn btn-quiet" title="Read release notes">Updates</a>
+  </CtaBand>
+</BaseLayout>

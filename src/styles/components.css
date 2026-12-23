@@ -1,0 +1,1073 @@
+/* -------------------------------------------------------------------------- */
+/*  Universal UI kit                                                          */
+/*  One style for every button, pill, field, toggle, slider, dropdown, menu   */
+/*  and panel across the site. All colours come from theme tokens, so every   */
+/*  component works in dark and light without extra classes.                  */
+/* -------------------------------------------------------------------------- */
+
+@layer components {
+  /* ----------------------------- Layout ---------------------------------- */
+
+  .wrap {
+    width: 100%;
+    max-width: 75rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  @media (width >= 64rem) {
+    .wrap {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  /* ----------------------------- Buttons --------------------------------- */
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.125rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-control);
+    font-family: var(--font-sans);
+    font-size: var(--text-small);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-ui) var(--ease-ui),
+      border-color var(--duration-ui) var(--ease-ui),
+      color var(--duration-ui) var(--ease-ui);
+  }
+
+  .btn-primary {
+    background-color: var(--color-action);
+    color: var(--color-action-ink);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-action-hover);
+  }
+
+  .btn-quiet {
+    border-color: var(--color-line-strong);
+    background-color: transparent;
+    color: var(--color-ink);
+  }
+
+  .btn-quiet:hover {
+    background-color: var(--color-elevated);
+    border-color: var(--color-ink-soft);
+  }
+
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--color-ink-muted);
+  }
+
+  .btn-ghost:hover {
+    background-color: var(--color-elevated);
+    color: var(--color-ink);
+  }
+
+  .btn-sm {
+    min-height: 2.25rem;
+    padding: 0.375rem 0.875rem;
+    font-size: var(--text-label);
+  }
+
+  .icon-btn {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background-color: transparent;
+    color: var(--color-ink);
+    cursor: pointer;
+    transition:
+      background-color var(--duration-ui) var(--ease-ui),
+      border-color var(--duration-ui) var(--ease-ui),
+      color var(--duration-ui) var(--ease-ui);
+  }
+
+  .icon-btn:hover {
+    background-color: var(--color-elevated);
+    border-color: var(--color-ink-soft);
+  }
+
+  .icon-btn[aria-expanded="true"],
+  .icon-btn[open] {
+    background-color: var(--color-elevated);
+    border-color: var(--color-ink-soft);
+  }
+
+  .text-link {
+    color: var(--color-action);
+    text-decoration-line: underline;
+    text-decoration-color: color-mix(in oklab, var(--color-action) 45%, transparent);
+    text-underline-offset: 0.2em;
+    transition:
+      color var(--duration-ui) var(--ease-ui),
+      text-decoration-color var(--duration-ui) var(--ease-ui);
+  }
+
+  .text-link:hover {
+    color: var(--color-action-hover);
+    text-decoration-color: currentColor;
+  }
+
+  /* --------------------------- Pills & status ---------------------------- */
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    background-color: transparent;
+    color: var(--color-ink-muted);
+    font-size: var(--text-label);
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  /* Pills that sit on top of artwork keep their colours in every theme. */
+  .pill-media {
+    border-color: rgb(255 255 255 / 0.22);
+    background-color: color-mix(in oklab, var(--color-media-scrim) 82%, transparent);
+    color: var(--color-media-ink);
+  }
+
+  .dot {
+    display: inline-block;
+    flex: none;
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-ink-soft);
+  }
+
+  .dot-live {
+    background-color: var(--color-action);
+  }
+
+  .dot-media {
+    background-color: var(--color-media-accent);
+  }
+
+  .dot-media-idle {
+    background-color: var(--color-media-muted);
+  }
+
+  /* ------------------------------- Panels -------------------------------- */
+
+  .panel {
+    background-color: var(--color-raised);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+  }
+
+  .row-line {
+    border-top: 1px solid var(--color-line);
+  }
+
+  /* ------------------------------- Fields -------------------------------- */
+
+  .field-label {
+    display: block;
+    font-size: var(--text-label);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--color-ink-muted);
+  }
+
+  .input,
+  .select {
+    display: block;
+    width: 100%;
+    height: 2.75rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background-color: var(--color-raised);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-small);
+    line-height: 1.4;
+    transition:
+      border-color var(--duration-ui) var(--ease-ui),
+      background-color var(--duration-ui) var(--ease-ui);
+  }
+
+  .input::placeholder {
+    color: var(--color-ink-soft);
+  }
+
+  .input:hover,
+  .select:hover {
+    border-color: var(--color-ink-soft);
+  }
+
+  .select {
+    padding-right: 2rem;
+    cursor: pointer;
+  }
+
+  /* Input with a leading icon inside .input-icon */
+  .input-icon {
+    position: relative;
+  }
+
+  .input-icon > .input {
+    padding-left: 2.25rem;
+  }
+
+  .input-icon > .icon {
+    position: absolute;
+    top: 50%;
+    left: 0.75rem;
+    color: var(--color-ink-soft);
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  /* Filter pills (catalog genres) */
+  .filter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.25rem;
+    padding: 0.3rem 0.9rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-pill);
+    background-color: transparent;
+    color: var(--color-ink-muted);
+    font-family: var(--font-sans);
+    font-size: var(--text-small);
+    line-height: 1.4;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-ui) var(--ease-ui),
+      border-color var(--duration-ui) var(--ease-ui),
+      color var(--duration-ui) var(--ease-ui);
+  }
+
+  .filter-pill:hover {
+    border-color: var(--color-ink-soft);
+    color: var(--color-ink);
+  }
+
+  .filter-pill[aria-pressed="true"] {
+    background-color: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-surface);
+  }
+
+  /* --------------------------- Toggle switch ----------------------------- */
+
+  .switch {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    cursor: pointer;
+  }
+
+  .switch-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .switch-track {
+    position: relative;
+    flex: none;
+    width: 2.5rem;
+    height: 1.5rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-elevated);
+    transition:
+      background-color var(--duration-ui) var(--ease-ui),
+      border-color var(--duration-ui) var(--ease-ui);
+  }
+
+  .switch-thumb {
+    position: absolute;
+    top: 50%;
+    left: 0.1875rem;
+    width: 1rem;
+    height: 1rem;
+    margin-top: -0.5rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-ink-soft);
+    transition:
+      transform var(--duration-ui) var(--ease-ui),
+      background-color var(--duration-ui) var(--ease-ui);
+  }
+
+  .switch-input:checked + .switch-track {
+    background-color: var(--color-action);
+    border-color: var(--color-action);
+  }
+
+  .switch-input:checked + .switch-track .switch-thumb {
+    background-color: var(--color-action-ink);
+    transform: translateX(1rem);
+  }
+
+  .switch-input:focus-visible + .switch-track {
+    outline: 2px solid var(--color-action);
+    outline-offset: 3px;
+  }
+
+  .switch-text {
+    font-size: var(--text-small);
+    color: var(--color-ink);
+  }
+
+  /* ------------------------------ Range ---------------------------------- */
+
+  .range {
+    display: block;
+    width: 100%;
+    height: 1.75rem;
+    margin: 0;
+    accent-color: var(--color-action);
+    cursor: pointer;
+  }
+
+  /* ---------------------- Segmented radio control ------------------------ */
+
+  .segmented {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-control);
+    background-color: var(--color-surface);
+  }
+
+  .segmented-item {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .segmented-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .segmented-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: calc(var(--radius-control) - 2px);
+    color: var(--color-ink-muted);
+    font-size: var(--text-label);
+    font-weight: 600;
+    line-height: 1.3;
+    pointer-events: none;
+    transition:
+      background-color var(--duration-ui) var(--ease-ui),
+      color var(--duration-ui) var(--ease-ui);
+  }
+
+  .segmented-input:hover + .segmented-label {
+    color: var(--color-ink);
+  }
+
+  .segmented-input:checked + .segmented-label {
+    background-color: var(--color-ink);
+    color: var(--color-surface);
+  }
+
+  .segmented-input:focus-visible + .segmented-label {
+    outline: 2px solid var(--color-action);
+    outline-offset: 2px;
+  }
+
+  /* ------------------------------- Menus --------------------------------- */
+
+  .menu {
+    position: absolute;
+    z-index: 60;
+    min-width: 17rem;
+    padding: 0.5rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background-color: var(--color-raised);
+    box-shadow: var(--shadow-menu);
+  }
+
+  .menu-section {
+    padding: 0.5rem 0.75rem 0.375rem;
+    color: var(--color-ink-soft);
+    font-size: var(--text-label);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .menu-item {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.5rem;
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    border-radius: var(--radius-control);
+    background-color: transparent;
+    color: var(--color-ink-muted);
+    font-family: var(--font-sans);
+    font-size: var(--text-small);
+    font-weight: 500;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-ui) var(--ease-ui),
+      color var(--duration-ui) var(--ease-ui);
+  }
+
+  .menu-item:hover {
+    background-color: var(--color-elevated);
+    color: var(--color-ink);
+  }
+
+  .menu-item[aria-current="page"] {
+    background-color: var(--color-elevated);
+    color: var(--color-ink);
+  }
+
+  .menu-divider {
+    height: 1px;
+    margin: 0.375rem 0.5rem;
+    background-color: var(--color-line);
+  }
+
+  /* --------------------------- Misc primitives --------------------------- */
+
+  .kbd {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.125rem 0.5rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 0.25rem;
+    background-color: var(--color-elevated);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-label);
+    font-weight: 500;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--text-small);
+    color: var(--color-ink-soft);
+  }
+
+  .breadcrumb a {
+    color: var(--color-ink-soft);
+    text-decoration: none;
+    transition: color var(--duration-ui) var(--ease-ui);
+  }
+
+  .breadcrumb a:hover {
+    color: var(--color-ink);
+  }
+
+  .breadcrumb [aria-current="page"] {
+    color: var(--color-ink);
+  }
+
+  /* Breadcrumbs printed on artwork keep their colours in every theme. */
+  .breadcrumb-media,
+  .breadcrumb-media li {
+    color: var(--color-media-muted);
+  }
+
+  .breadcrumb-media a {
+    color: var(--color-media-muted);
+  }
+
+  .breadcrumb-media a:hover {
+    color: var(--color-media-ink);
+  }
+
+  .breadcrumb-media [aria-current="page"] {
+    color: var(--color-media-ink);
+  }
+
+  /* On-page table of contents */
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .toc-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding: 0.3rem 0.9rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    color: var(--color-ink-muted);
+    font-size: var(--text-small);
+    text-decoration: none;
+    transition:
+      background-color var(--duration-ui) var(--ease-ui),
+      border-color var(--duration-ui) var(--ease-ui),
+      color var(--duration-ui) var(--ease-ui);
+  }
+
+  .toc-link:hover {
+    border-color: var(--color-ink-soft);
+    background-color: var(--color-elevated);
+    color: var(--color-ink);
+  }
+
+  .skip-link {
+    position: absolute;
+    top: -5rem;
+    left: 1rem;
+    z-index: 100;
+    padding: 0.625rem 1rem;
+    border-radius: var(--radius-control);
+    background-color: var(--color-action);
+    color: var(--color-action-ink);
+    font-size: var(--text-small);
+    font-weight: 600;
+    text-decoration: none;
+    transition: top var(--duration-ui) var(--ease-ui);
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  /* Rendered markdown (Updates entries). Scoped, never global element styles. */
+  .prose-cg > * + * {
+    margin-top: 1rem;
+  }
+
+  .prose-cg :where(p, li) {
+    max-width: 68ch;
+    color: var(--color-ink-muted);
+    font-size: var(--text-body);
+    line-height: 1.65;
+  }
+
+  .prose-cg :where(ul) {
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+
+  .prose-cg :where(li) + :where(li) {
+    margin-top: 0.5rem;
+  }
+
+  .prose-cg :where(li)::marker {
+    color: var(--color-action);
+  }
+
+  .prose-cg :where(h2) {
+    margin-top: 2.5rem;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+
+  .prose-cg :where(h3) {
+    margin-top: 1.75rem;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+
+  .prose-cg :where(ol) {
+    max-width: 68ch;
+    padding-left: 1.25rem;
+    color: var(--color-ink-muted);
+    font-size: var(--text-body);
+    line-height: 1.65;
+    list-style: decimal;
+  }
+
+  .prose-cg :where(ol) > :where(li)::marker {
+    color: var(--color-ink-soft);
+  }
+
+  .prose-cg :where(code) {
+    padding: 0.1em 0.35em;
+    border-radius: 0.25rem;
+    background-color: var(--color-elevated);
+    color: var(--color-ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.82em;
+    overflow-wrap: anywhere;
+  }
+
+  .prose-cg :where(.table-scroll) {
+    max-width: 100%;
+    margin-top: 1.25rem;
+    overflow-x: auto;
+  }
+
+  .prose-cg :where(table) {
+    width: 100%;
+    min-width: 40rem;
+    border-collapse: collapse;
+    font-size: var(--text-small);
+    line-height: 1.55;
+  }
+
+  .prose-cg :where(th) {
+    padding: 0.625rem 0.75rem;
+    border-bottom: 1px solid var(--color-line-strong);
+    color: var(--color-ink);
+    font-weight: 600;
+    text-align: left;
+    vertical-align: bottom;
+  }
+
+  .prose-cg :where(td) {
+    padding: 0.625rem 0.75rem;
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-ink-muted);
+    vertical-align: top;
+  }
+
+  /* Keys and identifiers in tables stay on one line. */
+  .prose-cg :where(td) :where(code) {
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
+
+  .prose-cg :where(strong) {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  .prose-cg :where(a) {
+    color: var(--color-action);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--color-action) 45%, transparent);
+    text-underline-offset: 0.2em;
+  }
+
+  .prose-cg :where(a):hover {
+    color: var(--color-action-hover);
+    text-decoration-color: currentColor;
+  }
+}
+
+  /* Secondary button printed on artwork keeps its colours in every theme. */
+  .btn-media {
+    border-color: rgb(255 255 255 / 0.3);
+    background-color: color-mix(in oklab, var(--color-media-scrim) 72%, transparent);
+    color: var(--color-media-ink);
+  }
+
+  .btn-media:hover {
+    border-color: rgb(255 255 255 / 0.55);
+    background-color: color-mix(in oklab, var(--color-media-scrim) 92%, transparent);
+  }
+
+  /* Links printed on artwork keep their colours in every theme. */
+  .link-media {
+    color: var(--color-media-accent);
+    text-decoration-line: underline;
+    text-decoration-color: color-mix(in oklab, var(--color-media-accent) 45%, transparent);
+    text-underline-offset: 0.2em;
+    transition:
+      color var(--duration-ui) var(--ease-ui),
+      text-decoration-color var(--duration-ui) var(--ease-ui);
+  }
+
+  .link-media:hover {
+    color: var(--color-media-ink);
+    text-decoration-color: currentColor;
+  }
+
+@layer components {
+  /* Secondary icon button printed on artwork keeps its colours in every theme. */
+  .icon-btn-sm {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .icon-btn-media {
+    border-color: rgb(255 255 255 / 0.25);
+    background-color: color-mix(in oklab, var(--color-media-scrim) 72%, transparent);
+    color: var(--color-media-ink);
+  }
+
+  .icon-btn-media:hover {
+    border-color: rgb(255 255 255 / 0.55);
+    background-color: color-mix(in oklab, var(--color-media-scrim) 92%, transparent);
+  }
+
+  /* Hidden SVG sprite host (replaces an inline style attribute, blocked by CSP). */
+  .svg-sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+
+  /* Two-colour logos: the file shown follows the active theme (data-theme on <html>). */
+  .ceptile-ai-logo {
+    display: none;
+  }
+
+  html[data-theme="dark"] .ceptile-ai-logo--dark,
+  html[data-theme="light"] .ceptile-ai-logo--light {
+    display: inline-block;
+  }
+
+  /* Keyboard hint inside a search field */
+  .input-kbd {
+    position: absolute;
+    top: 50%;
+    right: 0.75rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .input-icon > .input.has-kbd {
+    padding-right: 2.75rem;
+  }
+
+  /* Screenshot gallery */
+  .gallery-thumb {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background-color: var(--color-raised);
+    cursor: pointer;
+    transition: border-color var(--duration-ui) var(--ease-ui);
+  }
+
+  .gallery-thumb:hover {
+    border-color: var(--color-ink-soft);
+  }
+
+  .gallery-thumb img {
+    display: block;
+    transition: transform var(--duration-ui) var(--ease-ui);
+  }
+
+  .gallery-thumb:hover img {
+    transform: scale(1.02);
+  }
+
+  .gallery-dialog {
+    width: min(70rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-menu);
+  }
+
+  .gallery-dialog::backdrop {
+    background-color: rgb(0 0 0 / 0.72);
+  }
+
+  .gallery-dialog[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .gallery-slide {
+    margin: 0;
+  }
+
+  .gallery-slide img {
+    display: block;
+    width: 100%;
+    max-height: 70dvh;
+    height: auto;
+    object-fit: contain;
+    border-radius: calc(var(--radius-card) - 0.625rem);
+  }
+
+  .gallery-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Error pages and the client-side status surface                            */
+/* -------------------------------------------------------------------------- */
+
+@layer components {
+  /* The hidden attribute must win over component display rules (.btn and co). */
+  [hidden] {
+    display: none !important;
+  }
+
+  .error-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--text-label);
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+  }
+
+  .code-chip {
+    display: inline-block;
+    max-width: 100%;
+    padding: 0.0625rem 0.375rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.25rem;
+    background-color: var(--color-elevated);
+    color: var(--color-ink);
+    font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
+    font-size: 0.8125em;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  /* Toasts are created by site.ts for uncaught script faults and offline state. */
+  .toast-region {
+    position: fixed;
+    inset-inline: 1rem;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+    pointer-events: none;
+  }
+
+  .toast {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    width: min(28rem, 100%);
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 0.875rem;
+    background-color: var(--color-raised);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-menu);
+    pointer-events: auto;
+  }
+
+  .toast-text {
+    flex: 1 1 12rem;
+    min-width: 0;
+    font-size: var(--text-small);
+    line-height: 1.5;
+  }
+
+  .toast-actions {
+    display: flex;
+    flex: none;
+    gap: 0.5rem;
+    margin-inline-start: auto;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Appearance button icon follows the resolved theme                         */
+/* -------------------------------------------------------------------------- */
+
+@layer components {
+  .appearance-icon {
+    display: none;
+  }
+
+  html[data-theme="dark"] .appearance-icon-dark,
+  html[data-theme="light"] .appearance-icon-light {
+    display: block;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  App-like mobile navigation and touch polish                               */
+/* -------------------------------------------------------------------------- */
+
+@layer components {
+  /* Android-style bottom navigation, phones and small tablets only. */
+  .tabbar {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 45;
+    border-top: 1px solid var(--color-line);
+    background-color: color-mix(in oklab, var(--color-surface) 92%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .tabbar-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin: 0;
+    padding: 0.25rem;
+    list-style: none;
+  }
+
+  .tabbar-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.125rem;
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.25rem 0.125rem;
+    border: 0;
+    border-radius: 0.875rem;
+    background: transparent;
+    color: var(--color-ink-soft);
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      color var(--duration-ui) var(--ease-ui),
+      background-color var(--duration-ui) var(--ease-ui);
+  }
+
+  .tabbar-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 1.75rem;
+    border-radius: var(--radius-pill);
+    transition: background-color var(--duration-ui) var(--ease-ui);
+  }
+
+  .tabbar-item[aria-current="page"] {
+    color: var(--color-action);
+  }
+
+  .tabbar-item[aria-current="page"] .tabbar-icon {
+    background-color: color-mix(in oklab, var(--color-action) 16%, transparent);
+  }
+
+  .tabbar-item:focus-visible {
+    outline: 2px solid var(--color-action);
+    outline-offset: -2px;
+  }
+
+  /* Reserve room for the tab bar on phones so the footer is never covered. */
+  @media (width < 48rem) {
+    body {
+      padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+    }
+  }
+
+  /* Coarse pointers: comfortable Material-style 44px+ targets. */
+  @media (pointer: coarse) {
+    .btn-sm,
+    .filter-pill,
+    .menu-item {
+      min-height: 2.75rem;
+    }
+  }
+
+  /* iOS zooms a focused field whose text is under 16px. */
+  @media (width < 40rem) {
+    .input,
+    .select {
+      font-size: 1rem;
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Touch devices and installed-app feel                                      */
+/* -------------------------------------------------------------------------- */
+
+@layer base {
+  /* Kill the 300ms delay and double-tap zoom on every control. */
+  a,
+  button,
+  summary,
+  label,
+  input,
+  select {
+    touch-action: manipulation;
+  }
+
+  /* App-like press feedback, only where motion is welcome. */
+  @media (prefers-reduced-motion: no-preference) {
+    .btn:active,
+    .icon-btn:active,
+    .menu-item:active,
+    .tabbar-item:active,
+    .filter-pill:active {
+      transform: scale(0.97);
+    }
+  }
+
+  /* Installed (standalone) windows: no rubber-band page bounce. */
+  @media (display-mode: standalone) {
+    html,
+    body {
+      overscroll-behavior-y: none;
+    }
+  }
+}

@@ -1,0 +1,239 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SectionHead from '../components/SectionHead.astro';
+import GameCard from '../components/GameCard.astro';
+import Faq from '../components/Faq.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import CtaBand from '../components/CtaBand.astro';
+import CeptileSuite from '../components/CeptileSuite.astro';
+import Icon from '../components/Icon.astro';
+import { getGames, gamePath } from '../lib/games';
+import {
+  organizationSchema,
+  websiteSchema,
+  collectionPageSchema,
+  breadcrumbSchema,
+  itemListSchema,
+  faqSchema,
+} from '../lib/schema';
+import { browserGamesFaqs as faqs, faqHubAll } from '../data/faq';
+
+const games = await getGames();
+const featured = games[0];
+
+const title = 'Browser Games: Free Online Browser Games | Ceptile Games';
+const description =
+  'Play browser games free in Chrome, Safari, Edge or Firefox. Planet is a 3D WebGL browser game with keyboard and touch controls — no download, no account.';
+const ogImage = '/og/browser-games.jpg';
+const ogImageAlt = 'Planet gameplay screenshot with the caption: free browser games that run in any tab.';
+
+
+const jsonLd = [
+  organizationSchema(),
+  websiteSchema(),
+  collectionPageSchema({ path: '/browser-games/', name: title, description }),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Browser games', path: '/browser-games/' },
+  ]),
+  itemListSchema(games, '/browser-games/', 'Browser games on Ceptile Games'),
+  faqSchema(faqs),
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path="/browser-games/"
+  ogImage={ogImage}
+  ogImageAlt={ogImageAlt}
+  jsonLd={jsonLd}
+>
+  <PageHeader
+    title="Browser games that run in any tab"
+    lead="Browser games run inside the web browser you already have — no installs, no launchers and no app stores. Here is what makes a good one and what Ceptile Games is building."
+    breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Browser games' }]}
+  >
+    {
+      featured && (
+        <>
+          <a
+            href={featured.data.url}
+            target="_blank"
+            rel="noopener"
+            class="btn btn-primary"
+            title={`Play ${featured.data.name} at ${new URL(featured.data.url).host} (opens in a new tab)`}
+          >
+            {featured.data.playLabel}
+            <Icon name="external" class="size-4" />
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+          <a href="/games/" class="btn btn-quiet" title="Browse every Ceptile Games title">
+            All games
+          </a>
+        </>
+      )
+    }
+  </PageHeader>
+
+  <section class="wrap py-16 md:py-20" aria-labelledby="intro-heading">
+    <h2 id="intro-heading" class="text-section">What browser games are</h2>
+    <div class="mt-4 space-y-4">
+      <p class="max-w-[68ch] text-body text-ink-muted">
+        A browser game is a video game you play inside a web page. Nothing is installed on your
+        computer or phone: when you open the page, the browser downloads the game files, runs them
+        in a sandboxed tab and draws the graphics on screen. That is why a browser game can start in
+        seconds and leave no files behind.
+      </p>
+      <p class="max-w-[68ch] text-body text-ink-muted">
+        Ceptile Games is the games division of <a href="https://ceptile.com/" target="_blank" rel="noopener" class="text-link" title="Ceptile — AI search engine with live citations (opens in a new tab)">Ceptile</a>,
+        an AI-powered search engine, and builds free browser games with modern web technology. Our
+        first release,{' '}
+        {featured && (<a href={gamePath(featured)} class="text-link" title={`Read about ${featured.data.name}`}>{featured.data.name}</a>)}, is a 3D
+        off-road driving game rendered with WebGL. More browser games are in development and each
+        one gets a page here on launch day.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-t border-line" aria-labelledby="play-heading">
+    <div class="wrap py-16 md:py-20">
+      <SectionHead
+        id="play-heading"
+        title="Browser games to play right now"
+        description="Free, instant and playable on desktop, phone, tablet and Chromebook."
+      >
+        <a
+          slot="action"
+          href="/games/"
+          class="inline-flex items-center gap-1.5 text-small font-medium text-action transition-colors hover:text-action-hover"
+          title="Search, filter and sort the full catalog"
+        >
+          Open the catalog
+          <Icon name="arrow-right" class="size-4" />
+        </a>
+      </SectionHead>
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {games.map((game) => <GameCard game={game} heading="h3" />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-canvas" aria-labelledby="guide-heading">
+    <div class="wrap grid gap-10 py-16 md:py-20 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+      <div>
+        <h2 id="guide-heading" class="text-section">What makes a good browser game</h2>
+        <p class="mt-3 max-w-[36ch] text-body text-ink-muted">
+          The standards we hold every Ceptile Games release to.
+        </p>
+      </div>
+      <div class="space-y-8">
+        <div>
+          <h3 class="font-display text-[1.125rem] font-bold tracking-[-0.01em]">
+            Starts in seconds, explains itself in one screen
+          </h3>
+          <p class="mt-2 max-w-[68ch] text-body text-ink-muted">
+            A good browser game does not need a tutorial. In Planet you follow an arrow in the sky
+            toward your objectives and drive through a glowing portal to reach the next world. The
+            whole loop is explained the moment you start moving.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-display text-[1.125rem] font-bold tracking-[-0.01em]">
+            WebGL browser games: 3D without a download
+          </h3>
+          <p class="mt-2 max-w-[68ch] text-body text-ink-muted">
+            WebGL lets a web page draw hardware-accelerated 3D graphics through the browser. Planet
+            is built with Three.js and WebGL2, which means full 3D worlds, lighting and weather run
+            on a normal laptop or phone without a download, a plug-in or a launcher.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-display text-[1.125rem] font-bold tracking-[-0.01em]">
+            Works on a Chromebook, a phone and a desktop
+          </h3>
+          <p class="mt-2 max-w-[68ch] text-body text-ink-muted">
+            Each game is designed for the screen it finds. On a desktop or Chromebook you get
+            keyboard controls; on a phone or tablet the page switches to touch controls with steering
+            under the left thumb and GAS, REV, JMP and NOS on the right. The same address works
+            everywhere.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-display text-[1.125rem] font-bold tracking-[-0.01em]">
+            Browser games vs downloadable PC games
+          </h3>
+          <ul class="mt-2 max-w-[68ch] list-disc space-y-2 pl-5 text-body text-ink-muted">
+            <li>No installer and no storage space taken on your device.</li>
+            <li>No app-store account, payment details or permission prompts.</li>
+            <li>Works on managed school or work devices where installs are blocked.</li>
+            <li>Updates arrive automatically the next time you open the page.</li>
+            <li>Optional offline play: Planet installs as a Progressive Web App in one click.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-display text-[1.125rem] font-bold tracking-[-0.01em]">
+            Free browser games, funded by ads
+          </h3>
+          <p class="mt-2 max-w-[68ch] text-body text-ink-muted">
+            Our browser games are free to play. Advertising inside each game covers development and
+            hosting, so there are no paywalls, no energy timers and no subscriptions. The catalog
+            website you are reading carries no ad code and no tracking scripts at all.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-line" aria-labelledby="faq-heading">
+    <div class="wrap grid gap-10 py-16 md:py-20 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+      <div>
+        <h2 id="faq-heading" class="text-section">Browser games: questions</h2>
+        <p class="mt-3 max-w-[38ch] text-body text-ink-muted">
+          Something still unclear? <a href="/contact/" class="text-link" title="Contact Ceptile Games">Send us a message</a>
+          or browse <a href="/faq/" class="text-link" title="Every frequently asked question on Ceptile Games">all {faqHubAll.length} questions</a>.
+        </p>
+      </div>
+      <Faq items={faqs} idPrefix="browser-games-faq" />
+    </div>
+  </section>
+
+  <CeptileSuite
+    lead="Browser games are what Ceptile Games was built for. Ceptile itself is an AI-powered search engine with real-time web search and verifiable citations — the same engineering team builds both."
+  />
+
+  <RelatedLinks
+    title="More ways to find a game"
+    links={[
+      { href: '/free-online-games/', label: 'Free online games', description: 'Play free online games in your browser with no download.' },
+      { href: '/best-free-online-games/', label: 'Best free online games', description: 'How we choose the best free online games to play.' },
+      { href: '/browser-games/', label: 'Browser games', description: 'What browser games are and what makes a good one.' },
+      { href: '/no-download-games/', label: 'No-download games', description: 'Why instant-play games load faster and safer.' },
+      { href: '/online-games-for-pc/', label: 'Online games for PC', description: 'Free games for PC with no download and no install.' },
+      { href: '/games-for-kids/', label: 'Free games for kids', description: 'A parent-friendly look at accounts, ads and content.' },
+    ]}
+  />
+
+  <CtaBand
+    title="Open a browser game now"
+    text="Planet is a free 3D browser game that starts in your tab with no download."
+  >
+    {
+      featured && (
+        <a
+          href={featured.data.url}
+          target="_blank"
+          rel="noopener"
+          class="btn btn-primary"
+          title={`Play ${featured.data.name} at ${new URL(featured.data.url).host} (opens in a new tab)`}
+        >
+          {featured.data.playLabel}
+          <Icon name="external" class="size-4" />
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      )
+    }
+    <a href="/no-download-games/" class="btn btn-quiet" title="Learn about no-download games">No-download games</a>
+  </CtaBand>
+</BaseLayout>

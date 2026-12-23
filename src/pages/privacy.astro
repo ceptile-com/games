@@ -1,0 +1,271 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE, LEGAL_UPDATED } from '../data/site';
+import { formatDate } from '../lib/format';
+import {
+  organizationSchema,
+  websiteSchema,
+  webPageSchema,
+  breadcrumbSchema,
+} from '../lib/schema';
+
+const title = 'Privacy Policy — Ceptile Games';
+const description =
+  'How games.ceptile.com handles data: no cookies, no analytics, no ad code and no third-party scripts on this site. What is stored on your device, and your privacy rights.';
+
+const jsonLd = [
+  organizationSchema(),
+  websiteSchema(),
+  webPageSchema({ path: '/privacy/', name: title, description }),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Privacy Policy', path: '/privacy/' },
+  ]),
+];
+---
+
+<BaseLayout title={title} description={description} path="/privacy/" jsonLd={jsonLd}>
+  <PageHeader
+    title="Privacy Policy"
+    lead="How Ceptile Games handles information on games.ceptile.com — in plain language, with nothing left out."
+    breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Privacy Policy' }]}
+  />
+
+  <article class="wrap max-w-3xl py-12 md:py-16">
+    <p class="text-small text-ink-soft">
+      Effective date <time datetime={LEGAL_UPDATED}>{formatDate(LEGAL_UPDATED)}</time> · Version 1.0
+    </p>
+
+    <div class="panel mt-8 p-6 md:p-8">
+      <h2 class="font-display text-[1.125rem] font-bold tracking-[-0.01em] text-ink">
+        The short version
+      </h2>
+      <ul class="mt-3 space-y-2 text-body text-ink-muted">
+        <li>This is a static catalog website. It sets <strong class="text-ink">no cookies</strong> and runs <strong class="text-ink">no analytics, advertising or tracking</strong>.</li>
+        <li>Every file a page needs — including the fonts — is served from this domain. No third-party scripts load.</li>
+        <li>There are no accounts, no forms and no newsletters, so we hold no profile of you.</li>
+        <li>Your display settings, saved games and recently played games stay in your browser’s local storage and are never sent to us.</li>
+        <li>Our games run on their own addresses (for example planet.ceptile.com) and are funded by ads there. Each game has its own privacy policy.</li>
+        <li>We only receive personal information if you email us, and we use it only to answer you.</li>
+      </ul>
+    </div>
+
+    <div class="prose-cg mt-10">
+      <h2>1. Who we are and what this policy covers</h2>
+      <p>
+        Ceptile Games is the games division of Ceptile (&ldquo;Ceptile Games&rdquo;,
+        &ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;). This privacy policy explains how we
+        handle information in connection with the website at
+        <strong translate="no">{SITE.domain}</strong> (the &ldquo;catalog&rdquo;).
+      </p>
+      <p>
+        This policy covers the catalog only. Our games are separate products served from their own
+        addresses — for example <a href="https://planet.ceptile.com/" target="_blank" rel="noopener">planet.ceptile.com</a> —
+        and each game has its own privacy policy and advertising partners. Other Ceptile products,
+        including the Ceptile AI search engine at ceptile.com, are also covered by their own
+        policies. See <a href="https://ceptile.com/privacy" target="_blank" rel="noopener">Ceptile’s Privacy Policy</a>
+        and <a href="https://ceptile.com/terms" target="_blank" rel="noopener">Ceptile’s Terms of Service</a>
+        for those services.
+      </p>
+      <p>
+        For the catalog, the data controller is Ceptile Games. You can reach us about anything in
+        this policy at <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or through
+        <a href="https://ceptile.com/contact" target="_blank" rel="noopener">ceptile.com/contact</a>.
+      </p>
+
+      <h2>2. Information we do not collect</h2>
+      <p>We do not operate any of the following on the catalog:</p>
+      <ul>
+        <li>Accounts, sign-ups, contact forms, comments or newsletters</li>
+        <li>Cookies, web beacons, pixels, fingerprinting or advertising identifiers</li>
+        <li>Analytics, session recording, A/B testing tools or remarketing tags</li>
+        <li>Advertising code or ad slots</li>
+        <li>Third-party scripts, social embeds, external font CDNs or external image hosts</li>
+      </ul>
+      <p>
+        Because every file a page needs is served from this domain, opening a page on
+        games.ceptile.com does not tell any other company that you visited.
+      </p>
+
+      <h2>3. Cookies and tracking technologies</h2>
+      <p>
+        The catalog sets no cookies and stores no tracking identifiers. It runs no analytics and no
+        advertising. It does not build profiles of visitors, does not track you across sites and
+        does not use automated decision-making about you.
+      </p>
+      <p>
+        Since there is nothing to track, the catalog behaves the same whether or not your browser
+        sends a &ldquo;Do Not Track&rdquo; or Global Privacy Control signal. If we ever add a
+        feature that collects data, we will describe it here and update the effective date before
+        it goes live.
+      </p>
+
+      <h2>4. Information stored on your device</h2>
+      <p>
+        Some features remember your choices or your history of using the catalog. That information
+        is kept in your browser’s local storage on your device. It is never sent to us or to anyone
+        else, and it is removed when you clear your browser’s site data. The catalog uses three
+        local-storage keys:
+      </p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Key</th>
+              <th scope="col">What it stores</th>
+              <th scope="col">Why</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>ceptile-games:settings</code></td>
+              <td>Your display choice (system, light or dark), text-size step and reduced-motion choice.</td>
+              <td>So the appearance menu remembers your preferences between visits and there is no theme flicker on load.</td>
+            </tr>
+            <tr>
+              <td><code>ceptile-games:played</code></td>
+              <td>The IDs of up to eight games you opened with a Play button on this device.</td>
+              <td>So the catalog can show &ldquo;Played before&rdquo; labels and the &ldquo;Continue playing&rdquo; strip.</td>
+            </tr>
+            <tr>
+              <td><code>ceptile-games:saved</code></td>
+              <td>The IDs of games you saved with the bookmark button.</td>
+              <td>So the &ldquo;My games&rdquo; / Saved filter on the catalog works on your device.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        None of this information identifies you, and it never leaves your device. You can delete it
+        at any time by clearing site data for games.ceptile.com in your browser settings.
+      </p>
+
+      <h2>5. Hosting, server logs and security</h2>
+      <p>
+        The catalog is a set of static files hosted on Cloudflare Pages. To deliver pages and
+        protect the service, Cloudflare processes standard request information such as your IP
+        address, browser user agent, requested URL and time of request. We do not use that
+        information to identify you, and we do not enable Cloudflare Web Analytics or any other
+        analytics on this site. Cloudflare’s handling of request data is described in the
+        <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare Privacy Policy</a>.
+      </p>
+      <p>
+        Requests to the catalog are served over HTTPS with a strict Content-Security-Policy, HTTP
+        Strict Transport Security and other security headers. The site has no application server
+        and no database, which keeps its privacy surface small.
+      </p>
+
+      <h2>6. Emails you send us</h2>
+      <p>
+        The only personal information we receive through the catalog is what you choose to email to
+        us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. That will normally be your email
+        address, your message and anything you attach to it. We use it only to reply to you and to
+        handle your request (for example a bug report, a privacy request or a security disclosure).
+      </p>
+      <p>
+        We do not add email senders to marketing lists, and we do not sell or share their details.
+        We keep correspondence only as long as needed for the request, plus any period required by
+        law. Our legal basis for processing is our legitimate interest in answering your message,
+        and, where applicable, compliance with legal obligations.
+      </p>
+
+      <h2>7. Advertising in our games</h2>
+      <p>
+        Ceptile Games titles are free to play and funded by advertising shown inside the game.
+        Advertisements are served inside a game, on that game’s own address (for example
+        planet.ceptile.com), by the game and its advertising partners. They are not served on
+        games.ceptile.com, and the catalog loads no advertising code.
+      </p>
+      <p>
+        When you play a game, that game and its advertising partners may use cookies, local storage
+        or device identifiers on the game’s address, and may process your IP address and device
+        information to deliver and measure ads. Each game has its own privacy policy describing
+        those practices — for Planet, see the
+        <a href="https://planet.ceptile.com/privacy-policy" target="_blank" rel="noopener">Planet Privacy Policy</a>.
+        Parents may also want to review a game’s page and their device’s ad settings before younger
+        children play.
+      </p>
+
+      <h2>8. Children’s privacy</h2>
+      <p>
+        The catalog is intended for a general audience, and our games are designed without chat,
+        social features or accounts. We do not knowingly collect personal information from anyone,
+        including children under 13 (or the equivalent minimum age in your country). Because the
+        catalog collects no personal information, we hold none about a child or anyone else. If you
+        believe a child has emailed us personal information, write to
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a> and we will delete it.
+      </p>
+
+      <h2>9. Your privacy rights</h2>
+      <p>
+        Depending on where you live, you may have rights such as the right to be informed, to
+        access, to correct, to delete, to restrict or object to processing, to data portability and
+        to withdraw consent. You also have the right to lodge a complaint with your data protection
+        authority (for example your local supervisory authority in the EU or the ICO in the UK).
+      </p>
+      <p>
+        Because the catalog collects no personal information, we usually hold nothing to access,
+        correct, delete or port. If you have emailed us, you can ask us to correct or delete that
+        correspondence. To make a request, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+        We may need to ask you to confirm that you sent the message you are asking about, and we
+        will respond within the time required by applicable law (normally within 30 days).
+      </p>
+      <h3>California residents (CCPA / CPRA)</h3>
+      <p>
+        We do not sell personal information, and we do not share it for cross-context behavioural
+        advertising, as those terms are defined by the California Consumer Privacy Act as amended by
+        the California Privacy Rights Act. We have not done so in the preceding twelve months. We
+        do not knowingly collect or sell the personal information of consumers under 16, and we do
+        not collect sensitive personal information. You will not be discriminated against for
+        exercising any privacy right.
+      </p>
+
+      <h2>10. International transfers</h2>
+      <p>
+        Static files are delivered by Cloudflare’s global network from the location closest to you,
+        so request data may be processed in countries other than your own. Any such transfer is
+        handled by Cloudflare under its own safeguards and data-processing agreements.
+      </p>
+
+      <h2>11. Data retention</h2>
+      <p>
+        The catalog keeps no account records and no database of visitors. Local-storage values stay
+        on your device until you clear them. Hosting logs are retained by Cloudflare under its
+        policies. Emails you send us are kept only as long as needed for your request or as
+        required by law.
+      </p>
+
+      <h2>12. Links to other sites</h2>
+      <p>
+        The catalog links to games on their own addresses and to other Ceptile products. Those
+        sites have their own privacy policies and terms, and by following a link you leave
+        games.ceptile.com.
+      </p>
+
+      <h2>13. Changes to this policy</h2>
+      <p>
+        If this policy changes, we will update this page, its effective date and its version
+        number. If we ever add something that collects data — analytics, for example — we will say
+        so here clearly before it goes live.
+      </p>
+
+      <h2>14. Contact us</h2>
+      <p>
+        Questions about this policy or your privacy can go to
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, or to Ceptile through
+        <a href="https://ceptile.com/contact" target="_blank" rel="noopener">ceptile.com/contact</a>.
+        See also our <a href="/terms/">Terms &amp; Conditions</a>.
+      </p>
+    </div>
+  </article>
+
+  <CtaBand
+    title="Explore Ceptile Games"
+    text="See every title in the catalog, or get in touch with the team."
+  >
+    <a href="/games/" class="btn btn-primary" title="Open the game catalog">Browse games</a>
+    <a href="/contact/" class="btn btn-quiet" title="Contact the Ceptile Games team">Contact</a>
+  </CtaBand>
+</BaseLayout>

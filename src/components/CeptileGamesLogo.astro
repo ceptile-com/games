@@ -1,0 +1,15 @@
+---
+/**
+ * Ceptile Games brand mark (gamepad), optimised for dark and light themes.
+ * The artwork lives once in CeptileGamesLogoDefs.astro (included by BaseLayout).
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className = 'h-5 w-auto' } = Astro.props;
+---
+
+<svg class={className} viewBox="0 0 1078 721" width="1078" height="721" aria-hidden="true" focusable="false">
+  <use href="#ceptile-games-logo"></use>
+</svg>

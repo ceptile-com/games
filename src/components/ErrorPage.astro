@@ -1,0 +1,226 @@
+---
+/**
+ * One template for every error page: 4xx, 5xx and Cloudflare's edge codes.
+ * Copy comes from src/data/errors.ts. The page is complete without JavaScript;
+ * site.ts fills the live address and time into the diagnostics row and wires
+ * the copy and report controls.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from './Icon.astro';
+import CeptileButton from './CeptileButton.astro';
+import { SITE, LEGAL_UPDATED } from '../data/site';
+import { HTTP_STATUS_NAMES, errorPagePath, type ErrorEntry } from '../data/errors';
+import { getGames, gamePath } from '../lib/games';
+import { formatDate } from '../lib/format';
+
+interface Props {
+  entry: ErrorEntry;
+}
+
+const { entry } = Astro.props;
+const path = errorPagePath(entry);
+
+const games = await getGames();
+const liveGames = games.filter((game) => game.data.status === 'live');
+
+const destinations = [
+  { label: 'Home', note: 'What Ceptile Games is and what is out now', href: '/' },
+  { label: 'All games', note: 'Every published title, with search and filters', href: '/games/' },
+  ...liveGames.map((game) => ({
+    label: game.data.name,
+    note: 'Controls, platforms, saving and answers',
+    href: gamePath(game),
+  })),
+  { label: 'FAQ', note: 'Common questions about the site and the games', href: '/faq/' },
+  { label: 'Release notes', note: 'What changed, and when', href: '/updates/' },
+  { label: 'Contact', note: 'Report a problem or ask a question', href: '/contact/' },
+];
+
+const badge = `HTTP ${entry.code} · ${entry.name}`;
+const reportSubject = `Error ${entry.code} on ${SITE.domain}`;
+const reportHref = `mailto:${SITE.email}?subject=${encodeURIComponent(reportSubject)}`;
+const statusNamesJson = entry.generic ? JSON.stringify(HTTP_STATUS_NAMES) : '';
+---
+
+<BaseLayout
+  title={entry.title}
+  description={entry.description}
+  path={path}
+  noindex
+  jsonLd={[]}
+>
+  <section
+    class="bg-canvas"
+    aria-labelledby="error-heading"
+    data-error-page
+    data-error-code={entry.code}
+    data-error-generic={entry.generic ? '' : undefined}
+  >
+    <div class="wrap py-16 md:py-24">
+      <div class="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
+        <div class="min-w-0">
+          <p class="error-eyebrow">
+            <span class="dot" aria-hidden="true"></span>
+            <span data-error-badge>{badge}</span>
+          </p>
+
+          <h1
+            id="error-heading"
+            class="mt-4 max-w-[20ch] text-masthead focus:outline-none md:text-[3.5rem] md:leading-[1.04]"
+            tabindex="-1"
+            data-error-heading
+          >
+            {entry.heading}
+          </h1>
+
+          <p class="mt-5 max-w-[56ch] text-lead text-ink-muted">{entry.lead}</p>
+
+          <p class="panel mt-8 flex max-w-[56ch] items-start gap-3 p-4 text-small text-ink-muted">
+            <Icon name="shield" class="mt-0.5 size-4 shrink-0 text-ink-soft" />
+            <span>{entry.note}</span>
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            {
+              entry.retry ? (
+                <a
+                  href=""
+                  class="btn btn-primary"
+                  data-error-retry
+                  title="Reload this address and try the request again"
+                >
+                  Try again
+                </a>
+              ) : (
+                entry.primary && (
+                  <a
+                    href={entry.primary.href}
+                    class="btn btn-primary"
+                    title={entry.primary.label}
+                  >
+                    {entry.primary.label}
+                    <Icon name="arrow-right" class="size-4" />
+                  </a>
+                )
+              )
+            }
+            <a href={entry.secondary.href} class="btn btn-quiet" title={entry.secondary.label}>
+              {entry.secondary.label}
+            </a>
+          </div>
+
+          {
+            entry.search && (
+              <form action="/games/" method="get" role="search" class="mt-8 max-w-[34rem]">
+                <label for="error-search" class="field-label">
+                  Search the catalog
+                </label>
+                <div class="mt-2 flex gap-2">
+                  <div class="input-icon min-w-0 flex-1">
+                    <span class="icon"><Icon name="search" class="size-4" /></span>
+                    <input
+                      id="error-search"
+                      name="q"
+                      type="search"
+                      class="input"
+                      autocomplete="off"
+                      spellcheck="false"
+                      enterkeyhint="search"
+                      placeholder="Try “off-road” or “planet”…"
+                      title="Search every game in the catalog by name, genre or tag"
+                    />
+                  </div>
+                  <button type="submit" class="btn btn-quiet shrink-0" title="Search the catalog">
+                    Search
+                  </button>
+                </div>
+              </form>
+            )
+          }
+        </div>
+
+        <aside class="min-w-0" aria-labelledby="error-next-heading">
+          <h2 class="field-label" id="error-next-heading">Where to go next</h2>
+          <nav class="mt-3" aria-label="Recovery links">
+            <ul class="grid gap-px overflow-hidden rounded-card border border-line bg-line">
+              {
+                destinations.map((destination) => (
+                  <li class="bg-raised">
+                    <a
+                      href={destination.href}
+                      class="flex items-center justify-between gap-4 px-4 py-3 transition-colors hover:bg-elevated"
+                      title={`${destination.label} — ${destination.note}`}
+                    >
+                      <span class="min-w-0">
+                        <span class="block font-display text-[1rem] leading-snug font-semibold tracking-[-0.01em] text-ink">
+                          {destination.label}
+                        </span>
+                        <span class="mt-0.5 block text-small text-ink-muted">{destination.note}</span>
+                      </span>
+                      <Icon name="arrow-right" class="size-4 shrink-0 text-ink-soft" />
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+          <CeptileButton class="btn btn-quiet mt-4 w-full" />
+        </aside>
+      </div>
+
+      <div class="mt-12 border-t border-line pt-6">
+        <h2 class="field-label">Diagnostics</h2>
+        <dl class="mt-3 grid gap-x-8 gap-y-3 text-small sm:grid-cols-3">
+          <div class="min-w-0">
+            <dt class="text-ink-soft">Status</dt>
+            <dd class="mt-0.5 text-ink" data-error-status>{badge}</dd>
+          </div>
+          <div class="min-w-0">
+            <dt class="text-ink-soft">Address</dt>
+            <dd class="mt-0.5 min-w-0">
+              <code class="code-chip" data-error-path>{path}</code>
+            </dd>
+          </div>
+          <div class="min-w-0">
+            <dt class="text-ink-soft">Time (UTC)</dt>
+            <dd class="mt-0.5 text-ink">
+              <time data-error-time>set by your browser</time>
+            </dd>
+          </div>
+        </dl>
+
+        <div class="mt-5 flex flex-wrap gap-2">
+          <button
+            type="button"
+            class="btn btn-quiet btn-sm"
+            data-error-copy
+            hidden
+            title="Copy the status, address and time for a support message"
+          >
+            <Icon name="copy" class="size-4" />
+            <span data-error-copy-text>Copy details</span>
+          </button>
+          <a
+            href={reportHref}
+            class="btn btn-quiet btn-sm"
+            data-error-report
+            title={`Email ${SITE.email} about this error`}
+          >
+            <Icon name="mail" class="size-4" />
+            Report this page
+          </a>
+        </div>
+
+        <p class="mt-4 max-w-[64ch] text-small text-ink-muted">
+          Nothing on this page is sent anywhere. These details stay in your browser unless you copy
+          them or email them to us. Questions about Ceptile’s other tools go through the
+          <a href="https://ceptile.com/contact" target="_blank" rel="noopener" class="text-link" title="Ceptile contact page (opens in a new tab)">Ceptile contact page</a>.
+          This page was last reviewed on
+          <time datetime={LEGAL_UPDATED}>{formatDate(LEGAL_UPDATED)}</time>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {entry.generic && <script is:inline type="application/json" data-status-names set:html={statusNamesJson} />}
+</BaseLayout>

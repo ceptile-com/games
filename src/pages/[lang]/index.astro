@@ -1,0 +1,29 @@
+---
+/**
+ * Localized home pages: /hi/, /es/, /ja/, /fr/, /de/, /pt-br/, /ko/, /it/,
+ * /zh-cn/, /zh-tw/, /ar/ and /ru/. English stays at "/".
+ *
+ * Each page is fully translated through src/i18n/content/<locale>.ts and uses
+ * the localized layout with hreflang alternates for every language.
+ */
+import LocalizedLayout from '../../layouts/LocalizedLayout.astro';
+import { TRANSLATED_LOCALES, type LocaleMeta } from '../../i18n/locales';
+import { LOCALIZED_CONTENT } from '../../i18n/content';
+
+export function getStaticPaths() {
+  return TRANSLATED_LOCALES.map((locale) => ({
+    params: { lang: locale.code },
+    props: { locale },
+  }));
+}
+
+interface Props {
+  locale: LocaleMeta;
+}
+
+const { locale } = Astro.props;
+const content = LOCALIZED_CONTENT[locale.code];
+if (!content) throw new Error(`Missing translation content for locale ${locale.code}`);
+---
+
+<LocalizedLayout locale={locale} content={content} />

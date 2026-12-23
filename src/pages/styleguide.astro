@@ -1,0 +1,283 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import Icon from '../components/Icon.astro';
+
+const title = 'Style guide — Ceptile Games';
+const description =
+  'The universal UI kit used across Ceptile Games: tokens, type scale, buttons, pills, fields, toggles, sliders, menus and panels.';
+
+const surfaces = [
+  { name: 'canvas', cls: 'bg-canvas', hint: 'Page bands, hero, footer' },
+  { name: 'surface', cls: 'bg-surface', hint: 'Default page background' },
+  { name: 'raised', cls: 'bg-raised', hint: 'Cards, panels, menus' },
+  { name: 'elevated', cls: 'bg-elevated', hint: 'Hover and active states' },
+];
+
+const inks = [
+  { name: 'ink', cls: 'text-ink', hint: 'Headings and primary text' },
+  { name: 'ink-muted', cls: 'text-ink-muted', hint: 'Body copy' },
+  { name: 'ink-soft', cls: 'text-ink-soft', hint: 'Meta and captions' },
+  { name: 'action', cls: 'text-action', hint: 'Links and primary actions' },
+];
+
+const demoFaqs = [
+  {
+    question: 'How do accordions behave?',
+    answer:
+      'Each section is a native details element. Sections in the same group close each other, and they work with the keyboard and without JavaScript.',
+  },
+  {
+    question: 'Do controls need JavaScript?',
+    answer:
+      'No. Buttons, fields, selects, switches, sliders and menus are native HTML elements styled by the universal kit. Scripts only add persistence and filtering on top.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/styleguide/" noindex jsonLd={[]}>
+  <PageHeader
+    title="Style guide"
+    lead="One universal kit for every page: tokens, type, buttons, pills, fields, toggles, sliders, menus and panels. Open the Appearance menu to see every token re-map between dark and light."
+    breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Style guide' }]}
+  />
+
+  <section class="wrap py-16 md:py-20" aria-labelledby="colour-heading">
+    <SectionHead
+      id="colour-heading"
+      title="Colour and surfaces"
+      description="Every component reads these tokens, so a theme is a single attribute on the html element."
+    />
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        surfaces.map((item) => (
+          <div class="panel overflow-hidden">
+            <div class="bg-surface p-3">
+              <div
+                class={`h-16 rounded-[0.75rem] border border-line ${item.cls}`}
+                aria-hidden="true"
+              />
+            </div>
+            <div class="border-t border-line p-4">
+              <p class="font-display text-[1.0625rem] font-semibold">{item.name}</p>
+              <p class="mt-1 text-label text-ink-soft">{item.hint}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+    <dl class="mt-6 border-t border-line">
+      {
+        inks.map((item) => (
+          <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-line py-3">
+            <dt class={`font-display text-[1.0625rem] font-semibold ${item.cls}`}>{item.name}</dt>
+            <dd class="text-small text-ink-soft">{item.hint}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="border-y border-line bg-canvas" aria-labelledby="type-heading">
+    <div class="wrap py-16 md:py-20">
+      <SectionHead id="type-heading" title="Typography" description="Inter for text and interface, Inter Tight for display." />
+      <div class="mt-8 space-y-6">
+        <p class="text-masthead">Masthead — Games that open in a tab.</p>
+        <p class="text-stage">Stage — Planet</p>
+        <p class="text-section">Section — What is in Planet</p>
+        <p class="max-w-[60ch] text-lead text-ink-muted">
+          Lead — Ceptile Games is the games division of Ceptile. We build free browser games.
+        </p>
+        <p class="max-w-[68ch] text-body text-ink-muted">
+          Body — Every game is free to play and funded by advertising shown inside the game. There
+          are no accounts to create, no paywalls and no energy timers.
+        </p>
+        <p class="text-small text-ink-muted">
+          Small — Controls, platforms and release dates are listed on each game page.
+        </p>
+        <p class="text-label text-ink-soft">Label — Updated Dec 22, 2026</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap py-16 md:py-20" aria-labelledby="buttons-heading">
+    <SectionHead
+      id="buttons-heading"
+      title="Buttons and links"
+      description="Native buttons and anchors with one shared shape, focus ring, hover state and cursor."
+    />
+    <div class="mt-8 flex flex-wrap items-center gap-4">
+      <a href="#buttons-heading" class="btn btn-primary" title="Primary action">Primary</a>
+      <a href="#buttons-heading" class="btn btn-quiet" title="Secondary action">Secondary</a>
+      <a href="#buttons-heading" class="btn btn-ghost" title="Tertiary action">Ghost</a>
+      <a href="#buttons-heading" class="btn btn-primary btn-sm" title="Small primary action">Small</a>
+      <button type="button" class="btn btn-primary" disabled title="Disabled buttons do not respond">Disabled</button>
+      <button type="button" class="icon-btn" title="Icon button" aria-label="Icon button">
+        <Icon name="sliders" class="size-5" />
+      </button>
+      <button type="button" class="icon-btn" title="Share" aria-label="Share">
+        <Icon name="link" class="size-5" />
+      </button>
+      <a href="#buttons-heading" class="text-link text-small" title="Inline text link">Inline text link</a>
+    </div>
+
+    <SectionHead
+      id="pills-heading"
+      title="Pills and status"
+      description="Compact labels for status, genres and media overlays."
+    />
+    <div class="mt-6 flex flex-wrap items-center gap-2">
+      <span class="pill"><span class="dot dot-live" aria-hidden="true"></span>Live now</span>
+      <span class="pill"><span class="dot" aria-hidden="true"></span>In development</span>
+      <span class="pill">Driving</span>
+      <span class="pill">Off-road</span>
+    </div>
+    <div class="mt-4 inline-flex rounded-card bg-media-scrim p-4">
+      <span class="pill pill-media"><span class="dot dot-media" aria-hidden="true"></span>On artwork</span>
+    </div>
+  </section>
+
+  <section class="border-t border-line" aria-labelledby="controls-heading">
+    <div class="wrap py-16 md:py-20">
+      <SectionHead
+        id="controls-heading"
+        title="Fields and controls"
+        description="Inputs, selects, switches, sliders and segmented radios, all built on native elements."
+      />
+      <div class="mt-8 grid gap-6 lg:grid-cols-2">
+        <div class="panel p-6">
+          <h3 class="font-display text-[1.0625rem] font-bold">Text fields</h3>
+          <div class="mt-4 space-y-4">
+            <div>
+              <label for="demo-search" class="field-label">Search</label>
+              <div class="input-icon mt-2">
+                <span class="icon"><Icon name="search" class="size-4" /></span>
+                <input
+                  id="demo-search"
+                  class="input"
+                  type="search"
+                  placeholder="Try “off-road”…"
+                  autocomplete="off"
+                  spellcheck="false"
+                  title="Search input with leading icon"
+                />
+              </div>
+            </div>
+            <div>
+              <label for="demo-select" class="field-label">Select</label>
+              <select id="demo-select" class="select mt-2" title="Native select styled by the kit">
+                <option>Featured</option>
+                <option>Newest first</option>
+                <option>A to Z</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel p-6">
+          <h3 class="font-display text-[1.0625rem] font-bold">Toggles and sliders</h3>
+          <div class="mt-4 space-y-2">
+            <label class="switch" title="Switch with a native checkbox">
+              <input class="switch-input" type="checkbox" role="switch" checked />
+              <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+              <span class="switch-text">On</span>
+            </label>
+            <label class="switch" title="Switch with a native checkbox">
+              <input class="switch-input" type="checkbox" role="switch" />
+              <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+              <span class="switch-text">Off</span>
+            </label>
+            <div class="pt-2">
+              <label for="demo-range" class="field-label">Range slider</label>
+              <input
+                id="demo-range"
+                class="range mt-1"
+                type="range"
+                min="0"
+                max="4"
+                step="1"
+                value="2"
+                title="Native range input"
+              />
+            </div>
+            <div class="pt-2">
+              <p class="field-label" id="demo-segmented-label">Segmented control</p>
+              <div class="segmented mt-2" role="radiogroup" aria-labelledby="demo-segmented-label">
+                <label class="segmented-item" title="First option">
+                  <input class="segmented-input" type="radio" name="demo-view" checked />
+                  <span class="segmented-label">One</span>
+                </label>
+                <label class="segmented-item" title="Second option">
+                  <input class="segmented-input" type="radio" name="demo-view" />
+                  <span class="segmented-label">Two</span>
+                </label>
+                <label class="segmented-item" title="Third option">
+                  <input class="segmented-input" type="radio" name="demo-view" />
+                  <span class="segmented-label">Three</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <SectionHead
+        id="menus-heading"
+        title="Menus and keys"
+        description="Dropdown panels use the same menu, item and divider classes as the header."
+      />
+      <div class="mt-8 grid gap-6 lg:grid-cols-2">
+        <div class="relative h-64 overflow-hidden rounded-card border border-line bg-canvas">
+          <div class="menu top-6 left-6">
+            <p class="menu-section">Section label</p>
+            <a href="#menus-heading" class="menu-item" title="Menu item">Menu item</a>
+            <a href="#menus-heading" class="menu-item" aria-current="page" title="Active menu item">
+              Active item
+            </a>
+            <div class="menu-divider"></div>
+            <button type="button" class="menu-item" title="Menu action">
+              <Icon name="sliders" class="size-4" />
+              Menu action
+            </button>
+          </div>
+        </div>
+        <div class="panel p-6">
+          <h3 class="font-display text-[1.0625rem] font-bold">Keyboard keys</h3>
+          <p class="mt-3 flex flex-wrap items-center gap-2 text-small text-ink-muted">
+            Press <kbd class="kbd">W</kbd> to accelerate and <kbd class="kbd">Space</kbd> to jump.
+          </p>
+          <dl class="mt-5">
+            <div class="flex items-baseline justify-between gap-4 border-t border-line py-2.5">
+              <dt class="text-small text-ink-muted">Facts row label</dt>
+              <dd class="text-right text-small font-medium text-ink">Value</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 border-t border-line py-2.5">
+              <dt class="text-small text-ink-muted">Another label</dt>
+              <dd class="text-right text-small font-medium text-ink">Another value</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <SectionHead
+        id="accordion-heading"
+        title="Accordion"
+        description="Native details elements, grouped so one section opens at a time."
+      />
+      <div class="mt-6">
+        <Faq items={demoFaqs} idPrefix="styleguide-faq" />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="See the kit in use"
+    text="The catalog, the game page and the Updates feed all build on these same components."
+  >
+    <a href="/games/" class="btn btn-primary" title="Open the game catalog">Browse games</a>
+    <a href="/games/planet/" class="btn btn-quiet" title="Open the Planet page">Planet page</a>
+  </CtaBand>
+</BaseLayout>

@@ -1,0 +1,59 @@
+# IndexNow: tells Bing, Yandex, Seznam, Naver, Yep and Amazon which pages
+# changed, as soon as the Cloudflare Pages deploy for the push is live.
+#
+# How it works
+# - On every push to main: scripts/indexnow.mjs waits for
+#   https://games.ceptile.com/deploy.json to report the pushed commit (the
+#   Pages build sets CF_PAGES_COMMIT_SHA), verifies the key file at /<key>.txt,
+#   maps the changed files to site URLs and POSTs them to
+#   https://api.indexnow.org/indexnow. Docs-only pushes submit nothing.
+# - Run it by hand from the Actions tab ("Run workflow") to submit every URL in
+#   the live sitemap immediately — use this once after the first deploy.
+# - Full reference: docs/INDEXING.md. The key lives in scripts/indexnow-config.mjs.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    name: Wait for the Cloudflare Pages deploy, then ping IndexNow
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout (full history for the diff)
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js (from .nvmrc)
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+
+      - name: Submit to IndexNow
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            # Manual run: submit every URL in the live sitemap straight away.
+            node scripts/indexnow.mjs --all --summary "$GITHUB_STEP_SUMMARY"
+          elif [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
+            # Push: wait for this commit to be live, then submit only what it changed.
+            node scripts/indexnow.mjs --changed="$BEFORE..$COMMIT" --commit "$COMMIT" --wait 1500 --summary "$GITHUB_STEP_SUMMARY"
+          else
+            # First push (all-zero "before"): submit the full live sitemap.
+            node scripts/indexnow.mjs --all --commit "$COMMIT" --wait 1500 --summary "$GITHUB_STEP_SUMMARY"
+          fi

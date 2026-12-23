@@ -1,0 +1,237 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SectionHead from '../components/SectionHead.astro';
+import GameCard from '../components/GameCard.astro';
+import Faq from '../components/Faq.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import CtaBand from '../components/CtaBand.astro';
+import CeptileSuite from '../components/CeptileSuite.astro';
+import Icon from '../components/Icon.astro';
+import { getGames, gamePath } from '../lib/games';
+import {
+  organizationSchema,
+  websiteSchema,
+  collectionPageSchema,
+  breadcrumbSchema,
+  itemListSchema,
+  faqSchema,
+} from '../lib/schema';
+import { noDownloadGamesFaqs as faqs, faqHubAll } from '../data/faq';
+
+const games = await getGames();
+const featured = games[0];
+
+const title = 'Free Online Games With No Downloads to Play | Ceptile Games';
+const description =
+  'Play free online games with no downloads at Ceptile Games. Planet is a 3D off-road driving game that starts right in your browser — nothing to install.';
+const ogImage = '/og/no-download-games.jpg';
+const ogImageAlt =
+  'Planet gameplay screenshot with the caption: free online games with no downloads.';
+
+
+const jsonLd = [
+  organizationSchema(),
+  websiteSchema(),
+  collectionPageSchema({ path: '/no-download-games/', name: title, description }),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'No-download games', path: '/no-download-games/' },
+  ]),
+  itemListSchema(games, '/no-download-games/', 'No-download games on Ceptile Games'),
+  faqSchema(faqs),
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path="/no-download-games/"
+  ogImage={ogImage}
+  ogImageAlt={ogImageAlt}
+  jsonLd={jsonLd}
+>
+  <PageHeader
+    title="Free online games with no downloads"
+    lead="No-download games load in your browser and start in seconds. Nothing to install, nothing from an app store, no permissions to approve."
+    breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'No-download games' }]}
+  >
+    {
+      featured && (
+        <>
+          <a
+            href={featured.data.url}
+            target="_blank"
+            rel="noopener"
+            class="btn btn-primary"
+            title={`Play ${featured.data.name} at ${new URL(featured.data.url).host} (opens in a new tab)`}
+          >
+            {featured.data.playLabel}
+            <Icon name="external" class="size-4" />
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+          <a href="/games/" class="btn btn-quiet" title="Browse every Ceptile Games title">
+            All games
+          </a>
+        </>
+      )
+    }
+  </PageHeader>
+
+  <section class="wrap py-16 md:py-20" aria-labelledby="intro-heading">
+    <h2 id="intro-heading" class="text-section">Play first, install nothing</h2>
+    <div class="mt-4 space-y-4">
+      <p class="max-w-[68ch] text-body text-ink-muted">
+        Most games ask for something before you can play: a download, an account, an app store
+        sign-in or a list of device permissions. No-download games skip all of it. The game is a web
+        page, so pressing Play is the whole install process.
+      </p>
+      <p class="max-w-[68ch] text-body text-ink-muted">
+        Ceptile Games, the games division of <a href="https://ceptile.com/" target="_blank" rel="noopener" class="text-link" title="Ceptile — AI search engine with live citations (opens in a new tab)">Ceptile</a>,
+        builds free online games with no downloads for every device. Our first release, {featured && (<a href={gamePath(featured)} class="text-link" title={`Read about ${featured.data.name}`}>{featured.data.name}</a>)},
+        is a 3D off-road driving game that opens straight from a link — and if you decide you want
+        it permanently, it can be installed as an app in one click.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-t border-line" aria-labelledby="play-heading">
+    <div class="wrap py-16 md:py-20">
+      <SectionHead
+        id="play-heading"
+        title="No-download games to play right now"
+        description="Open a page, press Play and the game starts in your browser."
+      >
+        <a
+          slot="action"
+          href="/games/"
+          class="inline-flex items-center gap-1.5 text-small font-medium text-action transition-colors hover:text-action-hover"
+          title="Search, filter and sort the full catalog"
+        >
+          Open the catalog
+          <Icon name="arrow-right" class="size-4" />
+        </a>
+      </SectionHead>
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {games.map((game) => <GameCard game={game} heading="h3" />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-canvas" aria-labelledby="guide-heading">
+    <div class="wrap grid gap-10 py-16 md:py-20 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+      <div>
+        <h2 id="guide-heading" class="text-section">Why no-download games win</h2>
+        <p class="mt-3 max-w-[36ch] text-body text-ink-muted">
+          Less waiting, less storage and fewer things to trust.
+        </p>
+      </div>
+      <div class="space-y-8">
+        <div>
+          <h3 class="font-display text-[1.125rem] font-bold tracking-[-0.01em]">
+            Online games for PC without installing anything
+          </h3>
+          <p class="mt-2 max-w-[68ch] text-body text-ink-muted">
+            Planet runs in the browser on Windows, macOS, Linux and ChromeOS, so a PC or Chromebook
+            needs no software installed. Keyboard controls are built in: W or the up arrow to
+            accelerate, A and D to steer, Space to jump and Shift for nitro. The same link also
+            works on phones and tablets with touch controls.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-display text-[1.125rem] font-bold tracking-[-0.01em]">
+            Are no-download games safe?
+          </h3>
+          <p class="mt-2 max-w-[68ch] text-body text-ink-muted">
+            A browser game cannot quietly install software or request access to your camera, contacts
+            or files. This catalog page is served over HTTPS with a strict Content-Security-Policy,
+            sets no cookies and loads no third-party scripts. Ads are shown inside the games on
+            their own addresses, and each game has its own privacy policy covering its advertising.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-display text-[1.125rem] font-bold tracking-[-0.01em]">
+            How instant play works
+          </h3>
+          <p class="mt-2 max-w-[68ch] text-body text-ink-muted">
+            When you open a game page, the browser fetches a small HTML file, one stylesheet and the
+            game code, then renders the first frame. Planet draws its 3D worlds with WebGL2 and
+            Three.js, so there is no plug-in and no download step — just a page that becomes a game.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-display text-[1.125rem] font-bold tracking-[-0.01em]">
+            Optional: install Planet to play offline
+          </h3>
+          <p class="mt-2 max-w-[68ch] text-body text-ink-muted">
+            If you want the game to be there when the Wi-Fi is not, Planet can be installed as a
+            Progressive Web App from the browser menu. It opens like an app, loads faster on later
+            visits, and keeps working without a connection. Installing is always your choice — the
+            browser tab is enough to play.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-display text-[1.125rem] font-bold tracking-[-0.01em]">
+            No accounts, no energy timers, no waiting
+          </h3>
+          <p class="mt-2 max-w-[68ch] text-body text-ink-muted">
+            No-download games should not trade one wait for another. Ceptile Games titles never ask
+            you to sign up, never limit how long you can play in a session, and never lock progress
+            behind a purchase. Progress saves in your own browser, so coming back is instant too.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-line" aria-labelledby="faq-heading">
+    <div class="wrap grid gap-10 py-16 md:py-20 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+      <div>
+        <h2 id="faq-heading" class="text-section">No-download games: questions</h2>
+        <p class="mt-3 max-w-[38ch] text-body text-ink-muted">
+          Something still unclear? <a href="/contact/" class="text-link" title="Contact Ceptile Games">Send us a message</a>
+          or browse <a href="/faq/" class="text-link" title="Every frequently asked question on Ceptile Games">all {faqHubAll.length} questions</a>.
+        </p>
+      </div>
+      <Faq items={faqs} idPrefix="no-download-games-faq" />
+    </div>
+  </section>
+
+  <CeptileSuite
+    lead="Ceptile Games is part of Ceptile, an AI search engine that answers questions with verifiable sources. Everything here is built to open as fast as a search result — with no download step in the way."
+  />
+
+  <RelatedLinks
+    title="More ways to find a game"
+    links={[
+      { href: '/free-online-games/', label: 'Free online games', description: 'Play free online games in your browser with no download.' },
+      { href: '/best-free-online-games/', label: 'Best free online games', description: 'How we choose the best free online games to play.' },
+      { href: '/browser-games/', label: 'Browser games', description: 'What browser games are and what makes a good one.' },
+      { href: '/no-download-games/', label: 'No-download games', description: 'Why instant-play games load faster and safer.' },
+      { href: '/online-games-for-pc/', label: 'Online games for PC', description: 'Free games for PC with no download and no install.' },
+      { href: '/games-for-kids/', label: 'Free games for kids', description: 'A parent-friendly look at accounts, ads and content.' },
+    ]}
+  />
+
+  <CtaBand
+    title="Play with nothing to download"
+    text="Planet starts in your browser in seconds — free, ad-supported and no account needed."
+  >
+    {
+      featured && (
+        <a
+          href={featured.data.url}
+          target="_blank"
+          rel="noopener"
+          class="btn btn-primary"
+          title={`Play ${featured.data.name} at ${new URL(featured.data.url).host} (opens in a new tab)`}
+        >
+          {featured.data.playLabel}
+          <Icon name="external" class="size-4" />
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      )
+    }
+    <a href="/games-for-kids/" class="btn btn-quiet" title="Free games for kids">Games for kids</a>
+  </CtaBand>
+</BaseLayout>

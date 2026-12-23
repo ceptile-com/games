@@ -1,0 +1,47 @@
+---
+/**
+ * Editorial "Part of Ceptile" section used in the main content of the site.
+ * It carries a contextual do-follow link to ceptile.com (the Go to Ceptile
+ * button) plus the full list of Ceptile products, each opening on its own
+ * address with rel="noopener" and no nofollow.
+ */
+import EcosystemList from './EcosystemList.astro';
+import CeptileButton from './CeptileButton.astro';
+import CeptileAiLogo from './CeptileAiLogo.astro';
+
+interface Props {
+  /** One or two sentences written for this page (natural, page-specific). */
+  lead: string;
+  heading?: string;
+  id?: string;
+}
+
+const { lead, heading = 'Part of Ceptile', id = 'ceptile-heading' } = Astro.props;
+---
+
+<section class="border-t border-line" aria-labelledby={id}>
+  <div class="wrap grid gap-10 py-16 md:py-20 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+    <div>
+      <a
+        href="https://ceptile.com/"
+        target="_blank"
+        rel="noopener"
+        class="mb-4 inline-flex rounded-control transition-opacity hover:opacity-80"
+        aria-label="Ceptile — AI search engine (opens in a new tab)"
+        title="Ceptile — AI search engine with live citations (opens in a new tab)"
+      >
+        <CeptileAiLogo class="h-8 w-auto" alt="Ceptile — AI search engine" />
+      </a>
+      <h2 id={id} class="text-section">{heading}</h2>
+      <p class="mt-4 max-w-[46ch] text-body text-ink-muted">{lead}</p>
+      <p class="mt-4 max-w-[46ch] text-small text-ink-soft">
+        Ceptile AI Search, Ceptile Chat, Ceptile AI Detector, Ceptile WebPage Builder and DecodeWord
+        are independent products with their own pages and policies.
+      </p>
+      <div class="mt-6">
+        <CeptileButton class="btn btn-quiet" />
+      </div>
+    </div>
+    <EcosystemList />
+  </div>
+</section>

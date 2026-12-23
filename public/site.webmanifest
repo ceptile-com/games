@@ -1,0 +1,95 @@
+{
+  "id": "/",
+  "name": "Ceptile Games — Free Online Games",
+  "short_name": "Ceptile Games",
+  "description": "Free online games that open in a tab: no download, no login, no install. Play Planet, the free 3D off-road driving game, and more to come.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "theme_color": "#101014",
+  "background_color": "#101014",
+  "categories": ["games", "entertainment"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/pwa-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Play Planet",
+      "short_name": "Planet",
+      "description": "Play the free 3D off-road driving game",
+      "url": "/games/planet/?source=pwa",
+      "icons": [{ "src": "/pwa-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "All games",
+      "short_name": "Games",
+      "description": "Browse the full catalog",
+      "url": "/games/?source=pwa",
+      "icons": [{ "src": "/pwa-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Best free online games",
+      "short_name": "Best games",
+      "description": "The best free online games to play right now",
+      "url": "/best-free-online-games/?source=pwa",
+      "icons": [{ "src": "/pwa-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Help and FAQ",
+      "short_name": "FAQ",
+      "description": "Answers about the games, devices and privacy",
+      "url": "/faq/?source=pwa",
+      "icons": [{ "src": "/pwa-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/home-mobile.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Ceptile Games home page on a phone"
+    },
+    {
+      "src": "/screenshots/home-wide.png",
+      "sizes": "1440x900",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Ceptile Games home page on a desktop"
+    }
+  ]
+}

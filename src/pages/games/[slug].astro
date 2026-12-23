@@ -1,0 +1,409 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import CeptileButton from '../../components/CeptileButton.astro';
+import CeptileSuite from '../../components/CeptileSuite.astro';
+import GameCard from '../../components/GameCard.astro';
+import Faq from '../../components/Faq.astro';
+import Gallery from '../../components/Gallery.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE } from '../../data/site';
+import { localizedAlternates } from '../../i18n/locales';
+import { getCover } from '../../lib/covers';
+import { formatDate } from '../../lib/format';
+import { gamePath, getGames, statusLabel, type Game } from '../../lib/games';
+import {
+  organizationSchema,
+  websiteSchema,
+  webPageSchema,
+  breadcrumbSchema,
+  faqSchema,
+  gameSchema,
+} from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const games = await getGames();
+  return games.map((game) => ({ params: { slug: game.id }, props: { game } }));
+}
+
+interface Props {
+  game: Game;
+}
+
+const { game } = Astro.props;
+const d = game.data;
+const path = gamePath(game);
+const cover = getCover(d.coverKey);
+const host = new URL(d.url).host;
+const playTitle = `Play ${d.name} at ${host} (opens in a new tab)`;
+
+const games = await getGames();
+const others = games.filter((item) => item.id !== game.id);
+
+const title = d.seoTitle ?? `${d.name} — free browser game | ${SITE.name}`;
+const description = d.seoDescription ?? d.summary;
+const ogImage = `/og/${game.id}.jpg`;
+
+const facts: { label: string; value: string }[] = [
+  { label: 'Genre', value: d.genres.join(', ') },
+  { label: 'Players', value: d.players },
+  { label: 'Platforms', value: d.platforms.join(', ') },
+  { label: 'Price', value: d.price },
+  { label: 'Released', value: formatDate(d.releasedOn) },
+  { label: 'Last updated', value: formatDate(d.updatedOn) },
+  { label: 'Built with', value: d.tech.join(', ') },
+  {
+    label: 'Languages',
+    value: d.languages === 1 ? 'English' : `${d.languages} languages`,
+  },
+  { label: 'Offline play', value: d.offline ? 'Yes, installable' : 'No' },
+  { label: 'Ads', value: d.ads ? 'Ad-supported' : 'None' },
+  { label: 'Accounts', value: d.accounts ? 'Required' : 'Not needed' },
+  { label: 'Publisher', value: d.publisher },
+];
+
+const toc = [
+  { href: '#about', label: 'About' },
+  { href: '#screenshots', label: 'Screenshots' },
+  { href: '#features', label: 'Features' },
+  { href: '#controls', label: 'Controls' },
+  { href: '#tips', label: 'Tips' },
+  { href: '#faq', label: 'Questions' },
+];
+
+const tips = [
+  'Follow the arrow. The 3D arrow hovering above your truck always points at your nearest objective or the unlocked Quantum Portal.',
+  'Grab what you pass. Coins, Gems, Elixir and Relics collected on the road are what you spend in the Garage on bigger rigs, better tyres, nitro racks and armour.',
+  'Jump first, climb later. Space clears rocks and launches off ramps; hold Shift for nitro when you need speed or to punch through a boulder.',
+  'Heal at the black hole. At either boundary of a planet, steer into the black hole singularity to restore your hull to 100%.',
+  'Change your view. Press V to cycle four camera angles — a wider view makes jumps and hazards easier to read.',
+  'A fresh world every day. The daily challenge gives everyone the same seed each UTC day; share the seed code to race the same planet with friends.',
+  'Stuck or low on time? Press P or Esc to pause, and R to restart the current planet without losing what you have unlocked.',
+];
+
+const jsonLd = [
+  organizationSchema(),
+  websiteSchema(),
+  webPageSchema({ path, name: title, description }),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Games', path: '/games/' },
+    { name: d.name, path },
+  ]),
+  gameSchema(game, ogImage),
+  faqSchema(d.faq),
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  alternates={game.id === 'planet' ? localizedAlternates('games/planet') : []}
+  ogImage={ogImage}
+  ogImageAlt={d.coverAlt}
+  jsonLd={jsonLd}
+>
+  <section class="relative isolate overflow-hidden border-b border-line bg-canvas">
+    <div class="absolute inset-0 -z-10">
+      <Picture
+        src={cover}
+        alt={d.coverAlt}
+        formats={['avif', 'webp']}
+        widths={[640, 960, 1280, 1600, 1920]}
+        sizes="100vw"
+        class="h-full w-full object-cover object-center"
+        loading="eager"
+        fetchpriority="high"
+        decoding="sync"
+        pictureAttributes={{ class: 'block h-full w-full' }}
+      />
+      <div
+        class="absolute inset-0 bg-[linear-gradient(180deg,rgb(11_11_15/0.55)_0%,rgb(11_11_15/0.22)_26%,rgb(11_11_15/0.86)_68%,rgb(11_11_15)_100%)]"
+        aria-hidden="true"
+      >
+      </div>
+      <div
+        class="absolute inset-0 bg-[linear-gradient(90deg,rgb(11_11_15/0.82)_0%,rgb(11_11_15/0.55)_40%,rgb(11_11_15/0)_74%)]"
+        aria-hidden="true"
+      >
+      </div>
+    </div>
+
+    <div class="wrap flex min-h-[27rem] flex-col justify-end pt-10 pb-10 md:min-h-[35rem] md:pt-16 md:pb-14">
+      <Breadcrumbs
+        tone="media"
+        items={[
+          { name: 'Home', path: '/' },
+          { name: 'Games', path: '/games/' },
+          { name: d.name },
+        ]}
+      />
+
+      <p class="mt-8 flex items-center gap-2 text-small font-medium text-media-accent">
+        <span class="dot dot-media" aria-hidden="true"></span>
+        {statusLabel(d.status)}
+      </p>
+      <h1 class="mt-2 text-masthead text-media md:text-[3.75rem] md:leading-[1.02]">{d.name}</h1>
+      <p class="mt-3 max-w-[46ch] text-lead text-media">{d.tagline}</p>
+
+      <ul class="mt-5 flex flex-wrap gap-2" aria-label="At a glance">
+        <li class="pill pill-media">{d.price}</li>
+        <li class="pill pill-media">{d.players}</li>
+        {d.offline && <li class="pill pill-media">Works offline</li>}
+        <li class="pill pill-media">{d.ads ? 'Ad-supported' : 'No ads'}</li>
+      </ul>
+
+      <div class="mt-7 flex flex-wrap items-center gap-x-3 gap-y-3">
+        <a
+          href={d.url}
+          target="_blank"
+          rel="noopener"
+          class="btn btn-primary"
+          data-play-game={game.id}
+          title={playTitle}
+        >
+          {d.playLabel}
+          <Icon name="external" class="size-4" />
+          <span class="sr-only"> (opens {host} in a new tab)</span>
+        </a>
+        <button
+          type="button"
+          class="btn btn-media"
+          data-share
+          title={`Copy the address of this ${d.name} page to the clipboard`}
+        >
+          <span data-share-icon-idle><Icon name="link" class="size-4" /></span>
+          <span data-share-icon-done class="hidden"><Icon name="check" class="size-4" /></span>
+          <span data-share-text>Copy link</span>
+        </button>
+        <CeptileButton class="btn btn-media" />
+        <a href="#about" class="link-media inline-flex items-center gap-1.5 text-small font-medium">
+          About the game
+          <Icon name="arrow-right" class="size-4" />
+        </a>
+      </div>
+      <p class="sr-only" aria-live="polite" data-share-status></p>
+    </div>
+  </section>
+
+  <div class="wrap grid gap-12 py-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-16">
+    <div class="min-w-0 space-y-14 md:space-y-16">
+      <nav aria-label="On this page">
+        <ul class="toc">
+          {
+            toc.map((item) => (
+              <li>
+                <a href={item.href} class="toc-link" title={`Jump to ${item.label.toLowerCase()}`}>
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <section id="about" aria-labelledby="about-heading">
+        <h2 id="about-heading" class="text-section">About {d.name}</h2>
+        <div class="mt-4 space-y-4">
+          {
+            d.about.map((paragraph) => (
+              <p class="max-w-[68ch] text-body text-ink-muted">{paragraph}</p>
+            ))
+          }
+        </div>
+      </section>
+
+      <Gallery shots={d.screenshots} gameName={d.name} />
+
+      <section id="features" aria-labelledby="features-heading">
+        <h2 id="features-heading" class="text-section">What is in {d.name}</h2>
+        <div
+          class="mt-6 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2"
+        >
+          {
+            d.features.map((feature) => (
+              <div class="bg-raised p-6">
+                <h3 class="font-display text-[1.0625rem] leading-snug font-bold tracking-[-0.01em]">
+                  {feature.title}
+                </h3>
+                <p class="mt-2 text-small text-ink-muted">{feature.text}</p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section id="controls" aria-labelledby="controls-heading">
+        <h2 id="controls-heading" class="text-section">Controls</h2>
+        <p class="mt-2 max-w-[60ch] text-body text-ink-muted">
+          Play with a keyboard on desktop and Chromebook, or with the on-screen buttons on a phone
+          or tablet.
+        </p>
+        <div class="mt-6 grid gap-6 lg:grid-cols-2">
+          <div class="panel p-6">
+            <h3 class="font-display text-[1.0625rem] font-bold">Keyboard</h3>
+            <dl class="mt-4">
+              {
+                d.controls.keyboard.map((row) => (
+                  <div class="flex items-baseline justify-between gap-4 border-t border-line py-2.5">
+                    <dt class="text-small text-ink-muted">{row.action}</dt>
+                    <dd class="text-right">
+                      <kbd class="kbd" title="Keyboard key">{row.keys}</kbd>
+                    </dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </div>
+
+          <div class="panel p-6">
+            <h3 class="font-display text-[1.0625rem] font-bold">Touch</h3>
+            <dl class="mt-4">
+              {
+                d.controls.touch.map((row) => (
+                  <div class="flex items-baseline justify-between gap-4 border-t border-line py-2.5">
+                    <dt class="text-small text-ink-muted">{row.action}</dt>
+                    <dd class="text-right text-small font-medium text-ink">{row.keys}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+            <p class="mt-4 text-label text-ink-soft">
+              Touch controls appear automatically on phones and tablets.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="tips" aria-labelledby="tips-heading">
+        <h2 id="tips-heading" class="text-section">Tips for new drivers</h2>
+        <p class="mt-2 max-w-[60ch] text-body text-ink-muted">
+          Seven habits that make the first ten planets much easier.
+        </p>
+        <ol class="mt-6 space-y-4">
+          {tips.map((tip) => (
+            <li class="flex gap-4">
+              <span class="mt-2 size-1.5 shrink-0 rounded-full bg-action" aria-hidden="true" />
+              <p class="max-w-[68ch] text-body text-ink-muted">{tip}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="mt-6 text-small text-ink-soft">
+          Playing on a phone? <a href="#controls" class="text-link" title="Jump to the control tables">The control tables</a>
+          list the touch buttons. Found a problem? <a href="/contact/" class="text-link" title="Report a bug to Ceptile Games">Report a bug</a>.
+        </p>
+      </section>
+
+      <section id="faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" class="text-section">{d.name} questions</h2>
+        <p class="mt-2 max-w-[60ch] text-body text-ink-muted">
+          Everything players ask about {d.name}, answered. Looking for something else?
+          <a href="/faq/" class="text-link" title="Every frequently asked question on Ceptile Games">Browse the full FAQ</a>.
+        </p>
+        <div class="mt-4">
+          <Faq items={d.faq} idPrefix={`${game.id}-faq`} />
+        </div>
+      </section>
+    </div>
+
+    <aside class="min-w-0" aria-label={`${d.name} at a glance`}>
+      <div class="panel p-6 lg:sticky lg:top-24">
+        <a
+          href={d.url}
+          target="_blank"
+          rel="noopener"
+          class="btn btn-primary w-full"
+          data-play-game={game.id}
+          title={playTitle}
+        >
+          {d.playLabel}
+          <Icon name="external" class="size-4" />
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+        <button
+          type="button"
+          class="btn btn-quiet mt-2 w-full"
+          data-save-game={game.id}
+          data-game-name={d.name}
+          aria-pressed="false"
+          title={`Save ${d.name} to My games`}
+        >
+          <span data-save-icon-off><Icon name="bookmark" class="size-4" /></span>
+          <span data-save-icon-on class="hidden"><Icon name="bookmark-on" class="size-4" /></span>
+          <span data-save-text>Save to My games</span>
+        </button>
+        <p class="mt-2 text-center text-label text-ink-soft">Plays on {host}</p>
+
+        <dl class="mt-5">
+          {
+            facts.map((fact) => (
+              <div class="flex items-start justify-between gap-4 border-t border-line py-2.5 text-small">
+                <dt class="shrink-0 text-ink-soft">{fact.label}</dt>
+                <dd class="text-right font-medium text-ink">{fact.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        <p class="mt-5 border-t border-line pt-5 text-small">
+          <a href="/contact/" class="text-link" title="Report a bug or send feedback about this game">Report a bug</a>
+        </p>
+
+        {
+          d.links.length > 0 && (
+            <ul class="mt-4 space-y-2.5">
+              {d.links.map((link) => (
+                <li>
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex items-center gap-1.5 text-small font-medium text-action transition-colors hover:text-action-hover"
+                    title={`${link.label} at ${new URL(link.url).host} (opens in a new tab)`}
+                  >
+                    {link.label}
+                    <Icon name="external" class="size-3.5" />
+                    <span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+    </aside>
+  </div>
+
+  {
+    others.length > 0 && (
+      <section class="border-t border-line" aria-labelledby="more-games-heading">
+        <div class="wrap py-16 md:py-20">
+          <h2 id="more-games-heading" class="text-section">
+            More games from Ceptile Games
+          </h2>
+          <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {others.map((item) => (
+              <GameCard game={item} heading="h3" />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <CeptileSuite
+    id="ceptile-game-heading"
+    lead={`${d.name} is published by Ceptile Games, the games division of Ceptile — an AI search engine with real-time web search and verifiable live citations. The rest of the suite covers private chat, AI detection, webpage building and word puzzles.`}
+  />
+
+  <CtaBand
+    title="More games are on the way"
+    text={`${d.name} is one of the titles from Ceptile Games. New releases are added to the catalog on launch day.`}
+  >
+    <a href="/games/" class="btn btn-quiet" title="Browse every Ceptile Games title">All games</a>
+    <a href="/updates/" class="btn btn-quiet" title="Read release notes">Updates</a>
+  </CtaBand>
+</BaseLayout>

@@ -1,0 +1,264 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SectionHead from '../components/SectionHead.astro';
+import GameCard from '../components/GameCard.astro';
+import Faq from '../components/Faq.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import CtaBand from '../components/CtaBand.astro';
+import CeptileSuite from '../components/CeptileSuite.astro';
+import Icon from '../components/Icon.astro';
+import { getGames } from '../lib/games';
+import {
+  organizationSchema,
+  websiteSchema,
+  collectionPageSchema,
+  breadcrumbSchema,
+  itemListSchema,
+  faqSchema,
+} from '../lib/schema';
+import { onlineGamesForPcFaqs as faqs, faqHubAll } from '../data/faq';
+
+const games = await getGames();
+const featured = games[0];
+
+const title = 'Online Games for PC — Free Games, No Download | Ceptile Games';
+const description =
+  'Play online games for PC free in your browser. Free games for PC with no download, no install and no login — works on Windows, macOS, Linux and ChromeOS.';
+const ogImage = '/og/online-games-for-pc.jpg';
+const ogImageAlt =
+  'Planet gameplay on a PC screen with the caption: online games for PC, free with no download.';
+
+const jsonLd = [
+  organizationSchema(),
+  websiteSchema(),
+  collectionPageSchema({ path: '/online-games-for-pc/', name: title, description }),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Online games for PC', path: '/online-games-for-pc/' },
+  ]),
+  itemListSchema(games, '/online-games-for-pc/', 'Free online games for PC on Ceptile Games'),
+  faqSchema(faqs),
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path="/online-games-for-pc/"
+  ogImage={ogImage}
+  ogImageAlt={ogImageAlt}
+  jsonLd={jsonLd}
+>
+  <PageHeader
+    title="Online games for PC — free, no download"
+    lead="Play online games for PC straight from your browser. Free games for PC with no download, no install and no login — on Windows, macOS, Linux and ChromeOS."
+    breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Online games for PC' }]}
+  >
+    {
+      featured && (
+        <>
+          <a
+            href={featured.data.url}
+            target="_blank"
+            rel="noopener"
+            class="btn btn-primary"
+            title={`Play ${featured.data.name} at ${new URL(featured.data.url).host} (opens in a new tab)`}
+          >
+            {featured.data.playLabel}
+            <Icon name="external" class="size-4" />
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+          <a href="/games/" class="btn btn-quiet" title="Browse every Ceptile Games title">
+            All games
+          </a>
+        </>
+      )
+    }
+  </PageHeader>
+
+  <section class="wrap py-16 md:py-20" aria-labelledby="intro-heading">
+    <h2 id="intro-heading" class="text-section">Free games for PC, without the installer</h2>
+    <div class="mt-4 space-y-4">
+      <p class="max-w-[68ch] text-body text-ink-muted">
+        Online games for PC used to mean a download, a launcher and a long install. A browser game
+        skips all three: free games for PC now run in Chrome, Edge, Firefox or Safari at the same
+        speed a web page opens, using WebGL for real 3D graphics. Ceptile Games publishes free games
+        for PC that open in a tab, cost nothing and ask for no account.
+      </p>
+      <p class="max-w-[68ch] text-body text-ink-muted">
+        Planet, our first release, is an endless 3D off-road driving game that runs on any laptop or
+        desktop that can play HD video — no gaming rig required. If you are looking for free online
+        games for PC with no download, nothing to install and no login, you are in the right place.
+        Ceptile Games is the games division of
+        <a
+          href="https://ceptile.com/"
+          target="_blank"
+          rel="noopener"
+          class="text-link"
+          title="Ceptile — AI search engine with live citations (opens in a new tab)">Ceptile</a
+        >, an AI search engine with live web citations.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-t border-line" aria-labelledby="play-heading">
+    <div class="wrap py-16 md:py-20">
+      <SectionHead
+        id="play-heading"
+        title="Online games for PC you can play right now"
+        description="Every title below runs in your browser on Windows, macOS, Linux or ChromeOS, with nothing to download and nothing to install."
+      >
+        <a
+          slot="action"
+          href="/games/"
+          class="inline-flex items-center gap-1.5 text-small font-medium text-action transition-colors hover:text-action-hover"
+          title="Search, filter and sort the full catalog"
+        >
+          Open the catalog
+          <Icon name="arrow-right" class="size-4" />
+        </a>
+      </SectionHead>
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {games.map((game) => <GameCard game={game} heading="h3" />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-canvas" aria-labelledby="guide-heading">
+    <div class="wrap grid gap-10 py-16 md:py-20 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+      <div>
+        <h2 id="guide-heading" class="text-section">What you need for online games for PC</h2>
+        <p class="mt-3 max-w-[36ch] text-body text-ink-muted">
+          The hardware, browsers and controls behind free PC games that run in a tab.
+        </p>
+      </div>
+      <div class="space-y-8">
+        <div>
+          <h3 class="font-display text-[1.125rem] font-bold tracking-[-0.01em]">
+            Any modern PC works
+          </h3>
+          <p class="mt-2 max-w-[68ch] text-body text-ink-muted">
+            Online games for PC do not need a dedicated graphics card. Planet renders its 3D worlds
+            with WebGL 2, which is built into current browsers and uses the graphics hardware a
+            laptop already has. If your computer streams HD video smoothly, it will run these free
+            games for PC. The same page adapts to phone and tablet screens when you open it there.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-display text-[1.125rem] font-bold tracking-[-0.01em]">
+            Supported systems and browsers
+          </h3>
+          <ul class="mt-3 grid gap-2 text-small text-ink-muted sm:grid-cols-2">
+            <li><strong class="text-ink">Windows 10 and 11</strong> — Chrome, Edge, Firefox</li>
+            <li><strong class="text-ink">macOS</strong> — Safari, Chrome, Firefox, Edge</li>
+            <li><strong class="text-ink">Linux</strong> — Chrome, Chromium, Firefox</li>
+            <li><strong class="text-ink">ChromeOS</strong> — Chrome on any Chromebook</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-display text-[1.125rem] font-bold tracking-[-0.01em]">
+            Free games for PC with no download
+          </h3>
+          <p class="mt-2 max-w-[68ch] text-body text-ink-muted">
+            A browser game lives at a web address instead of a program folder. That means there is
+            no download for free pc games: no installer, no launcher to update and no disk space
+            used beyond the browser cache. Install Planet as a Progressive Web App
+            from the browser menu if you want it to open offline — that is optional, and it is the
+            only way anything is ever saved to the computer.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-display text-[1.125rem] font-bold tracking-[-0.01em]">
+            Keyboard controls for browser games on PC
+          </h3>
+          <p class="mt-2 max-w-[68ch] text-body text-ink-muted">
+            On a desktop or laptop, Planet uses the keyboard: <strong class="text-ink">W</strong> or
+            the up arrow accelerates, <strong class="text-ink">A</strong> and{' '}
+            <strong class="text-ink">D</strong> steer, <strong class="text-ink">Space</strong>{' '}
+            jumps and <strong class="text-ink">Shift</strong> fires nitro. A mouse is optional. Open
+            the game in fullscreen with your browser’s own fullscreen shortcut for a bigger view —
+            nothing extra needs to be installed.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-display text-[1.125rem] font-bold tracking-[-0.01em]">
+            Online games with no login and no install
+          </h3>
+          <p class="mt-2 max-w-[68ch] text-body text-ink-muted">
+            Nothing asks for an email address, a password or a phone number. Your progress saves in
+            your own browser on that PC, so closing the tab and coming back later picks up where you
+            left off. That makes these free games a good fit for shared family computers, school
+            Chromebooks and work laptops where installing software is not an option.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-display text-[1.125rem] font-bold tracking-[-0.01em]">
+            Why the games for PC are free
+          </h3>
+          <p class="mt-2 max-w-[68ch] text-body text-ink-muted">
+            Advertising shown inside the games pays for development and hosting, so free online games
+            for PC stay free from the first click to the last, with no loot boxes, no purchases and
+            no energy timers. The catalog website you are reading carries no ads and no third-party
+            scripts. More browser games are on the way — follow the
+            <a href="/updates/" class="text-link" title="Read release notes">Updates</a> page or the{' '}
+            <a href="/rss.xml" class="text-link" title="Subscribe by RSS">RSS feed</a>, or read how
+            we pick the
+            <a href="/best-free-online-games/" class="text-link" title="Best free online games">best free online games</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-line" aria-labelledby="faq-heading">
+    <div class="wrap grid gap-10 py-16 md:py-20 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+      <div>
+        <h2 id="faq-heading" class="text-section">Online games for PC: questions</h2>
+        <p class="mt-3 max-w-[38ch] text-body text-ink-muted">
+          Something still unclear? <a href="/contact/" class="text-link" title="Contact Ceptile Games">Send us a message</a>
+          or browse <a href="/faq/" class="text-link" title="Every frequently asked question on Ceptile Games">all {faqHubAll.length} questions</a>.
+        </p>
+      </div>
+      <Faq items={faqs} idPrefix="pc-games-faq" />
+    </div>
+  </section>
+
+  <CeptileSuite
+    lead="Ceptile Games is the games division of Ceptile, an AI search engine that searches the live web and answers with live citations. The catalog and these guides are published by the same team that builds the rest of the Ceptile suite."
+  />
+
+  <RelatedLinks
+    title="More ways to find a game"
+    links={[
+      { href: '/free-online-games/', label: 'Free online games', description: 'Play free online games in your browser with no download.' },
+      { href: '/browser-games/', label: 'Browser games', description: 'What browser games are and what makes a good one.' },
+      { href: '/no-download-games/', label: 'No-download games', description: 'Why instant-play games load faster and safer.' },
+      { href: '/best-free-online-games/', label: 'Best free online games', description: 'How we choose the best free online games to play.' },
+      { href: '/games-for-kids/', label: 'Free games for kids', description: 'A parent-friendly look at accounts, ads and content.' },
+      { href: '/games/', label: 'All games', description: 'Search, filter and sort the full Ceptile Games catalog.' },
+    ]}
+  />
+
+  <CtaBand
+    title="Play a free PC game now"
+    text="Planet is free, ad-supported and runs in your browser with no download and no install."
+  >
+    {
+      featured && (
+        <a
+          href={featured.data.url}
+          target="_blank"
+          rel="noopener"
+          class="btn btn-primary"
+          title={`Play ${featured.data.name} at ${new URL(featured.data.url).host} (opens in a new tab)`}
+        >
+          {featured.data.playLabel}
+          <Icon name="external" class="size-4" />
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      )
+    }
+    <a href="/games/" class="btn btn-quiet" title="Browse every Ceptile Games title">All games</a>
+  </CtaBand>
+</BaseLayout>

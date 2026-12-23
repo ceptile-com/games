@@ -1,0 +1,13 @@
+---
+/**
+ * 404. Astro writes this file to dist/404.html, which Cloudflare Pages serves
+ * with a real 404 status for every address that does not exist.
+ */
+import ErrorPage from '../components/ErrorPage.astro';
+import { getError } from '../data/errors';
+
+const entry = getError('404');
+if (!entry) throw new Error('Missing 404 entry in src/data/errors.ts');
+---
+
+<ErrorPage entry={entry} />

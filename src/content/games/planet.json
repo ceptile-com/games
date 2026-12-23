@@ -1,0 +1,273 @@
+{
+  "name": "Planet",
+  "url": "https://planet.ceptile.com/",
+  "tagline": "Endless 3D off-road driving across alien planets.",
+  "seoTitle": "Planet — Free Online 3D Off-Road Driving Game | Ceptile Games",
+  "seoDescription": "Play Planet free online: an endless 3D off-road driving game across alien planets. Free browser game, no download, no account, works offline.",
+  "summary": "Drive evolving monster trucks and 6x6 rovers across procedurally generated alien worlds, chase the sky arrow through your objectives, jump a Quantum Portal and evolve your rig for the next planet.",
+  "status": "live",
+  "releasedOn": "2026-12-20",
+  "updatedOn": "2026-12-20",
+  "genres": [
+    "Driving",
+    "Racing",
+    "Off-road"
+  ],
+  "tags": [
+    "3D",
+    "Endless",
+    "Single player",
+    "Offline",
+    "Daily challenge",
+    "Monster truck",
+    "No download"
+  ],
+  "price": "Free",
+  "players": "Single player",
+  "platforms": [
+    "Desktop",
+    "Phone",
+    "Tablet",
+    "Chromebook"
+  ],
+  "tech": [
+    "Three.js",
+    "WebGL2",
+    "React 19",
+    "Vite 8",
+    "Progressive Web App"
+  ],
+  "languages": 13,
+  "languageCodes": [
+    "en",
+    "hi",
+    "es",
+    "ja",
+    "fr",
+    "de",
+    "pt-BR",
+    "ko",
+    "it",
+    "zh-CN",
+    "zh-TW",
+    "ar",
+    "ru"
+  ],
+  "offline": true,
+  "ads": true,
+  "accounts": false,
+  "publisher": "Ceptile Games",
+  "coverKey": "planet-shot-2",
+  "coverAlt": "Planet gameplay: the Sport Compact driving at 88 km/h with nitro flames across a cratered alien planet, its HUD showing hull, nitro and the mission.",
+  "playLabel": "Play Planet",
+  "order": 1,
+  "about": [
+    "Planet is a free 3D off-road driving game that runs in the browser. You start on a cratered basalt plain in a nimble Sport Compact, follow the 3D sky arrow toward your objectives, and drive through a glowing Quantum Portal to reach the next world — where gravity, grip, weather and hazards all change.",
+    "Every planet is generated from a deterministic seed, so hills, ramps, hazards and collectibles are different each run while staying possible to finish. Coins, Gems, Elixir and Relics you collect on the road are spent in the Garage on bigger rigs, better tyres, nitro racks, armour and paint, from your first Sport Compact up to Titan Class.",
+    "Planet needs no account and no download. Progress saves in your own browser, the game installs as a Progressive Web App so it keeps working offline, and it is free to play: advertising shown inside the game pays for it, with no paywalls, loot boxes or energy timers. The game is playable in 13 languages."
+  ],
+  "features": [
+    {
+      "title": "8 alien biomes",
+      "text": "Cratered basalt valleys, rust canyons, cryo glaciers, obsidian magma fields, sulfur wastes, emerald cliffs, amber dunes and violet crystal ridges, each with its own gravity, lighting and weather."
+    },
+    {
+      "title": "Vehicles that evolve",
+      "text": "Start in a Sport Compact and work up to heavier, tougher machines, then tune wheels, nitro, armour, paint, decals and ride height in the Garage."
+    },
+    {
+      "title": "Daily challenge",
+      "text": "One seed for the whole world every UTC day, plus shareable seed codes so you can run the same planet as your friends."
+    },
+    {
+      "title": "Quantum portals and black holes",
+      "text": "Reach the glowing portal to jump to the next planet. If your hull runs low, steer into the black hole at either boundary to restore it to full."
+    },
+    {
+      "title": "Playable offline",
+      "text": "Install Planet as a Progressive Web App and it opens without a connection — useful on flights, trains and patchy Wi-Fi."
+    },
+    {
+      "title": "Free, ad-supported, no accounts",
+      "text": "Planet costs nothing to play and is funded by ads shown inside the game. There are no paywalls, loot boxes, energy timers or subscriptions, and nothing to sign up for."
+    }
+  ],
+  "controls": {
+    "keyboard": [
+      {
+        "keys": "W / ↑",
+        "action": "Accelerate"
+      },
+      {
+        "keys": "S / ↓",
+        "action": "Brake and reverse"
+      },
+      {
+        "keys": "A / D or ← / →",
+        "action": "Steer"
+      },
+      {
+        "keys": "Space",
+        "action": "Jump"
+      },
+      {
+        "keys": "Shift",
+        "action": "Nitro boost"
+      },
+      {
+        "keys": "V",
+        "action": "Cycle camera angle"
+      },
+      {
+        "keys": "G",
+        "action": "Open the Garage"
+      },
+      {
+        "keys": "M",
+        "action": "Mute audio"
+      },
+      {
+        "keys": "R",
+        "action": "Restart the planet"
+      },
+      {
+        "keys": "P / Esc",
+        "action": "Pause"
+      }
+    ],
+    "touch": [
+      {
+        "keys": "Left thumb, left / right",
+        "action": "Steer"
+      },
+      {
+        "keys": "GAS",
+        "action": "Accelerate"
+      },
+      {
+        "keys": "REV",
+        "action": "Brake and reverse"
+      },
+      {
+        "keys": "JMP",
+        "action": "Jump"
+      },
+      {
+        "keys": "NOS",
+        "action": "Nitro boost"
+      }
+    ]
+  },
+  "faq": [
+    {
+      "question": "Is Planet really free?",
+      "answer": "Yes. Planet is free to play and funded by advertising shown inside the game. Rigs, wheels, nitro racks, armour and paint unlock through play, with no paywalls, loot boxes, energy timers or forced subscriptions."
+    },
+    {
+      "question": "Do I need to download or install Planet?",
+      "answer": "No. Planet runs directly in Chrome, Safari, Edge, Firefox and other modern browsers. You can optionally install it as a Progressive Web App from your browser menu to play offline."
+    },
+    {
+      "question": "Does Planet work on phones and tablets?",
+      "answer": "Yes. On touch screens Planet shows steering on the left thumb and GAS, REV, JMP and NOS buttons on the right. Desktop and Chromebook players can use the keyboard instead."
+    },
+    {
+      "question": "Where is my Planet progress saved?",
+      "answer": "In your own browser on the device you are playing on. Planet has no accounts and no server storing your saves, so clearing your site data resets your progress."
+    },
+    {
+      "question": "How many levels does Planet have?",
+      "answer": "Planet is endless. Each Quantum Portal moves you to a newly generated planet, and worlds get harder as you go, with eight alien biomes in rotation."
+    },
+    {
+      "question": "Is Planet safe and private?",
+      "answer": "Planet has no account system and your progress saves in your own browser. Ads are served inside the game on planet.ceptile.com, and Planet's own privacy policy covers how it handles data and advertising."
+    },
+    {
+      "question": "What is the goal of Planet?",
+      "answer": "Follow the 3D arrow in the sky to your nearest objective, collect the targets it highlights, then drive through the glowing Quantum Portal to reach the next planet. Every portal leads to a tougher world with different gravity, grip, weather and hazards."
+    },
+    {
+      "question": "How do I earn Coins, Gems, Elixir and Relics in Planet?",
+      "answer": "By playing: collect them on the road and around objectives, then spend them in the Garage on bigger rigs, better tyres, nitro racks, armour, paint and decals — from your first Sport Compact up to Titan Class."
+    },
+    {
+      "question": "How do I restore my hull when it runs low?",
+      "answer": "At the extreme start and end boundary of every planet sits a swirling black hole. Steer into it when your hull is low and a short dimensional dream sequence restores your hull to 100%."
+    },
+    {
+      "question": "What are the keyboard controls in Planet?",
+      "answer": "W or the up arrow accelerates, S or the down arrow brakes and reverses, A and D or the left and right arrows steer, Space jumps, Shift fires nitro, V cycles the camera, G opens the Garage, M mutes audio, R restarts the planet and P or Esc pauses."
+    },
+    {
+      "question": "How do touch controls work on phones and tablets?",
+      "answer": "Steer with the left and right buttons under your left thumb and use GAS to accelerate, REV to brake and reverse, JMP to jump and NOS for nitro under your right. Buttons release immediately when your thumb slides off, so they never stick."
+    },
+    {
+      "question": "Can I play Planet offline?",
+      "answer": "Yes. Planet is a Progressive Web App: install it from your browser menu once and it keeps working without an internet connection, while your save stays in your browser."
+    },
+    {
+      "question": "What are the eight biomes in Planet?",
+      "answer": "Cratered basalt valleys, rust canyons, cryo glaciers, obsidian magma fields, sulfur wastes, emerald basalt cliffs, amber dunes and violet crystal ridges — each with its own gravity, lighting, grip and weather."
+    },
+    {
+      "question": "Is there a daily challenge in Planet?",
+      "answer": "Yes. Every UTC day sets one seed for the whole world in the daily challenge, and you can share planet seed codes with friends to run the same world and beat personal best split times."
+    },
+    {
+      "question": "Is Planet suitable for kids?",
+      "answer": "Planet is a single-player off-road driving game with no chat, no social features, no shooting and no combat. The challenge is driving, jumping ramps and finding the portal. Ads shown inside the game fund it, so parents may want to review the game privacy policy and device ad settings."
+    },
+    {
+      "question": "What languages is Planet available in?",
+      "answer": "Planet is playable in 13 languages, including English, Hindi, Spanish, Japanese, French, German, Portuguese, Korean, Italian, Simplified and Traditional Chinese, Arabic and Russian."
+    },
+    {
+      "question": "Does Planet have ads or in-app purchases?",
+      "answer": "Planet is ad-supported: advertising shown inside the game keeps it free. There are no in-app purchases, no loot boxes and no energy timers, and nothing in the game is locked behind a payment."
+    },
+    {
+      "question": "What do I need to play Planet?",
+      "answer": "A modern browser with WebGL2 support — Chrome, Edge, Firefox or Safari — on a desktop, laptop, Chromebook, tablet or phone. A keyboard is recommended on desktop and a touch screen gives you on-screen controls on mobile."
+    }
+  ],
+  "links": [
+    {
+      "label": "How to play",
+      "url": "https://planet.ceptile.com/how-to-play"
+    },
+    {
+      "label": "Vehicles",
+      "url": "https://planet.ceptile.com/vehicles"
+    },
+    {
+      "label": "Planets",
+      "url": "https://planet.ceptile.com/planets"
+    },
+    {
+      "label": "Daily challenge",
+      "url": "https://planet.ceptile.com/daily-challenge"
+    },
+    {
+      "label": "Planet FAQ",
+      "url": "https://planet.ceptile.com/faq"
+    },
+    {
+      "label": "Planet privacy policy",
+      "url": "https://planet.ceptile.com/privacy-policy"
+    }
+  ],
+  "screenshots": [
+    {
+      "key": "planet-shot-2",
+      "alt": "Planet gameplay: the Sport Compact driving at 88 km/h with nitro flames on an alien planet, a ringed gas giant and a satellite dish in the background.",
+      "caption": "Nitro boost across the regolith — 88 km/h toward the next set of Energy Cores."
+    },
+    {
+      "key": "planet-shot-1",
+      "alt": "Planet gameplay: the starting Sport Compact on the cratered basalt surface of planet Sylor-III with the mission panel, hull bar and nitro HUD showing.",
+      "caption": "Planet 1, Sylor-III: the first drop, with the mission steps and HUD on screen."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+/* Tailwind CSS v4 entry point.
+   Order matters: Tailwind, then fonts, theme tokens, base element rules and
+   the universal component layer. */
+@import "tailwindcss";
+@import "./fonts.css";
+@import "./theme.css";
+@import "./base.css";
+@import "./components.css";

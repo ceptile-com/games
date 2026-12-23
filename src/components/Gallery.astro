@@ -1,0 +1,109 @@
+---
+/**
+ * Screenshot gallery with a native <dialog> lightbox.
+ * Thumbnails are buttons; the dialog shows one slide at a time and supports
+ * Escape (native), Previous/Next buttons and the arrow keys.
+ */
+import { Picture } from 'astro:assets';
+import { getCover } from '../lib/covers';
+
+interface Shot {
+  key: string;
+  alt: string;
+  caption?: string;
+}
+
+interface Props {
+  shots: Shot[];
+  gameName: string;
+}
+
+const { shots, gameName } = Astro.props;
+const images = shots.map((shot) => ({ ...shot, image: getCover(shot.key) }));
+---
+
+{
+  images.length > 0 && (
+    <section id="screenshots" aria-labelledby="screenshots-heading">
+      <h2 id="screenshots-heading" class="text-section">{gameName} screenshots</h2>
+      <p class="mt-2 max-w-[60ch] text-body text-ink-muted">
+        Real frames from {gameName}, captured in the browser with the game HUD on screen. Select a
+        screenshot to open the viewer.
+      </p>
+
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+        {images.map((shot, index) => (
+          <li>
+            <button
+              type="button"
+              class="gallery-thumb"
+              data-gallery-open={index}
+              aria-label={`Open screenshot ${index + 1} of ${images.length}: ${shot.alt}`}
+              title="Open larger screenshot"
+            >
+              <Picture
+                src={shot.image}
+                alt={shot.alt}
+                formats={['avif', 'webp']}
+                widths={[480, 800, 1200]}
+                sizes="(min-width: 640px) 40vw, 92vw"
+                class="aspect-video w-full object-cover"
+                loading="lazy"
+              />
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      <dialog class="gallery-dialog" data-gallery-dialog aria-label={`${gameName} screenshots`}>
+        {images.map((shot, index) => (
+          <figure class="gallery-slide" data-gallery-slide={index} hidden={index !== 0}>
+            <Picture
+              src={shot.image}
+              alt={shot.alt}
+              formats={['avif', 'webp']}
+              widths={[800, 1200, 1600]}
+              sizes="(min-width: 1200px) 1080px, 94vw"
+              class="w-full object-contain"
+              loading="lazy"
+            />
+            {shot.caption && (
+              <figcaption class="mt-3 text-small text-ink-muted">{shot.caption}</figcaption>
+            )}
+          </figure>
+        ))}
+        <div class="gallery-controls">
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              class="btn btn-quiet btn-sm"
+              data-gallery-prev
+              title="Previous screenshot (left arrow key)"
+            >
+              Previous
+            </button>
+            <button
+              type="button"
+              class="btn btn-quiet btn-sm"
+              data-gallery-next
+              title="Next screenshot (right arrow key)"
+            >
+              Next
+            </button>
+            <p class="text-small text-ink-soft" data-gallery-count aria-live="polite">
+              1 / {images.length}
+            </p>
+          </div>
+          <button
+            type="button"
+            class="btn btn-primary btn-sm"
+            data-gallery-close
+            title="Close the screenshot viewer (Escape)"
+          >
+            Close
+          </button>
+        </div>
+      </dialog>
+    </section>
+  )
+}

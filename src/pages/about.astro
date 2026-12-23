@@ -1,0 +1,204 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import CeptileSuite from '../components/CeptileSuite.astro';
+import Faq from '../components/Faq.astro';
+import Icon from '../components/Icon.astro';
+import { getGames, gamePath } from '../lib/games';
+import { aboutFaqs, faqHubAll } from '../data/faq';
+import {
+  organizationSchema,
+  websiteSchema,
+  webPageSchema,
+  breadcrumbSchema,
+  faqSchema,
+} from '../lib/schema';
+
+const games = await getGames();
+const liveGames = games.filter((game) => game.data.status === 'live');
+const featured = liveGames[0] ?? games[0];
+
+const title = 'About Ceptile Games — the games division of Ceptile';
+const description =
+  'Ceptile Games is the games division of Ceptile, the AI search company behind ceptile.com. We build free browser games that open in a tab — no download, no account, no ads on the catalog.';
+
+const practices = [
+  {
+    title: 'Static by default',
+    text: 'This site and our games ship as static files served from Cloudflare\u2019s edge network. There is no application server of ours in the request path to slow down or fall over.',
+  },
+  {
+    title: 'No third-party scripts',
+    text: 'No analytics, no ad tags, no social embeds and no external font CDNs on this catalog. A page here only talks to games.ceptile.com.',
+  },
+  {
+    title: 'Locked down by default',
+    text: 'A strict Content-Security-Policy, HSTS, no framing by other sites, no MIME sniffing and no referrer leaks beyond the origin.',
+  },
+  {
+    title: 'Small on purpose',
+    text: 'Every page is a single HTML file, one stylesheet and a few kilobytes of JavaScript. Controls, navigation and content all work without JavaScript.',
+  },
+];
+
+const jsonLd = [
+  organizationSchema(),
+  websiteSchema(),
+  webPageSchema({ path: '/about/', name: title, description }),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'About', path: '/about/' },
+  ]),
+  faqSchema(aboutFaqs),
+];
+---
+
+<BaseLayout title={title} description={description} path="/about/" jsonLd={jsonLd}>
+  <PageHeader
+    title="About Ceptile Games"
+    lead="Ceptile Games is the games division of Ceptile. We make free browser games that open in a tab, start fast and cost nothing to play."
+    breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'About' }]}
+  />
+
+  <section class="wrap py-16 md:py-20" aria-labelledby="who-heading">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16">
+      <div>
+        <h2 id="who-heading" class="text-section">What Ceptile Games is</h2>
+        <p class="mt-3 max-w-[36ch] text-body text-ink-muted">
+          A small studio inside Ceptile, making games for the same browser its search engine runs in.
+        </p>
+      </div>
+      <div class="space-y-4">
+        <p class="max-w-[68ch] text-body text-ink-muted">
+          Ceptile Games is the games division of <a href="https://ceptile.com/" target="_blank" rel="noopener" class="text-link" title="Ceptile — AI search engine (opens in a new tab)">Ceptile</a>,
+          the company behind the Ceptile AI search engine. Ceptile was founded by
+          <a href="https://ceptile.com/about" target="_blank" rel="noopener" class="text-link" title="About Ceptile and its founder (opens in a new tab)">Shaurya Agarwal</a>
+          and builds AI search and browser tools. Ceptile Games applies the same approach to play:
+          fast, private by default and free of clutter.
+        </p>
+        <p class="max-w-[68ch] text-body text-ink-muted">
+          We build browser games — the kind you can start during a coffee break without installing
+          anything. Our games use modern web standards such as WebGL, so they run on a laptop, a
+          phone, a tablet and a Chromebook from the same address. Every game is free to play and is
+          funded by advertising shown inside the game; there are no accounts to create, no paywalls
+          and no energy timers.
+        </p>
+        <p class="max-w-[68ch] text-body text-ink-muted">
+          Our first release is{' '}
+          {featured && (
+            <a href={gamePath(featured)} class="text-link" title={`Read about ${featured.data.name}`}>
+              {featured.data.name}
+            </a>
+          )}
+          , an endless 3D off-road driving game at planet.ceptile.com. You start in a small Sport
+          Compact, follow a sky arrow through objectives, and drive through a Quantum Portal to a
+          newly generated alien planet with different gravity, grip, weather and hazards. It is
+          single-player, playable in 13 languages, works with keyboard or touch controls and can be
+          installed as a Progressive Web App for offline play.
+        </p>
+        <p class="max-w-[68ch] text-body text-ink-muted">
+          This catalog opened on 22 December 2026. Every title we publish gets a page here with its
+          controls, platforms, screenshots and answers to common questions. More browser games are
+          in development, and each one will be added on launch day — release notes are posted on the
+          <a href="/updates/" class="text-link" title="Read release notes">Updates</a> page.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-canvas" aria-labelledby="practices-heading">
+    <div class="wrap py-16 md:py-20">
+      <SectionHead
+        id="practices-heading"
+        title="How we build"
+        description="The decisions behind the site are the same ones behind the games: fewer moving parts, fewer things to break."
+      />
+      <div
+        class="mt-8 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 lg:grid-cols-4"
+      >
+        {
+          practices.map((item) => (
+            <div class="bg-surface p-6">
+              <h3 class="font-display text-[1.125rem] leading-snug font-bold tracking-[-0.01em]">
+                {item.title}
+              </h3>
+              <p class="mt-2 text-small text-ink-muted">{item.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap py-16 md:py-20" aria-labelledby="funding-heading">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16">
+      <div>
+        <h2 id="funding-heading" class="text-section">How we are funded</h2>
+        <p class="mt-3 max-w-[36ch] text-body text-ink-muted">
+          Free for players, with no purchases and no advertising on this catalog.
+        </p>
+      </div>
+      <div class="space-y-4">
+        <p class="max-w-[68ch] text-body text-ink-muted">
+          Every Ceptile game is free to play and funded by advertising shown inside the game. There
+          are no in-game purchases, no loot boxes and no subscriptions. When a game keeps a save, it
+          keeps it in your own browser rather than on a server.
+        </p>
+        <p class="max-w-[68ch] text-body text-ink-muted">
+          The catalog website you are reading is different: it carries no ads, no analytics and no
+          third-party scripts at all. It is built to load quickly and to tell you what a game is
+          before you press Play.
+        </p>
+        <p class="max-w-[68ch] text-body text-ink-muted">
+          Writing about us? Our <a href="/press/" class="text-link" title="Open the press kit">press kit</a>
+          has logos, facts, screenshots and ready-to-use copy.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-line" aria-labelledby="about-faq-heading">
+    <div class="wrap grid gap-10 py-16 md:py-20 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+      <div>
+        <h2 id="about-faq-heading" class="text-section">Ceptile Games: questions</h2>
+        <p class="mt-3 max-w-[38ch] text-body text-ink-muted">
+          Who we are, how the games are built and how the studio is funded.
+          <a href="/faq/" class="text-link" title="Every frequently asked question">All {faqHubAll.length} questions</a>.
+        </p>
+      </div>
+      <Faq items={aboutFaqs} idPrefix="about-faq" />
+    </div>
+  </section>
+
+  <CeptileSuite
+    id="ecosystem-heading"
+    lead="Ceptile is an AI search engine with real-time web search, verifiable live citations and conversational research. Ceptile Games is one of several products built by the same team; each one has its own pages and policies."
+  />
+
+  {
+    featured && (
+      <CtaBand
+        title={`Start with ${featured.data.name}`}
+        text="Free, ad-supported, in your browser, no download."
+      >
+        <a
+          href={featured.data.url}
+          target="_blank"
+          rel="noopener"
+          class="btn btn-primary"
+          data-play-game={featured.id}
+          title={`Play ${featured.data.name} at ${new URL(featured.data.url).host} (opens in a new tab)`}
+        >
+          {featured.data.playLabel}
+          <Icon name="external" class="size-4" />
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+        <a href="/games/" class="btn btn-quiet" title="Browse every Ceptile Games title">
+          All games
+        </a>
+      </CtaBand>
+    )
+  }
+</BaseLayout>
