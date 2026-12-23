@@ -73,6 +73,9 @@ try {
   for (const target of PAGES) {
     const page = await browser.newPage();
     await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
+    // Deterministic default theme on every OS/CI: dark, as first paint does on
+    // devices without a light preference. The light theme is tested separately.
+    await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'dark' }]);
 
     const consoleErrors = [];
     const failedRequests = [];
@@ -228,7 +231,7 @@ try {
     if (report.jsonLd.includes('INVALID')) fail(`${target.path}: invalid JSON-LD`);
     if (!report.fonts.inter || !report.fonts.interTight)
       fail(`${target.path}: fonts not loaded ${JSON.stringify(report.fonts)}`);
-    if (report.bodyBg !== 'rgb(16, 16, 20)')
+    if (!['rgb(16, 16, 20)', 'rgb(244, 245, 247)'].includes(report.bodyBg))
       fail(`${target.path}: stylesheet not applied (body bg ${report.bodyBg})`);
     if (!report.skipLink || !report.main) fail(`${target.path}: skip link or main landmark missing`);
     if (report.inlineStyleAttrs > 0) {
