@@ -63,7 +63,7 @@ export const NAV_LINKS = [
   { label: 'Contact', href: '/contact/' },
 ] as const;
 
-export const LEGAL_UPDATED = '2026-12-22';
+export const LEGAL_UPDATED = '2026-12-23';
 
 /**
  * Date the editorial copy (home, catalog, landing pages, FAQ, press, about,

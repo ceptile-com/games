@@ -20,7 +20,7 @@ export const hubGroupsPart2: FaqGroup[] = [
       {
         question: 'What data does this website collect?',
         answer:
-          'None. This catalog site sets no cookies, runs no analytics and loads no third-party scripts. Your display settings and a small “Played before” label are stored in your browser and never sent anywhere. Full details are in the privacy policy.',
+          'We run no analytics of our own. Your display settings and a small “Played before” label are stored in your browser and never sent to us. The only third-party script is Google AdSense, which may use cookies to serve ads. Full details are in the privacy policy.',
       },
       {
         question: 'Can a browser game give my device a virus?',

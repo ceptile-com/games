@@ -19,7 +19,7 @@ export const catalogFaqs: FaqItem[] = [
   {
     question: 'Are the games in the catalog free?',
     answer:
-      'Every title listed here is free to play in your browser and needs no account or download. Games are funded by ads shown inside them, and this catalog page carries no ads at all.',
+      'Every title listed here is free to play in your browser and needs no account or download. Games are funded by ads shown inside them, and this catalog page shows ads through Google AdSense.',
   },
   {
     question: 'How often are new games added?',
@@ -57,12 +57,12 @@ export const aboutFaqs: FaqItem[] = [
   {
     question: 'How are Ceptile Games built?',
     answer:
-      'The games use modern web standards such as WebGL2, and the catalog is a static site served from Cloudflare’s edge network. There is no application server, no database and no ad code on the catalog, and every page is accessible without JavaScript.',
+      'The games use modern web standards such as WebGL2, and the catalog is a static site served from Cloudflare’s edge network. There is no application server, no database and no first-party ad code; ads are served by Google AdSense, and every page is readable without JavaScript.',
   },
   {
     question: 'How does Ceptile Games make money?',
     answer:
-      'Games are free to play and funded by advertising shown inside each game on its own address. The catalog website carries no ads, no trackers and no sponsorships, and there are no paywalls or subscriptions in any game.',
+      'Games are free to play and funded by advertising shown inside each game on its own address. The catalog website also shows ads through Google AdSense and carries no sponsorships; there are no paywalls or subscriptions in any game.',
   },
   {
     question: 'Does Ceptile Games accept game submissions or partnerships?',

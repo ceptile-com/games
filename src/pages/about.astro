@@ -22,7 +22,7 @@ const featured = liveGames[0] ?? games[0];
 
 const title = 'About Ceptile Games — the games division of Ceptile';
 const description =
-  'Ceptile Games is the games division of Ceptile, the AI search company behind ceptile.com. We build free browser games that open in a tab — no download, no account, no ads on the catalog.';
+  'Ceptile Games is the games division of Ceptile, the AI search company behind ceptile.com. We build free browser games that open in a tab — no download, no account, free to play.';
 
 const practices = [
   {
@@ -30,8 +30,8 @@ const practices = [
     text: 'This site and our games ship as static files served from Cloudflare\u2019s edge network. There is no application server of ours in the request path to slow down or fall over.',
   },
   {
-    title: 'No third-party scripts',
-    text: 'No analytics, no ad tags, no social embeds and no external font CDNs on this catalog. A page here only talks to games.ceptile.com.',
+    title: 'Ads by Google, no analytics',
+    text: 'Pages load one third-party script — Google AdSense — for advertising. We run no analytics of our own, no social embeds and no external font CDNs.',
   },
   {
     title: 'Locked down by default',
@@ -147,9 +147,9 @@ const jsonLd = [
           keeps it in your own browser rather than on a server.
         </p>
         <p class="max-w-[68ch] text-body text-ink-muted">
-          The catalog website you are reading is different: it carries no ads, no analytics and no
-          third-party scripts at all. It is built to load quickly and to tell you what a game is
-          before you press Play.
+          The catalog website you are reading is different: it is a lightweight static site that
+          shows ads through Google AdSense and runs no analytics of its own. It is built to load
+          quickly and to tell you what a game is before you press Play.
         </p>
         <p class="max-w-[68ch] text-body text-ink-muted">
           Writing about us? Our <a href="/press/" class="text-link" title="Open the press kit">press kit</a>

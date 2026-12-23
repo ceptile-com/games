@@ -82,7 +82,7 @@ export const hubGroupsPart1: FaqGroup[] = [
       {
         question: 'Can I block or skip ads?',
         answer:
-          'Ads inside the games are what keep them free, so we ask you not to block them while playing. This catalog website itself has no ads to block — it loads no ad code and no third-party requests.',
+          'Ads inside the games are what keep them free, so we ask you not to block them while playing. This catalog website also shows ads, served by Google AdSense, to pay for its own hosting.',
       },
     ],
   },

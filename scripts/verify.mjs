@@ -57,6 +57,10 @@ const PAGES = [
 
 const problems = [];
 const notes = [];
+// AdSense loads cross-origin scripts, iframes and cookies; browser/network noise
+// from Google's ad domains is not a fault of this site.
+const AD_NOISE = /googlesyndication|doubleclick|adtrafficquality|googleusercontent|gstatic\.com|google\.com|adsbygoogle|pagead2|fundingchoicesmessages/i;
+const isAdNoise = (text) => AD_NOISE.test(String(text));
 const fail = (message) => problems.push(message);
 const ok = (message) => notes.push(message);
 
@@ -81,15 +85,15 @@ try {
     const failedRequests = [];
     page.on('console', (message) => {
       if (message.type() === 'error' || message.type() === 'warning') {
-        consoleErrors.push(`${message.type()}: ${message.text()}`);
+        if (!isAdNoise(message.text())) consoleErrors.push(`${message.type()}: ${message.text()}`);
       }
     });
-    page.on('pageerror', (error) => consoleErrors.push(`pageerror: ${error.message}`));
-    page.on('requestfailed', (request) =>
-      failedRequests.push(`${request.url()} ${request.failure()?.errorText ?? ''}`),
-    );
+    page.on('pageerror', (error) => { if (!isAdNoise(error.message)) consoleErrors.push(`pageerror: ${error.message}`); });
+    page.on('requestfailed', (request) => {
+      if (!isAdNoise(request.url())) failedRequests.push(`${request.url()} ${request.failure()?.errorText ?? ''}`);
+    });
     page.on('response', (response) => {
-      if (response.status() >= 400 && !response.url().includes('favicon')) {
+      if (response.status() >= 400 && !response.url().includes('favicon') && !isAdNoise(response.url())) {
         failedRequests.push(`${response.status()} ${response.url()}`);
       }
     });
@@ -204,7 +208,11 @@ try {
       out.bodyFont = body.fontFamily;
 
       // CSP keeps style-src 'self': no element may carry a style attribute.
-      out.inlineStyleAttrs = document.querySelectorAll('[style]').length;
+      // AdSense injects its own style attributes (ins.adsbygoogle, aswift, etc.) at runtime;
+      // the static output must still have none, so only count non-ad elements.
+      out.inlineStyleAttrs = [...document.querySelectorAll('[style]')].filter(
+        (el) => !el.closest('ins.adsbygoogle, #google_esf, [id^="aswift"], iframe'),
+      ).length;
 
       out.skipLink = Boolean(document.querySelector('a[href="#main"]'));
       out.main = Boolean(document.querySelector('main#main'));
@@ -317,8 +325,8 @@ try {
     const page = await browser.newPage();
     await page.setViewport({ width: 1280, height: 900 });
     const errors = [];
-    page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('console', (m) => { if (m.type() === 'error' && !isAdNoise(m.text())) errors.push(m.text()); });
+    page.on('pageerror', (e) => { if (!isAdNoise(e.message)) errors.push(e.message); });
 
     await page.goto(`${BASE}/games/`, { waitUntil: 'networkidle0' });
 
@@ -406,10 +414,10 @@ try {
     const errors = [];
     page.on('console', (message) => {
       if (message.type() === 'error' || message.type() === 'warning') {
-        errors.push(`${message.type()}: ${message.text()}`);
+        if (!isAdNoise(message.text())) errors.push(`${message.type()}: ${message.text()}`);
       }
     });
-    page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
+    page.on('pageerror', (error) => { if (!isAdNoise(error.message)) errors.push(`pageerror: ${error.message}`); });
     await page.goto(`${BASE}/`, { waitUntil: 'networkidle0' });
 
     const supported = await page.evaluate(() =>
@@ -443,10 +451,10 @@ try {
     const errors = [];
     page.on('console', (message) => {
       if (message.type() === 'error' || message.type() === 'warning') {
-        errors.push(`${message.type()}: ${message.text()}`);
+        if (!isAdNoise(message.text())) errors.push(`${message.type()}: ${message.text()}`);
       }
     });
-    page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
+    page.on('pageerror', (error) => { if (!isAdNoise(error.message)) errors.push(`pageerror: ${error.message}`); });
     await page.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' });
     await page.evaluate(() => {
       try {
@@ -648,10 +656,10 @@ try {
       const errors = [];
       page.on('console', (message) => {
         if (message.type() === 'error' || message.type() === 'warning') {
-          errors.push(`${message.type()}: ${message.text()}`);
+          if (!isAdNoise(message.text())) errors.push(`${message.type()}: ${message.text()}`);
         }
       });
-      page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
+      page.on('pageerror', (error) => { if (!isAdNoise(error.message)) errors.push(`pageerror: ${error.message}`); });
       const response = await page.goto(`${BASE}${target.path}`, { waitUntil: 'domcontentloaded' });
       if (response?.status() !== 200) fail(`light ${target.path}: HTTP ${response?.status()}`);
       await page.evaluate(() => {
@@ -715,10 +723,10 @@ try {
     const errors = [];
     page.on('console', (message) => {
       if (message.type() === 'error' || message.type() === 'warning') {
-        errors.push(`${message.type()}: ${message.text()}`);
+        if (!isAdNoise(message.text())) errors.push(`${message.type()}: ${message.text()}`);
       }
     });
-    page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
+    page.on('pageerror', (error) => { if (!isAdNoise(error.message)) errors.push(`pageerror: ${error.message}`); });
     const response = await page.goto(`${BASE}/styleguide/`, { waitUntil: 'networkidle0' });
     if (response?.status() !== 200) fail(`/styleguide/: HTTP ${response?.status()}`);
     const info = await page.evaluate(() => ({
@@ -797,7 +805,7 @@ try {
         pageErrors.push(`${message.type()}: ${message.text()}`);
       }
     });
-    page.on('pageerror', (error) => pageErrors.push(`pageerror: ${error.message}`));
+    page.on('pageerror', (error) => { if (!isAdNoise(error.message)) pageErrors.push(`pageerror: ${error.message}`); });
     const internalLinks = new Set();
 
     for (const code of ERROR_CODES) {
@@ -816,7 +824,9 @@ try {
           primaryLabel: primary?.textContent?.trim() ?? '',
           actionCount: main?.querySelectorAll('.btn').length ?? 0,
           shaped: Boolean(main?.querySelector('[data-error-page]')),
-          inlineStyles: document.querySelectorAll('[style]').length,
+          inlineStyles: [...document.querySelectorAll('[style]')].filter(
+            (el) => !el.closest('ins.adsbygoogle, #google_esf, [id^="aswift"], iframe'),
+          ).length,
           links: [...(main?.querySelectorAll('a[href^="/"]') ?? [])].map((a) =>
             a.getAttribute('href'),
           ),
@@ -1295,10 +1305,10 @@ try {
     const errors = [];
     page.on('console', (message) => {
       if (message.type() === 'error' || message.type() === 'warning') {
-        errors.push(`${message.type()}: ${message.text()}`);
+        if (!isAdNoise(message.text())) errors.push(`${message.type()}: ${message.text()}`);
       }
     });
-    page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
+    page.on('pageerror', (error) => { if (!isAdNoise(error.message)) errors.push(`pageerror: ${error.message}`); });
 
     /* -------- screenshot gallery (native dialog lightbox) -------- */
     await page.goto(`${BASE}/games/planet/`, { waitUntil: 'networkidle0' });
@@ -1606,14 +1616,13 @@ try {
       {
         path: '/privacy/',
         must: [
-          'no cookies',
-          'no analytics',
+          'Google AdSense',
           'ceptile-games:settings',
           'ceptile-games:played',
           'ceptile-games:saved',
           'Cloudflare',
           'Effective date',
-          'Version 1.0',
+          'Version 1.1',
           'Your privacy rights',
           'Children’s privacy',
           'Changes to this policy',
@@ -1868,6 +1877,29 @@ try {
       );
     }
     await page.close();
+  }
+
+  /* ---------------------------- Google AdSense ---------------------------- */
+  {
+    const homeHtml = await (await fetch(`${BASE}/`)).text();
+    if (!homeHtml.includes('ca-pub-1307106797085034')) fail('AdSense client ID missing from home');
+    if (!homeHtml.includes('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js')) {
+      fail('AdSense script missing from home');
+    }
+    if (!homeHtml.includes('name="google-adsense-account"')) fail('google-adsense-account meta missing');
+    for (const pathname of ['/hi/', '/404.html', '/offline/']) {
+      const html = await (await fetch(`${BASE}${pathname}`)).text();
+      if (!html.includes('adsbygoogle.js')) fail(`AdSense script missing on ${pathname}`);
+    }
+    const headersTxt = readFileSync(path.join(process.cwd(), 'dist', '_headers'), 'utf8');
+    for (const token of [
+      'https://pagead2.googlesyndication.com',
+      'https://*.adtrafficquality.google',
+      "style-src 'self' 'unsafe-inline'",
+    ]) {
+      if (!headersTxt.includes(token)) fail(`_headers CSP missing ${token}`);
+    }
+    ok('Google AdSense auto ads: script + account meta on every page, CSP allowlist in _headers');
   }
 
   /* ------------------------ crawl and indexing system ------------------------ */

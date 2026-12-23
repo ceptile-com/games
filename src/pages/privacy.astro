@@ -13,7 +13,7 @@ import {
 
 const title = 'Privacy Policy — Ceptile Games';
 const description =
-  'How games.ceptile.com handles data: no cookies, no analytics, no ad code and no third-party scripts on this site. What is stored on your device, and your privacy rights.';
+  'How games.ceptile.com handles data: Google AdSense advertising and cookies, what is stored on your device, hosting logs, and your privacy rights.';
 
 const jsonLd = [
   organizationSchema(),
@@ -35,7 +35,7 @@ const jsonLd = [
 
   <article class="wrap max-w-3xl py-12 md:py-16">
     <p class="text-small text-ink-soft">
-      Effective date <time datetime={LEGAL_UPDATED}>{formatDate(LEGAL_UPDATED)}</time> · Version 1.0
+      Effective date <time datetime={LEGAL_UPDATED}>{formatDate(LEGAL_UPDATED)}</time> · Version 1.1
     </p>
 
     <div class="panel mt-8 p-6 md:p-8">
@@ -43,8 +43,8 @@ const jsonLd = [
         The short version
       </h2>
       <ul class="mt-3 space-y-2 text-body text-ink-muted">
-        <li>This is a static catalog website. It sets <strong class="text-ink">no cookies</strong> and runs <strong class="text-ink">no analytics, advertising or tracking</strong>.</li>
-        <li>Every file a page needs — including the fonts — is served from this domain. No third-party scripts load.</li>
+        <li>This is a static catalog website. It shows ads through <strong class="text-ink">Google AdSense</strong>, a third-party script that may use cookies and web beacons to serve and measure ads. We run <strong class="text-ink">no analytics of our own</strong>.</li>
+        <li>Apart from Google AdSense, every file a page needs — including the fonts — is served from this domain.</li>
         <li>There are no accounts, no forms and no newsletters, so we hold no profile of you.</li>
         <li>Your display settings, saved games and recently played games stay in your browser’s local storage and are never sent to us.</li>
         <li>Our games run on their own addresses (for example planet.ceptile.com) and are funded by ads there. Each game has its own privacy policy.</li>
@@ -75,31 +75,37 @@ const jsonLd = [
         <a href="https://ceptile.com/contact" target="_blank" rel="noopener">ceptile.com/contact</a>.
       </p>
 
-      <h2>2. Information we do not collect</h2>
+      <h2>2. What we do not collect</h2>
       <p>We do not operate any of the following on the catalog:</p>
       <ul>
         <li>Accounts, sign-ups, contact forms, comments or newsletters</li>
-        <li>Cookies, web beacons, pixels, fingerprinting or advertising identifiers</li>
-        <li>Analytics, session recording, A/B testing tools or remarketing tags</li>
-        <li>Advertising code or ad slots</li>
-        <li>Third-party scripts, social embeds, external font CDNs or external image hosts</li>
+        <li>Our own analytics, session recording, A/B testing tools or remarketing tags</li>
+        <li>Our own advertising identifiers or fingerprints</li>
+        <li>Social embeds, external font CDNs or external image hosts</li>
       </ul>
       <p>
-        Because every file a page needs is served from this domain, opening a page on
-        games.ceptile.com does not tell any other company that you visited.
+        The one third-party script we load is <strong>Google AdSense</strong>, which serves the
+        advertising on every page. Apart from that, every file a page needs — including the fonts
+        — is served from this domain.
       </p>
 
-      <h2>3. Cookies and tracking technologies</h2>
+      <h2>3. Cookies, Google AdSense and advertising</h2>
       <p>
-        The catalog sets no cookies and stores no tracking identifiers. It runs no analytics and no
-        advertising. It does not build profiles of visitors, does not track you across sites and
-        does not use automated decision-making about you.
+        The catalog itself does not set first-party cookies and runs no analytics of our own.
+        Instead, every page includes the Google AdSense script. Third-party vendors, including
+        Google, use cookies and similar technologies to serve ads based on your prior visits to
+        this and other websites, and may collect information such as your IP address, browser or
+        device details and the pages you view to deliver, personalise and measure ads.
       </p>
       <p>
-        Since there is nothing to track, the catalog behaves the same whether or not your browser
-        sends a &ldquo;Do Not Track&rdquo; or Global Privacy Control signal. If we ever add a
-        feature that collects data, we will describe it here and update the effective date before
-        it goes live.
+        You can control personalised advertising in
+        <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google Ads Settings</a>,
+        and read how Google uses information from sites that use its services at
+        <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">policies.google.com/technologies/ads</a>.
+        If you are in the EEA, UK or Switzerland, ads may be personalised only where consent has
+        been collected (for example through Google&rsquo;s consent notice or your browser
+        settings). Where your browser sends a Global Privacy Control or similar opt-out signal, we
+        pass it through and expect our advertising partner to honour it.
       </p>
 
       <h2>4. Information stored on your device</h2>
@@ -171,29 +177,35 @@ const jsonLd = [
         and, where applicable, compliance with legal obligations.
       </p>
 
-      <h2>7. Advertising in our games</h2>
+      <h2>7. Advertising on the catalog and in our games</h2>
       <p>
-        Ceptile Games titles are free to play and funded by advertising shown inside the game.
-        Advertisements are served inside a game, on that game’s own address (for example
-        planet.ceptile.com), by the game and its advertising partners. They are not served on
-        games.ceptile.com, and the catalog loads no advertising code.
+        The catalog website shows advertising served by <strong>Google AdSense</strong>. Google and
+        its advertising partners may use cookies, web beacons and similar technologies on
+        games.ceptile.com to deliver and measure those ads, as described in
+        <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google&rsquo;s advertising policy</a>.
+        We do not receive or store your personal information from those ads; we only see aggregate,
+        anonymous reports such as how many ads were shown.
       </p>
       <p>
-        When you play a game, that game and its advertising partners may use cookies, local storage
-        or device identifiers on the game’s address, and may process your IP address and device
-        information to deliver and measure ads. Each game has its own privacy policy describing
-        those practices — for Planet, see the
+        Ceptile Games titles are also free to play and funded by advertising shown inside the game,
+        on that game&rsquo;s own address (for example planet.ceptile.com). When you play a game,
+        that game and its advertising partners may use cookies, local storage or device identifiers
+        on the game&rsquo;s address, and may process your IP address and device information to
+        deliver and measure ads. Each game has its own privacy policy describing those practices —
+        for Planet, see the
         <a href="https://planet.ceptile.com/privacy-policy" target="_blank" rel="noopener">Planet Privacy Policy</a>.
-        Parents may also want to review a game’s page and their device’s ad settings before younger
-        children play.
+        Parents may also want to review a game&rsquo;s page and their device&rsquo;s ad settings
+        before younger children play.
       </p>
 
       <h2>8. Children’s privacy</h2>
       <p>
         The catalog is intended for a general audience, and our games are designed without chat,
         social features or accounts. We do not knowingly collect personal information from anyone,
-        including children under 13 (or the equivalent minimum age in your country). Because the
-        catalog collects no personal information, we hold none about a child or anyone else. If you
+        including children under 13 (or the equivalent minimum age in your country). The ads on the
+        catalog are served by Google AdSense and may be personalised; parents can review Google Ad
+        Settings and their device&rsquo;s ad settings. Because the catalog holds no accounts and no
+        first-party profiles, we hold no personal information about a child or anyone else. If you
         believe a child has emailed us personal information, write to
         <a href={`mailto:${SITE.email}`}>{SITE.email}</a> and we will delete it.
       </p>
@@ -214,12 +226,13 @@ const jsonLd = [
       </p>
       <h3>California residents (CCPA / CPRA)</h3>
       <p>
-        We do not sell personal information, and we do not share it for cross-context behavioural
-        advertising, as those terms are defined by the California Consumer Privacy Act as amended by
-        the California Privacy Rights Act. We have not done so in the preceding twelve months. We
-        do not knowingly collect or sell the personal information of consumers under 16, and we do
-        not collect sensitive personal information. You will not be discriminated against for
-        exercising any privacy right.
+        We do not sell personal information for money. Third-party advertising partners such as
+        Google may use cookies to personalise ads based on your activity on this and other sites;
+        you can limit this through
+        <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google Ads Settings</a>
+        or a browser opt-out signal. We do not knowingly collect or sell the personal information of
+        consumers under 16, and we do not collect sensitive personal information. You will not be
+        discriminated against for exercising any privacy right.
       </p>
 
       <h2>10. International transfers</h2>
@@ -247,8 +260,8 @@ const jsonLd = [
       <h2>13. Changes to this policy</h2>
       <p>
         If this policy changes, we will update this page, its effective date and its version
-        number. If we ever add something that collects data — analytics, for example — we will say
-        so here clearly before it goes live.
+        number. If we ever add something new that collects data — analytics, for example — we will
+        say so here clearly before it goes live.
       </p>
 
       <h2>14. Contact us</h2>

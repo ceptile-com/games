@@ -11,7 +11,7 @@ Everything that lives in this repository is finished and verified: `npm run chec
 - [x] `npm run serve:dist` + `npm run verify` — all checks pass (console/CSP errors, metadata, JSON-LD, images, links, a11y, responsive matrix 17 routes × 15 viewports, PWA/offline, catalog behaviour, mobile menu, "Played before", sitemap, i18n suite)
 - [x] `npm audit --omit=dev --audit-level=high` → **0 vulnerabilities** (css-what ^8.1.0 and domutils ^4.1.2 pinned via `overrides`)
 - [x] Error system (`docs/ERROR-HANDLING.md`): branded 404 (`dist/404.html`, real 404 status, search + diagnostics + report), pages at `/400/`…`/530/` plus `/4xx/` and `/5xx/` from `src/data/errors.ts`, self-contained Cloudflare edge assets in `public/cloudflare/`, client fault/offline notices, `no-store` + `X-Robots-Tag: noindex` headers, error pages excluded from the sitemap and robots
-- [x] Strict CSP and security headers in `public/_headers` (`script-src 'self' 'inline-speculation-rules'`); no inline script or style in the output
+- [x] Security headers in `public/_headers`: strict CSP with the Google AdSense allowlist (`pagead2.googlesyndication.com`, `*.googlesyndication.com`, `*.doubleclick.net`, `*.adtrafficquality.google`, `*.google.com`, `*.gstatic.com`, `*.googleusercontent.com`, `style-src 'unsafe-inline'` for ad slots); no inline script or style in the static HTML
 - [x] `astro check` with `astro/tsconfigs/strictest` (0 errors/warnings/hints); Lightning CSS minifier; hover prefetch via the Speculation Rules API
 - [x] GitHub Actions CI (`.github/workflows/ci.yml`): install → audit → type-check → build → headless-Chrome verification on every push
 - [x] Game links are do-follow (`rel="noopener"`, no `nofollow`)
@@ -63,6 +63,8 @@ Everything that lives in this repository is finished and verified: `npm run chec
 ## 4. Security housekeeping
 
 - [x] `public/.well-known/security.txt` reviewed — `Expires: 2027-12-31`; renew yearly
+- [ ] In the AdSense dashboard confirm `games.ceptile.com` is verified (the `google-adsense-account` meta and the site script are live) and ads.txt is not required for auto ads
+- [ ] Quick check after launch: view a live page's source for the `adsbygoogle.js` script and check DevTools console shows no CSP violations from Google ad domains
 - [ ] Add a Cloudflare CSP report-only policy if you want violation telemetry, then enforce after a clean week
 - [ ] Submit the domain to the HSTS preload list only after every `*.ceptile.com` host is HTTPS-only
 - [ ] Have counsel review `/privacy/` (14 sections, v1.0) and `/terms/` (17 sections, v1.0) before launch — each claim in both documents maps to something in the codebase and is checked by `npm run verify` (`legal & company pages` block)

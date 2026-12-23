@@ -15,7 +15,7 @@ export const homeFaqs: FaqItem[] = [
   {
     question: 'Is Ceptile Games free?',
     answer:
-      'Yes. Every game is free to play from start to finish and is funded by ads shown inside the game. There are no paywalls, subscription prompts or purchases needed to play, and this catalog website itself carries no ads at all.',
+      'Yes. Every game is free to play from start to finish and is funded by ads shown inside the game. There are no paywalls, subscription prompts or purchases needed to play, and the catalog website itself also shows ads through Google AdSense.',
   },
   {
     question: 'Do I need an account to play?',
@@ -60,7 +60,7 @@ export const homeFaqs: FaqItem[] = [
   {
     question: 'Are the games safe to play?',
     answer:
-      'A browser game cannot quietly install software or ask for device permissions. This catalog sets no cookies, runs no analytics and loads no third-party scripts. Ads run inside the games on their own addresses, and each game has its own privacy policy covering its advertising.',
+      'A browser game cannot quietly install software or ask for device permissions. This catalog shows ads through Google AdSense, which may use cookies; we run no analytics of our own. Ads also run inside the games on their own addresses, and each game has its own privacy policy covering its advertising.',
   },
   {
     question: 'Why are the games free?',
@@ -90,7 +90,7 @@ export const homeFaqs: FaqItem[] = [
   {
     question: 'Is this website tracked?',
     answer:
-      'No. This site sets no cookies, runs no analytics and loads no third-party scripts. The only things stored on your device are your display settings and a small “Played before” label, and neither is ever sent anywhere.',
+      'We run no analytics of our own. The only things stored on your device by this site are your display settings and a small “Played before” label, and neither is ever sent to us. Google AdSense serves the ads on this site and may set its own cookies — see the Privacy Policy.',
   },
   {
     question: 'Who is Ceptile?',
