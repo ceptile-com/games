@@ -11,7 +11,7 @@
  */
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import puppeteer from 'puppeteer-core';
 import { INDEXNOW } from '../scripts/indexnow-config.mjs';
@@ -2418,6 +2418,26 @@ try {
       if (context) await context.close().catch(() => undefined);
     }
   }
+  /* ------------------- crawler blocking of Pages domains ------------------- */
+  {
+    const headersFile = readFileSync(path.join(process.cwd(), 'dist', '_headers'), 'utf8');
+    if (!headersFile.includes('https://ceptile-games.pages.dev/*')) {
+      fail('_headers is missing the X-Robots-Tag rule for https://ceptile-games.pages.dev/*');
+    }
+    if (!headersFile.includes('https://*.ceptile-games.pages.dev/*')) {
+      fail('_headers is missing the X-Robots-Tag rule for deployment subdomains');
+    }
+    const pagesRule = headersFile.slice(headersFile.indexOf('https://ceptile-games.pages.dev/*'));
+    if (!pagesRule.includes('X-Robots-Tag: noindex')) {
+      fail('_headers pages.dev rule does not set X-Robots-Tag: noindex');
+    }
+    const robotsHeaderMaps = await (await fetch(`${BASE}/robots.txt`)).text();
+    if (!robotsHeaderMaps.includes('Sitemap: https://games.ceptile.com/sitemap.xml')) {
+      fail('robots.txt lost its canonical sitemap line');
+    }
+    ok('pages.dev mirror is blocked from crawlers by X-Robots-Tag: noindex in _headers');
+  }
+
   /* ------------------------------ i18n pages ------------------------------- */
   {
     const LOCALES = [

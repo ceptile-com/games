@@ -1,6 +1,14 @@
 # Ceptile Games — security and caching headers (Cloudflare Pages _headers format)
 # Every rule that matches a request is applied; matching rules are merged.
 
+# Cloudflare Pages deployment domains serve a mirror of this site. Never let
+# search engines or any crawler index them: only games.ceptile.com is canonical.
+https://ceptile-games.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://*.ceptile-games.pages.dev/*
+  X-Robots-Tag: noindex
+
 /*
   Content-Security-Policy: default-src 'none'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload

@@ -51,6 +51,14 @@ const value = (name, fallback = '') => args.get(name) ?? fallback;
 const flag = (name) => args.has(name);
 
 const origin = (value('origin') || process.env.INDEXNOW_ORIGIN || INDEXNOW.origin).replace(/\/+$/, '');
+// Where /deploy.json is confirmed from. Defaults to the canonical origin; the
+// workflow points it at the always-live pages.dev deployment so a deploy can be
+// confirmed even before the custom domain DNS is attached.
+const deployOrigin = (
+  value('deploy-origin') ||
+  process.env.INDEXNOW_DEPLOY_ORIGIN ||
+  origin
+).replace(/\/+$/, '');
 const endpoint = value('endpoint') || process.env.INDEXNOW_ENDPOINT || INDEXNOW.endpoint;
 const retryMs = Number(value('retry-ms') || process.env.INDEXNOW_RETRY_MS || 5000);
 const waitSeconds = Number(value('wait', '0'));
@@ -216,7 +224,7 @@ async function waitForDeploy(commit, seconds) {
   while (Date.now() < deadline) {
     attempt += 1;
     try {
-      const response = await fetchWithTimeout(`${origin}/deploy.json?t=${Date.now()}`, {
+      const response = await fetchWithTimeout(`${deployOrigin}/deploy.json?t=${Date.now()}`, {
         headers: { 'cache-control': 'no-cache' },
       });
       if (response.ok) {
@@ -372,6 +380,14 @@ async function main() {
   if (!dryRun) {
     const keyStatus = await keyFileStatus();
     if (!keyStatus.ok) {
+      // While the custom domain DNS is still pending the canonical host does
+      // not resolve. Skip cleanly so the workflow stays green; the next push,
+      // manual run or scheduled run submits once DNS is live.
+      const pending = /fetch failed|ENOTFOUND|EAI_AGAIN|ETIMEDOUT|HTTP 404|HTTP 5\d\d/i.test(keyStatus.reason);
+      if (pending) {
+        log(`key file not reachable yet at ${keyLocation} (${keyStatus.reason}); skipping until the custom domain is live`);
+        return finish(0);
+      }
       log(`key file check failed at ${keyLocation}: ${keyStatus.reason}`);
       return finish(1);
     }

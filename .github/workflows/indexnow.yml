@@ -2,19 +2,26 @@
 # changed, as soon as the Cloudflare Pages deploy for the push is live.
 #
 # How it works
-# - On every push to main: scripts/indexnow.mjs waits for
-#   https://games.ceptile.com/deploy.json to report the pushed commit (the
-#   Pages build sets CF_PAGES_COMMIT_SHA), verifies the key file at /<key>.txt,
-#   maps the changed files to site URLs and POSTs them to
-#   https://api.indexnow.org/indexnow. Docs-only pushes submit nothing.
-# - Run it by hand from the Actions tab ("Run workflow") to submit every URL in
-#   the live sitemap immediately — use this once after the first deploy.
+# - On every push to main: scripts/indexnow.mjs waits until the Pages deploy
+#   reports the pushed commit in /deploy.json (confirmed from the always-live
+#   https://ceptile-games.pages.dev mirror), verifies the key file at
+#   https://games.ceptile.com/<key>.txt, maps the changed files to site URLs
+#   and POSTs them to https://api.indexnow.org/indexnow.
+# - Every 6 hours a scheduled run submits the full live sitemap, so a deploy
+#   or DNS change is picked up even without a push.
+# - Manual run (Actions → IndexNow → Run workflow) submits every URL at once.
+# - While the custom domain DNS is pending, the run logs that the key file is
+#   not reachable yet and exits cleanly; it starts submitting by itself once
+#   games.ceptile.com resolves.
 # - Full reference: docs/INDEXING.md. The key lives in scripts/indexnow-config.mjs.
 name: IndexNow
 
 on:
   push:
     branches: [main]
+  schedule:
+    # Every 6 hours: keep the engines in sync even without a push.
+    - cron: '23 */6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -45,15 +52,16 @@ jobs:
           EVENT: ${{ github.event_name }}
           BEFORE: ${{ github.event.before }}
           COMMIT: ${{ github.sha }}
+          DEPLOY_ORIGIN: https://ceptile-games.pages.dev
         run: |
           set -euo pipefail
           if [ "$EVENT" = "workflow_dispatch" ]; then
             # Manual run: submit every URL in the live sitemap straight away.
             node scripts/indexnow.mjs --all --summary "$GITHUB_STEP_SUMMARY"
-          elif [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
-            # Push: wait for this commit to be live, then submit only what it changed.
-            node scripts/indexnow.mjs --changed="$BEFORE..$COMMIT" --commit "$COMMIT" --wait 1500 --summary "$GITHUB_STEP_SUMMARY"
+          elif [ "$EVENT" = "schedule" ] || [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            # Scheduled or first push: confirm the latest commit is deployed, then submit all.
+            node scripts/indexnow.mjs --all --commit "$COMMIT" --wait 1500 --deploy-origin "$DEPLOY_ORIGIN" --summary "$GITHUB_STEP_SUMMARY"
           else
-            # First push (all-zero "before"): submit the full live sitemap.
-            node scripts/indexnow.mjs --all --commit "$COMMIT" --wait 1500 --summary "$GITHUB_STEP_SUMMARY"
+            # Push: wait for this commit to be live, then submit only what it changed.
+            node scripts/indexnow.mjs --changed="$BEFORE..$COMMIT" --commit "$COMMIT" --wait 1500 --deploy-origin "$DEPLOY_ORIGIN" --summary "$GITHUB_STEP_SUMMARY"
           fi

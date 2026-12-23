@@ -129,6 +129,8 @@ Both files are served as `text/plain; charset=utf-8`, cached for an hour, linked
 
 ## 6. IndexNow: key, script, workflow
 
+> **Preview domains are noindex.** `public/_headers` sets `X-Robots-Tag: noindex` for `https://ceptile-games.pages.dev/*` and `https://*.ceptile-games.pages.dev/*`, so the Pages mirror and deployment URLs can never be indexed; only `https://games.ceptile.com` is canonical (canonical tags + hreflang also point there).
+
 ### 6.1 Key and key file
 
 - Key: `73ac616ba9474820cb8b62ea4016e3a3` in `scripts/indexnow-config.mjs` (32 hex characters — valid 8–128).
@@ -144,12 +146,12 @@ node scripts/indexnow.mjs --changed=<from>..<to>   # git range from a push
 node scripts/indexnow.mjs --urls=/games/,/faq/
 ```
 
-Options: `--commit=<sha> --wait=<seconds>` (wait for production to report the commit), `--origin=<url>`, `--endpoint=<url>`, `--retry-ms=<n>`, `--dry-run`, `--summary=<file>` (appends a markdown summary; the workflow points this at `$GITHUB_STEP_SUMMARY`).
+Options: `--commit=<sha> --wait=<seconds>` (wait for production to report the commit), `--deploy-origin=<url>` (where `/deploy.json` is read; the workflow uses the always-live `https://ceptile-games.pages.dev`), `--origin=<url>` (canonical host for URLs and the key check; defaults to `https://games.ceptile.com`), `--endpoint=<url>`, `--retry-ms=<n>`, `--dry-run`, `--summary=<file>` (appends a markdown summary; the workflow points this at `$GITHUB_STEP_SUMMARY`).
 
 What it does, in order:
 
 1. **Waits for the deploy.** With `--commit` and `--wait`, it polls `https://games.ceptile.com/deploy.json` (served `no-store`) until `commit` matches the pushed SHA (Cloudflare Pages sets `CF_PAGES_COMMIT_SHA` in the build). If production never reports the commit within the window it logs that and exits 0 without submitting — no pings for a deploy that is not live.
-2. **Verifies the key file.** Fetches `keyLocation` and compares its trimmed body with the key. A mismatch is a hard error (exit 1) with the reason.
+2. **Verifies the key file.** Fetches `keyLocation` and compares its trimmed body with the key. A wrong key is a hard error (exit 1). While the custom domain DNS is pending (fetch failed / NXDOMAIN / 404) it logs that the key file is not reachable yet and exits 0, so the workflow stays green and starts submitting automatically once DNS is live.
 3. **Works out the URLs.**
    - `--all`: every URL in the live `/sitemap.xml`.
    - `--changed=<range>`: runs `git diff --name-only` across the range and maps changed files (below). A zero SHA (first push) or missing history (force-push, shallow clone) falls back to the full sitemap.
@@ -172,7 +174,7 @@ Paths are always filtered through `isIndexablePath` (no `/styleguide/`, error pa
 
 ### 6.3 Automatic runs: `.github/workflows/indexnow.yml`
 
-- Triggers on every **push to `main`** and on demand (`workflow_dispatch` submits every URL in the live sitemap straight away — use it once after the first deploy).
+- Triggers on every **push to `main`**, **every 6 hours** (cron `23 */6 * * *`, full sitemap, catches late DNS/deploy changes) and on demand (`workflow_dispatch` submits every URL immediately). Deploy confirmation reads `https://ceptile-games.pages.dev/deploy.json`; submitted URLs are always on `https://games.ceptile.com`.
 - Checks out full history (`fetch-depth: 0`), uses Node from `.nvmrc`, and runs `node scripts/indexnow.mjs` with the push's `before..sha`, `--commit <sha> --wait 1500`.
 - Concurrency group `indexnow-<ref>` with `cancel-in-progress: false`, so queued pushes each get their own run instead of cancelling one another.
 - A docs-only push exits in seconds with "nothing to submit"; a content push waits for Cloudflare Pages, then submits only its changed URLs. Nothing needs to be run by hand.
