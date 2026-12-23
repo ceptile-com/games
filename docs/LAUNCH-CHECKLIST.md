@@ -28,24 +28,24 @@ Everything that lives in this repository is finished and verified: `npm run chec
 - [x] Repository pushed to GitHub: **https://github.com/ceptile-com/games** (branch `main`)
 - [x] Cloudflare Pages project **`ceptile-games`** created (account `97ec14bf1a9a9ff30229d36f747e9587`), build config already set to `npm run build` → `dist`, production branch `main`
 - [x] First production deployment live: **https://ceptile-games.pages.dev** (deployment `1c31d55d.ceptile-games.pages.dev`); `npm run deploy` rebuilds and deploys again via Wrangler
-- [ ] Connect the GitHub repository to the existing `ceptile-games` Pages project in the dashboard (**Settings → Builds & deployments → Connect to Git**); Cloudflare Pages will then build every push to `main` automatically (settings are already preset)
-- [ ] **DNS record for the custom domain** — the domain `games.ceptile.com` is already attached to the Pages project and waits for DNS: in the **ceptile.com** zone add `CNAME` · name `games` · target `ceptile-games.pages.dev` · **Proxied**. Pages verifies and issues the certificate automatically; the current pending error is `CNAME record not set`
-- [ ] Confirm `https://games.ceptile.com/` loads after the DNS record propagates
-- [ ] Node version: **24 LTS** — already pinned by `.nvmrc` and `.node-version`; optionally set `NODE_VERSION=24` (the Pages v3 build image defaults to 22.23.4 and honours either override)
-- [ ] Deploy, open the `*.pages.dev` URL and check `/`, `/games/`, `/games/planet/`, `/updates/`, `/rss.xml`, `/does-not-exist/` (should be the branded 404 page with HTTP 404)
-- [ ] Confirm error pages respond as designed: `curl -sI https://games.ceptile.com/does-not-exist/` → 404; `/500/` → 200 with `cache-control: no-store` and `x-robots-tag: noindex`; `/cloudflare/5xx.html` → 200 and contains `::CLOUDFLARE_ERROR_500S_BOX::`
-- [ ] Custom domain → add **`games.ceptile.com`**; wait for the certificate; confirm HTTP → HTTPS redirect
-- [ ] Point the `games` DNS record at the Pages project if Cloudflare has not done it automatically
-- [ ] Confirm response headers on the live domain: `curl -sI https://games.ceptile.com/` shows `content-security-policy`, `strict-transport-security`, `x-frame-options`, `referrer-policy`, `permissions-policy`
-- [ ] Confirm `/_astro/*` and `/fonts/*` return `cache-control: public, max-age=31536000, immutable`
-- [ ] Confirm `/play` redirects to `https://planet.ceptile.com/`
+- [x] Connect the GitHub repository to the existing `ceptile-games` Pages project (**Settings → Builds & deployments → Connect to Git**); Cloudflare Pages now builds every push to `main` automatically (source `github:ceptile-com/games`, production branch `main`)
+- [x] **DNS record for the custom domain** — `games` CNAME → `ceptile-games.pages.dev` (proxied) is live in the **ceptile.com** zone; the certificate is issued and the domain is attached to the Pages project
+- [x] `https://games.ceptile.com/` returns 200 over HTTPS; HTTP requests redirect to HTTPS (301) with HSTS
+- [x] Node version: **24 LTS** — pinned by `.nvmrc` and `.node-version`; the Cloudflare Pages build succeeds with it
+- [x] Deploy, open the `*.pages.dev` URL and check `/`, `/games/`, `/games/planet/`, `/updates/`, `/rss.xml`, `/does-not-exist/` (should be the branded 404 page with HTTP 404)
+- [x] Confirm error pages respond as designed: `curl -sI https://games.ceptile.com/does-not-exist/` → 404; `/500/` → 200 with `cache-control: no-store` and `x-robots-tag: noindex`; `/cloudflare/5xx` → 200 and contains `::CLOUDFLARE_ERROR_500S_BOX::`
+- [x] Custom domain **`games.ceptile.com`** added, certificate active, HTTP → HTTPS redirect confirmed
+- [x] `games` DNS record points at the Pages project (proxied CNAME)
+- [x] Confirm response headers on the live domain: `curl -sI https://games.ceptile.com/` shows `content-security-policy`, `strict-transport-security`, `x-frame-options`, `referrer-policy`, `permissions-policy`
+- [x] Confirm `/_astro/*` and `/fonts/*` return `cache-control: public, max-age=31536000, immutable`
+- [x] Confirm `/play` redirects to `https://planet.ceptile.com/`
 - [ ] Check the PWA on a real phone: Chrome (Android) → Install app → opens standalone with the bottom tab bar and status bar in `#101014`; iPhone Safari → Add to Home Screen; DevTools → Application → Manifest shows no installability errors and `/sw.js` is activated
-- [ ] Confirm `/sw.js` is served with `cache-control: no-cache` and `/offline/` returns 200 with `no-store` and `x-robots-tag: noindex`
-- [ ] Confirm the crawler files on the live domain: `curl -sI https://games.ceptile.com/sitemap.xml` → 200 `application/xml`; `/robots.txt` → 200; `/llms.txt` and `/llms-full.txt` → 200 `text/plain`; `/atom.xml` → 200 `application/atom+xml`; `curl -s https://games.ceptile.com/73ac616ba9474820cb8b62ea4016e3a3.txt` → exactly the key; `curl -s https://games.ceptile.com/deploy.json` → the deployed commit SHA
-- [ ] Keep the GitHub repository connected to the Cloudflare Pages project: pushes to `main` deploy `dist/` and the IndexNow workflow can then confirm the deploy through `/deploy.json`
-- [ ] After the first deploy, open the Actions tab → **IndexNow** → **Run workflow** (mode `all`) once, so every URL is submitted together (later pushes submit only what changed)
-- [ ] In the Cloudflare dashboard for the `ceptile.com` zone: **Rules → Settings → Error Pages** → Custom page → set 5XX Errors to `https://games.ceptile.com/cloudflare/5xx.html`, 1XXX Errors to `…/cloudflare/1000s.html`, WAF / IP-country / rate-limiting blocks to `…/cloudflare/blocked.html`, and challenges to `…/cloudflare/challenge.html` (or keep Cloudflare's default challenge page). Preview each one from the dashboard (`docs/ERROR-HANDLING.md` §5.2)
-- [ ] Add one **Custom Error Rule** for 500, 501, 503, 505 and other statuses (Error Pages skip those): condition `http.response.status_code ge 400 and http.response.status_code ne 404 and http.response.status_code lt 600`, custom error asset `https://games.ceptile.com/cloudflare/rule-error.html`, status unchanged. Confirm a normal `/does-not-exist/` still shows the site's own 404 (`docs/ERROR-HANDLING.md` §5.3)
+- [x] Confirm `/sw.js` is served with `cache-control: no-cache` and `/offline/` returns 200 with `no-store` and `x-robots-tag: noindex`
+- [x] Confirm the crawler files on the live domain: `curl -sI https://games.ceptile.com/sitemap.xml` → 200 `application/xml`; `/robots.txt` → 200; `/llms.txt` and `/llms-full.txt` → 200 `text/plain`; `/atom.xml` → 200 `application/atom+xml`; `curl -s https://games.ceptile.com/73ac616ba9474820cb8b62ea4016e3a3.txt` → exactly the key; `curl -s https://games.ceptile.com/deploy.json` → the deployed commit SHA
+- [x] Keep the GitHub repository connected to the Cloudflare Pages project: pushes to `main` deploy `dist/` and the IndexNow workflow confirms each deploy through `/deploy.json`
+- [x] IndexNow full submission done: all 52 URLs submitted once (accepted, 200) and subsequent pushes submit only what changed
+- [ ] In the Cloudflare dashboard for the `ceptile.com` zone: **Rules → Settings → Error Pages** → Custom page → set 5XX Errors to `https://games.ceptile.com/cloudflare/5xx`, 1XXX Errors to `…/cloudflare/1000s`, WAF / IP-country / rate-limiting blocks to `…/cloudflare/blocked`, and challenges to `…/cloudflare/challenge` (or keep Cloudflare's default challenge page). Preview each one from the dashboard (`docs/ERROR-HANDLING.md` §5.2)
+- [ ] Add one **Custom Error Rule** for 500, 501, 503, 505 and other statuses (Error Pages skip those): condition `http.response.status_code ge 400 and http.response.status_code ne 404 and http.response.status_code lt 600`, custom error asset `https://games.ceptile.com/cloudflare/rule-error`, status unchanged. Confirm a normal `/does-not-exist/` still shows the site's own 404 (`docs/ERROR-HANDLING.md` §5.3)
 - [ ] Do **not** add an unconditional Custom Error Rule (it would replace the site's 404), and do not point an Error Page at `/404.html`
 
 ## 3. Search and AI engines
@@ -53,7 +53,7 @@ Everything that lives in this repository is finished and verified: `npm run chec
 - [ ] Add `games.ceptile.com` in **Google Search Console** as a Domain property (DNS TXT), open Sitemaps and submit `https://games.ceptile.com/sitemap.xml`; check the Settings → robots.txt report shows no errors, and the international targeting report shows no hreflang errors for the three 13-language clusters (home, `/games/`, `/games/planet/`)
 - [ ] In **Bing Webmaster Tools** import the site from Google Search Console (or verify), submit the same sitemap; IndexNow submissions appear under IndexNow / URL Submission
 - [ ] In **Yandex Webmaster** add the site and submit `https://games.ceptile.com/sitemap.xml`; IndexNow arrives through the shared endpoint (Seznam, Naver, Yep and Amazon need no account)
-- [ ] Check the first IndexNow workflow run in GitHub Actions: it should log "key file verified", "Cloudflare Pages is serving commit …" and "accepted (200/202)"; a docs-only push should log "nothing to submit" 
+- [x] IndexNow workflow run checked: "key file verified", deploy commit confirmed, "accepted (200)" 
 - [ ] Request indexing for the 16 English URLs (including `/faq/`) and spot-check the translated clusters (`/hi/`, `/es/games/`, `/ar/games/planet/`); validate structured data with the Schema Markup Validator on `/`, `/faq/`, `/games/planet/` and the six landing pages (`/free-online-games/`, `/best-free-online-games/`, `/browser-games/`, `/no-download-games/`, `/online-games-for-pc/`, `/games-for-kids/`)
 - [ ] Follow `docs/SEO.md` §7–8: link from ceptile.com and planet.ceptile.com, track the keyword map weekly, ship more games to grow indexable pages
 - [ ] Validate structured data with the Rich Results Test and `validator.schema.org` on `/` and `/games/planet/`
@@ -63,7 +63,8 @@ Everything that lives in this repository is finished and verified: `npm run chec
 ## 4. Security housekeeping
 
 - [x] `public/.well-known/security.txt` reviewed — `Expires: 2027-12-31`; renew yearly
-- [ ] In the AdSense dashboard confirm `games.ceptile.com` is verified (the `google-adsense-account` meta and the site script are live) and ads.txt is not required for auto ads
+- [ ] In the AdSense dashboard confirm `games.ceptile.com` is verified (the `google-adsense-account` meta and the site script are live)
+- [x] ads.txt — the repository ships no `ads.txt`. `https://ceptile.com/ads.txt` authorises `pub-1307106797085034`; per Google's AdSense guidance a subdomain with no ads.txt of its own uses the root domain's file, so `games.ceptile.com` inherits it automatically
 - [ ] Quick check after launch: view a live page's source for the `adsbygoogle.js` script and check DevTools console shows no CSP violations from Google ad domains
 - [ ] Add a Cloudflare CSP report-only policy if you want violation telemetry, then enforce after a clean week
 - [ ] Submit the domain to the HSTS preload list only after every `*.ceptile.com` host is HTTPS-only

@@ -10,7 +10,7 @@ How every failure is shown to a visitor, which layer serves it, and what to conf
 | The device goes offline | `src/scripts/site.ts` | One notice that clears itself when the connection returns |
 | An address does not exist | Cloudflare Pages, `dist/404.html` | `404.html` with a real **404** status, search, diagnostics and recovery links |
 | The site is up but a request is refused (400, 401, 403, 405, 408, 410, 413, 414, 429, 451) | Any proxy the operator configures | Branded page at `/<code>/` (for example `/429/`) |
-| A server behind the site fails (500, 501, 502, 503, 504, 505) | Cloudflare Custom Error Rule or another proxy | Branded page at `/<code>/`, or `/cloudflare/rule-error.html` as an edge asset |
+| A server behind the site fails (500, 501, 502, 503, 504, 505) | Cloudflare Custom Error Rule or another proxy | Branded page at `/<code>/`, or `/cloudflare/rule-error` as an edge asset |
 | Cloudflare's own edge fails (520–526, 530, 1000-class, WAF block, rate limit, challenge) | Cloudflare Custom Errors | Self-contained assets in `public/cloudflare/`, or the matching `/<code>/` page |
 
 Everything is static. There is no server, no database, no error-reporting service and no telemetry: a failure never sends data anywhere, and the site still holds the privacy promise in `/privacy/`.
@@ -153,16 +153,17 @@ In the Cloudflare dashboard for the `ceptile.com` zone (or account-level on paid
 
 | Error Page type | URL |
 | --- | --- |
-| 5XX Errors (502, 504, 520–530 …) | `https://games.ceptile.com/cloudflare/5xx.html` |
-| 1XXX Errors (DNS / edge) | `https://games.ceptile.com/cloudflare/1000s.html` |
-| WAF block, IP/Country block, Rate limiting block | `https://games.ceptile.com/cloudflare/blocked.html` |
-| Managed Challenge, Interactive Challenge, Country Challenge, Under Attack | `https://games.ceptile.com/cloudflare/challenge.html` (or keep Cloudflare's default if you prefer its widget layout) |
+| 5XX Errors (502, 504, 520–530 …) | `https://games.ceptile.com/cloudflare/5xx` |
+| 1XXX Errors (DNS / edge) | `https://games.ceptile.com/cloudflare/1000s` |
+| WAF block, IP/Country block, Rate limiting block | `https://games.ceptile.com/cloudflare/blocked` |
+| Managed Challenge, Interactive Challenge, Country Challenge, Under Attack | `https://games.ceptile.com/cloudflare/challenge` (or keep Cloudflare's default if you prefer its widget layout) |
 
 Token facts, from Cloudflare's docs:
 
-- `cloudflare/5xx.html` contains `::CLOUDFLARE_ERROR_500S_BOX::` — required in a **5XX Errors** Error Page. Cloudflare replaces it with its own error box naming the exact 5xx code.
-- `cloudflare/1000s.html` contains `::CLOUDFLARE_ERROR_1000S_BOX::` — required in a **1XXX Errors** Error Page.
-- `cloudflare/challenge.html` contains `::CF_WIDGET_BOX::` — replaced by the challenge widget for every challenge type.
+- The 5xx asset contains `::CLOUDFLARE_ERROR_500S_BOX::` — required in a **5XX Errors** Error Page. Cloudflare replaces it with its own error box naming the exact 5xx code.
+- Cloudflare Pages answers `.html` paths with a redirect to the extensionless URL, so configure the extensionless URLs above (`/cloudflare/5xx`, not `/cloudflare/5xx.html`); they return **200** directly.
+- The 1000s asset contains `::CLOUDFLARE_ERROR_1000S_BOX::` — required in a **1XXX Errors** Error Page.
+- The challenge asset contains `::CF_WIDGET_BOX::` — replaced by the challenge widget for every challenge type.
 - `::RAY_ID::` (all assets) becomes the request's Ray ID; `::CLIENT_IP::` and `::GEO::` are also available if you ever want them. The challenge template deliberately shows only the Ray ID.
 - Each asset is a single self-contained file (no external CSS, script, image or font), includes `<head>`, has no `referrer` meta tag, and is about 7–8 KB (the limit is 1.5 MB).
 - Error Pages need the request to carry an `Accept-Encoding` header; requests without one get Cloudflare's default page instead. Custom Error Rules do not have that limitation.
@@ -172,7 +173,7 @@ Token facts, from Cloudflare's docs:
 Cloudflare's **Error Pages** deliberately do not apply to 500, 501, 503 and 505. Use **Rules → Overview → Create rule → Custom Error Rule** instead:
 
 1. Condition: `http.response.status_code ge 400 and http.response.status_code ne 404 and http.response.status_code lt 600` (the `ne 404` keeps our own branded 404 from being replaced).
-2. Deliver a custom error response → **Custom error asset** → URL `https://games.ceptile.com/cloudflare/rule-error.html`.
+2. Deliver a custom error response → **Custom error asset** → URL `https://games.ceptile.com/cloudflare/rule-error`.
 3. Leave the status code unchanged (it keeps the original 4xx/5xx) unless you specifically need to override it.
 4. Save and deploy. Custom Error Rules take priority over Error Pages.
 
@@ -220,7 +221,7 @@ Manual checks after a deploy:
 ```bash
 curl -sI https://games.ceptile.com/does-not-exist/ | head -n 1        # HTTP/2 404
 curl -sI https://games.ceptile.com/500/ | grep -iE 'cache-control|x-robots-tag'
-curl -s  https://games.ceptile.com/cloudflare/5xx.html | grep -c '::CLOUDFLARE_ERROR_500S_BOX::'
+curl -s  https://games.ceptile.com/cloudflare/5xx | grep -c '::CLOUDFLARE_ERROR_500S_BOX::'
 ```
 
 Then in the Cloudflare dashboard use the preview links on the Error Pages screen to confirm each custom page renders, and temporarily create then delete a Custom Error Rule to see `rule-error.html` served with the original status code.
