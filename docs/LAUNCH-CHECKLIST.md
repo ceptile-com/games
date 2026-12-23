@@ -25,9 +25,12 @@ Everything that lives in this repository is finished and verified: `npm run chec
 
 ## 2. Deploy to Cloudflare Pages
 
-- [ ] Push this repository to GitHub or GitLab
-- [ ] Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git
-- [ ] Framework preset: **Astro** · Build command: **`npm run build`** · Output directory: **`dist`**
+- [x] Repository pushed to GitHub: **https://github.com/ceptile-com/games** (branch `main`)
+- [x] Cloudflare Pages project **`ceptile-games`** created (account `97ec14bf1a9a9ff30229d36f747e9587`), build config already set to `npm run build` → `dist`, production branch `main`
+- [x] First production deployment live: **https://ceptile-games.pages.dev** (deployment `1c31d55d.ceptile-games.pages.dev`); `npm run deploy` rebuilds and deploys again via Wrangler
+- [ ] Connect the GitHub repository to the existing `ceptile-games` Pages project in the dashboard (**Settings → Builds & deployments → Connect to Git**); Cloudflare Pages will then build every push to `main` automatically (settings are already preset)
+- [ ] **DNS record for the custom domain** — the domain `games.ceptile.com` is already attached to the Pages project and waits for DNS: in the **ceptile.com** zone add `CNAME` · name `games` · target `ceptile-games.pages.dev` · **Proxied**. Pages verifies and issues the certificate automatically; the current pending error is `CNAME record not set`
+- [ ] Confirm `https://games.ceptile.com/` loads after the DNS record propagates
 - [ ] Node version: **24 LTS** — already pinned by `.nvmrc` and `.node-version`; optionally set `NODE_VERSION=24` (the Pages v3 build image defaults to 22.23.4 and honours either override)
 - [ ] Deploy, open the `*.pages.dev` URL and check `/`, `/games/`, `/games/planet/`, `/updates/`, `/rss.xml`, `/does-not-exist/` (should be the branded 404 page with HTTP 404)
 - [ ] Confirm error pages respond as designed: `curl -sI https://games.ceptile.com/does-not-exist/` → 404; `/500/` → 200 with `cache-control: no-store` and `x-robots-tag: noindex`; `/cloudflare/5xx.html` → 200 and contains `::CLOUDFLARE_ERROR_500S_BOX::`

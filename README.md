@@ -130,6 +130,12 @@ The catalog grid, genre filters, search, sitemap, RSS feed, JSON-LD `ItemList`, 
 
 ## Deploying to Cloudflare Pages
 
+- GitHub: **https://github.com/ceptile-com/games** (`main`)
+- Cloudflare Pages project: **`ceptile-games`** → live at https://ceptile-games.pages.dev
+- One-command deploy from this machine (Wrangler, already logged in): `npm run deploy` (builds, then `wrangler pages deploy dist --project-name=ceptile-games --branch=main`). `npm run deploy:preview` publishes to the `preview` branch.
+- Custom domain `games.ceptile.com` is attached to the project; it becomes active once the `ceptile.com` DNS zone has `CNAME games → ceptile-games.pages.dev` (proxied). Connecting the repo in the Pages dashboard enables automatic builds on every push (build config already pre-set to `npm run build` → `dist`).
+
+
 1. Push this repository to GitHub/GitLab.
 2. Cloudflare dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
 3. Build settings:
