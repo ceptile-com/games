@@ -72,6 +72,10 @@ const log = (message) => {
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+/** fetch with a hard timeout so no request can hang a CI runner. */
+const fetchWithTimeout = (url, options = {}, timeoutMs = 20000) =>
+  fetch(url, { ...options, signal: AbortSignal.timeout(timeoutMs) });
+
 /* -------------------------------------------------------------------------- */
 /*  What changed                                                              */
 /* -------------------------------------------------------------------------- */
@@ -212,7 +216,7 @@ async function waitForDeploy(commit, seconds) {
   while (Date.now() < deadline) {
     attempt += 1;
     try {
-      const response = await fetch(`${origin}/deploy.json?t=${Date.now()}`, {
+      const response = await fetchWithTimeout(`${origin}/deploy.json?t=${Date.now()}`, {
         headers: { 'cache-control': 'no-cache' },
       });
       if (response.ok) {
@@ -241,7 +245,7 @@ async function waitForDeploy(commit, seconds) {
 
 async function keyFileStatus() {
   try {
-    const response = await fetch(`${keyLocation}?t=${Date.now()}`, { redirect: 'follow' });
+    const response = await fetchWithTimeout(`${keyLocation}?t=${Date.now()}`, { redirect: 'follow' }, 15000);
     if (!response.ok) return { ok: false, reason: `HTTP ${response.status}` };
     const body = await response.text();
     if (body.trim() !== key) return { ok: false, reason: 'file contents do not match the key' };
@@ -252,7 +256,7 @@ async function keyFileStatus() {
 }
 
 async function sitemapUrls() {
-  const response = await fetch(`${origin}/sitemap.xml?t=${Date.now()}`, {
+  const response = await fetchWithTimeout(`${origin}/sitemap.xml?t=${Date.now()}`, {
     headers: { accept: 'application/xml' },
   });
   if (!response.ok) throw new Error(`Could not read ${origin}/sitemap.xml (HTTP ${response.status})`);
@@ -298,14 +302,18 @@ async function submit(urlList) {
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
     let response;
     try {
-      response = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'content-type': 'application/json; charset=utf-8',
-          'user-agent': `CeptileGames-IndexNow/1.0 (+${INDEXNOW.origin}/)`,
+      response = await fetchWithTimeout(
+        endpoint,
+        {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json; charset=utf-8',
+            'user-agent': `CeptileGames-IndexNow/1.0 (+${INDEXNOW.origin}/)`,
+          },
+          body,
         },
-        body,
-      });
+        25000,
+      );
     } catch (error) {
       lastStatus = 0;
       lastText = error.message;
