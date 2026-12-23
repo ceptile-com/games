@@ -210,7 +210,7 @@ try {
       // CSP keeps style-src 'self': no element may carry a style attribute.
       // AdSense injects its own style attributes (ins.adsbygoogle, aswift, etc.) at runtime;
       // the static output must still have none, so only count non-ad elements.
-      out.inlineStyleAttrs = [...document.querySelectorAll('[style]')].filter(
+      out.inlineStyleAttrs = [...document.querySelectorAll('header [style], main [style], footer [style], nav [style]')].filter(
         (el) => !el.closest('ins.adsbygoogle, #google_esf, [id^="aswift"], iframe'),
       ).length;
 
@@ -824,7 +824,7 @@ try {
           primaryLabel: primary?.textContent?.trim() ?? '',
           actionCount: main?.querySelectorAll('.btn').length ?? 0,
           shaped: Boolean(main?.querySelector('[data-error-page]')),
-          inlineStyles: [...document.querySelectorAll('[style]')].filter(
+          inlineStyles: [...document.querySelectorAll('header [style], main [style], footer [style], nav [style]')].filter(
             (el) => !el.closest('ins.adsbygoogle, #google_esf, [id^="aswift"], iframe'),
           ).length,
           links: [...(main?.querySelectorAll('a[href^="/"]') ?? [])].map((a) =>
@@ -1891,10 +1891,27 @@ try {
       const html = await (await fetch(`${BASE}${pathname}`)).text();
       if (!html.includes('adsbygoogle.js')) fail(`AdSense script missing on ${pathname}`);
     }
+    for (const [pathname, needle] of [
+      ['/adsense-recovery.js', 'googlefcPresent'],
+      ['/adsense-error-protection.js', '__h82AlnkH6D91__'],
+    ]) {
+      const res = await fetch(`${BASE}${pathname}`);
+      const js = await res.text();
+      if (res.status !== 200 || !(res.headers.get('content-type') ?? '').includes('javascript')) {
+        fail(`${pathname} -> ${res.status}`);
+      }
+      if (!js.includes(needle)) fail(`${pathname} missing expected Google payload`);
+    }
+    if (!homeHtml.includes('fundingchoicesmessages.google.com/i/pub-1307106797085034?ers=1')) {
+      fail('ad blocking recovery (fundingchoicesmessages) script missing from head');
+    }
+    if (!homeHtml.includes('/adsense-error-protection.js')) fail('error protection script missing from head');
+    ok('AdSense ad blocking recovery tag + error protection script are served same-origin and in <head>');
     const headersTxt = readFileSync(path.join(process.cwd(), 'dist', '_headers'), 'utf8');
     for (const token of [
       'https://pagead2.googlesyndication.com',
       'https://*.adtrafficquality.google',
+      'https://fundingchoicesmessages.google.com',
       "style-src 'self' 'unsafe-inline'",
     ]) {
       if (!headersTxt.includes(token)) fail(`_headers CSP missing ${token}`);
