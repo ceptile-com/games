@@ -25,7 +25,7 @@ export const hubGroupsPart1: FaqGroup[] = [
       {
         question: 'What other products does Ceptile make?',
         answer:
-          'Alongside Ceptile Games, the suite includes Ceptile AI Search (ceptile.com), Ceptile Chat for private encrypted messaging, Ceptile AI Detector for text, images, video and audio, Ceptile WebPage Builder and DecodeWord. Each is an independent product with its own page and policies.',
+          'Alongside Ceptile Games, the suite includes Ceptile AI Search (ceptile.com), Ceptile Chat for private encrypted messaging, Ceptile AI Detector for text, images, video and audio, Ceptile WebPage Builder, Ceptile Calculators for everyday maths, money and unit conversions, and DecodeWord. Each is an independent product with its own page and policies.',
       },
       {
         question: 'Is Ceptile Games the same as Ceptile AI Search?',

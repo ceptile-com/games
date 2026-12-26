@@ -101,6 +101,7 @@ export const GET: APIRoute = async () => {
     '- Ceptile Chat — https://chat.ceptile.com/ — free, private online messaging with @username accounts, automatic end-to-end encryption and disappearing messages.',
     '- Ceptile AI Detector — https://aidetector.ceptile.com/ — a free, private AI checker for text, images, video and audio that runs in your browser with no login.',
     '- Ceptile WebPage Builder — https://webpage.ceptile.com/ — a free drag-and-drop webpage maker with no signup and instant HTML or PDF export.',
+    '- Ceptile Calculators — https://calculators.ceptile.com/ — 2,331 free, private online calculators and converters for money, health, construction, units, dates and more, with no signup.',
     '- DecodeWord — https://decodeword.ceptile.com/ — a text-to-secret-code tool with password chains, stealth prose, timers and QR codes.',
     '',
   ];

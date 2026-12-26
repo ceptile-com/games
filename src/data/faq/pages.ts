@@ -52,7 +52,7 @@ export const aboutFaqs: FaqItem[] = [
   {
     question: 'Who is behind Ceptile Games?',
     answer:
-      'The same team behind Ceptile (ceptile.com), an AI-powered search engine with real-time web search and verifiable live citations. Ceptile was founded by Shaurya Agarwal, and Ceptile Games is one of several Ceptile products, alongside Ceptile Chat, Ceptile AI Detector, Ceptile WebPage Builder and DecodeWord.',
+      'The same team behind Ceptile (ceptile.com), an AI-powered search engine with real-time web search and verifiable live citations. Ceptile was founded by Shaurya Agarwal, and Ceptile Games is one of several Ceptile products, alongside Ceptile Chat, Ceptile AI Detector, Ceptile WebPage Builder, Ceptile Calculators and DecodeWord.',
   },
   {
     question: 'How are Ceptile Games built?',
@@ -100,7 +100,7 @@ export const contactFaqs: FaqItem[] = [
   {
     question: 'Where do I get help with other Ceptile products?',
     answer:
-      'Ceptile AI Search, Ceptile Chat, Ceptile AI Detector, Ceptile WebPage Builder and DecodeWord each have their own site and support information. Start at ceptile.com to reach the rest of the Ceptile suite.',
+      'Ceptile AI Search, Ceptile Chat, Ceptile AI Detector, Ceptile WebPage Builder, Ceptile Calculators and DecodeWord each have their own site and support information. Start at ceptile.com to reach the rest of the Ceptile suite.',
   },
 ];
 

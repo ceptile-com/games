@@ -26,15 +26,18 @@ const playTitle = featured
 ---
 
 <header class="sticky top-0 z-50 border-b border-line bg-surface/90 backdrop-blur-md">
-  <div class="wrap flex min-h-16 flex-wrap items-center justify-between gap-x-3 gap-y-2 py-2">
+  <div class="header-inner wrap flex min-h-14 flex-nowrap items-center justify-between gap-x-2 py-1.5 sm:min-h-16 sm:gap-x-3 sm:py-2">
     <a
       href="/"
       class="flex shrink-0 items-center gap-2.5 rounded-control py-1 transition-colors hover:text-action"
       aria-label="Ceptile Games home"
       title="Ceptile Games home"
     >
-      <CeptileGamesLogo class="h-7 w-auto" />
-      <span class="font-display text-[1.0625rem] font-bold tracking-[-0.02em]" translate="no">
+      <CeptileGamesLogo class="h-6 w-auto sm:h-7" />
+      <span
+        class="hidden font-display text-[0.9375rem] font-bold tracking-[-0.02em] min-[430px]:inline sm:text-[1.0625rem]"
+        translate="no"
+      >
         Ceptile Games
       </span>
     </a>
@@ -58,7 +61,7 @@ const playTitle = featured
       }
     </nav>
 
-    <div class="flex flex-wrap items-center justify-end gap-2">
+    <div class="flex shrink-0 flex-nowrap items-center justify-end gap-1.5 sm:gap-2">
       <details class="relative" data-lang-menu>
         <summary
           class="icon-btn list-none [&::-webkit-details-marker]:hidden"

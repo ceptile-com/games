@@ -1887,9 +1887,26 @@ try {
       fail('AdSense script missing from home');
     }
     if (!homeHtml.includes('name="google-adsense-account"')) fail('google-adsense-account meta missing');
-    for (const pathname of ['/hi/', '/404.html', '/offline/']) {
+    for (const pathname of ['/hi/', '/games/', '/games/planet/', '/free-online-games/', '/faq/']) {
       const html = await (await fetch(`${BASE}${pathname}`)).text();
       if (!html.includes('adsbygoogle.js')) fail(`AdSense script missing on ${pathname}`);
+    }
+    for (const pathname of [
+      '/404.html',
+      '/400/',
+      '/500/',
+      '/offline/',
+      '/styleguide/',
+      '/privacy/',
+      '/terms/',
+      '/contact/',
+    ]) {
+      const html = await (await fetch(`${BASE}${pathname}`)).text();
+      if (html.includes('adsbygoogle.js')) fail(`AdSense should not load on ${pathname}`);
+    }
+    const calc = await (await fetch(`${BASE}/`)).text();
+    if (!calc.includes('https://calculators.ceptile.com/')) {
+      fail('Ceptile Calculators backlink missing from main content');
     }
     for (const [pathname, needle] of [
       ['/adsense-recovery.js', 'googlefcPresent'],
@@ -1916,7 +1933,7 @@ try {
     ]) {
       if (!headersTxt.includes(token)) fail(`_headers CSP missing ${token}`);
     }
-    ok('Google AdSense auto ads: script + account meta on every page, CSP allowlist in _headers');
+    ok('Google AdSense auto ads: script + account meta on content pages, off error/offline/utility/legal pages, CSP allowlist in _headers');
   }
 
   /* ------------------------ crawl and indexing system ------------------------ */

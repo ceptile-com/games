@@ -48,6 +48,12 @@ export const SITE = {
         'A free drag-and-drop webpage maker with no signup and instant HTML or PDF export.',
     },
     {
+      name: 'Ceptile Calculators',
+      url: 'https://calculators.ceptile.com/',
+      description:
+        '2,331 free, private online calculators and converters for money, health, construction, units, dates and more, with no signup.',
+    },
+    {
       name: 'DecodeWord',
       url: 'https://decodeword.ceptile.com/',
       description:
@@ -71,4 +77,4 @@ export const LEGAL_UPDATED = '2026-12-23';
  * pages. Games use their own `updatedOn`; the legal pages use LEGAL_UPDATED;
  * /updates/ uses the newest update entry.
  */
-export const CONTENT_UPDATED = '2026-12-22';
+export const CONTENT_UPDATED = '2026-12-26';

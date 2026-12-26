@@ -95,7 +95,7 @@ export const homeFaqs: FaqItem[] = [
   {
     question: 'Who is Ceptile?',
     answer:
-      'Ceptile (ceptile.com) is an AI-powered search engine that searches the live web, ranks primary sources and answers with verifiable live citations. Ceptile Games is its games division, alongside Ceptile Chat, Ceptile AI Detector, Ceptile WebPage Builder and DecodeWord.',
+      'Ceptile (ceptile.com) is an AI-powered search engine that searches the live web, ranks primary sources and answers with verifiable live citations. Ceptile Games is its games division, alongside Ceptile Chat, Ceptile AI Detector, Ceptile WebPage Builder, Ceptile Calculators and DecodeWord.',
   },
   {
     question: 'How can I contact Ceptile Games?',
