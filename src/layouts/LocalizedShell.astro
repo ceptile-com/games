@@ -47,6 +47,9 @@ void DEFAULT_LOCALE;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5FJQNH8J"></script>
+    <script is:inline src="/gtm-init.js"></script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -112,6 +115,15 @@ void DEFAULT_LOCALE;
   </head>
 
   <body class="flex min-h-dvh flex-col bg-surface text-ink">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+      <iframe
+        class="gtm-noscript"
+        src="https://www.googletagmanager.com/ns.html?id=GTM-5FJQNH8J"
+        height="0"
+        width="0"
+        title="Google Tag Manager"></iframe>
+    </noscript>
     <CeptileGamesLogoDefs />
     <a class="skip-link" href="#main">{content.skip}</a>
 

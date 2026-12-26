@@ -1015,6 +1015,12 @@
     outline-offset: -2px;
   }
 
+  /* Google Tag Manager noscript fallback: present for clients without JS, invisible. */
+  .gtm-noscript {
+    display: none;
+    visibility: hidden;
+  }
+
   /* Auto ads safety: injected units can never widen the page or jam against
      headings, and the sticky header and tab bar stay above them. */
   ins.adsbygoogle,

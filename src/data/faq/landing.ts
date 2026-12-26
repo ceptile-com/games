@@ -72,7 +72,7 @@ export const browserGamesFaqs: FaqItem[] = [
   {
     question: 'Are the browser games really free?',
     answer:
-      'Yes. Every title in the catalog is free to play. Games are funded by ads shown inside them, and the catalog website shows ads through Google AdSense while running no analytics of its own.',
+      'Yes. Every title in the catalog is free to play. Games are funded by ads shown inside them, and the catalog website shows ads through Google AdSense and measures aggregate traffic with Google Tag Manager and Google Analytics.',
   },
   {
     question: 'Can browser games run on a Chromebook?',
@@ -107,7 +107,7 @@ export const browserGamesFaqs: FaqItem[] = [
   {
     question: 'Are web browser games free on Ceptile Games?',
     answer:
-      'Yes. Every one of our free browser games costs nothing to play and is funded by ads inside the game itself. These online browser games have no paywall, no purchases and no energy timers, and the catalog site you are on runs no ads and no third-party scripts.',
+      'Yes. Every one of our free browser games costs nothing to play and is funded by ads inside the game itself. These online browser games have no paywall, no purchases and no energy timers, and the catalog site you are on shows ads through Google AdSense and loads only Google Tag Manager with Google Analytics as third-party scripts.',
   },
   {
     question: 'Do browser games work on a PC or laptop?',
@@ -130,7 +130,7 @@ export const noDownloadGamesFaqs: FaqItem[] = [
   {
     question: 'Are no-download games safe?',
     answer:
-      'A browser game cannot install files on your device or ask for app permissions. This catalog site is served over HTTPS with strict security headers. It shows ads through Google AdSense and runs no analytics of its own; ads also appear inside the games themselves on their own addresses.',
+      'A browser game cannot install files on your device or ask for app permissions. This catalog site is served over HTTPS with strict security headers. It shows ads through Google AdSense and uses Google Tag Manager with Google Analytics; ads also appear inside the games themselves on their own addresses.',
   },
   {
     question: 'How fast does Planet start?',
@@ -309,7 +309,7 @@ export const bestFreeOnlineGamesFaqs: FaqItem[] = [
   {
     question: 'How do I know a free online game is safe?',
     answer:
-      'A browser game cannot install files or ask for app permissions, and this catalog is served over HTTPS with strict security headers and no analytics of our own. Google AdSense serves the ads on this site; its cookie use is explained in our privacy policy. Choose games with their own clear privacy policy — Planet publishes one on its own site.',
+      'A browser game cannot install files or ask for app permissions, and this catalog is served over HTTPS with strict security headers, with Google Tag Manager and Google Analytics measuring aggregate traffic alongside the ads. Google AdSense serves the ads on this site; cookie use is explained in our privacy policy. Choose games with their own clear privacy policy — Planet publishes one on its own site.',
   },
   {
     question: 'How often is the list of best free online games updated?',

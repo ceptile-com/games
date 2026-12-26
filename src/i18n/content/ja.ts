@@ -25,7 +25,7 @@ export const ja: LocalizedPage = {
     { title: 'アカウント不要', text: '登録は何もありません。セーブデータはお使いのブラウザに保存されます。' },
     {
       title: 'プライバシー重視',
-      text: 'このサイトは Cookie を使わず、アクセス解析もなく、サードパーティのスクリプトも読み込みません。',
+      text: 'このサイトは Google AdSense の広告を表示し、Google Tag Manager と Google Analytics で集計トラフィックを測定します。',
     },
   ],
   guideHeading: '無料オンラインゲームとは？',

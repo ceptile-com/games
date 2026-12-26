@@ -25,7 +25,7 @@ export const it: LocalizedPage = {
     { title: 'Nessun account', text: 'Non c’è nulla da registrare. I salvataggi restano nel tuo browser.' },
     {
       title: 'Privacy per impostazione predefinita',
-      text: 'Questo sito non usa cookie, non esegue analytics e non carica script di terze parti.',
+      text: 'Questo sito mostra annunci con Google AdSense e misura il traffico aggregato con Google Tag Manager e Google Analytics.',
     },
   ],
   guideHeading: 'Cosa sono i giochi online gratuiti?',

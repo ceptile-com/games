@@ -50,7 +50,7 @@ export const GET: APIRoute = async () => {
   const lines = [
     '# Ceptile Games',
     '',
-    `> ${SITE.name} is the games division of Ceptile, the company behind the Ceptile AI search engine at ceptile.com. It publishes free browser games that open in a tab and need no download, no install and no account. Games are ad-funded: advertisements run inside each game, on that game's own address. This catalog at https://games.ceptile.com/ carries no ads, no cookies, no analytics and no third-party scripts. The first release is Planet, an endless 3D off-road driving game at https://planet.ceptile.com/.`,
+    `> ${SITE.name} is the games division of Ceptile, the company behind the Ceptile AI search engine at ceptile.com. It publishes free browser games that open in a tab and need no download, no install and no account. Games are ad-funded: advertisements run inside each game, on that game's own address. This catalog at https://games.ceptile.com/ shows ads through Google AdSense and measures aggregate traffic with Google Tag Manager and Google Analytics. The first release is Planet, an endless 3D off-road driving game at https://planet.ceptile.com/.`,
     '',
     'Base URL: https://games.ceptile.com/',
     '',
@@ -58,7 +58,7 @@ export const GET: APIRoute = async () => {
     '',
     '- Publisher: Ceptile Games, a division of Ceptile — https://ceptile.com/',
     '- Contact: support@ceptile.com',
-    '- Every page on this site is static HTML served from Cloudflare Pages and is readable without JavaScript. The site shows ads through Google AdSense (which may use cookies) and runs no analytics of its own.',
+    '- Every page on this site is static HTML served from Cloudflare Pages and is readable without JavaScript. The site shows ads through Google AdSense and measures aggregate traffic with Google Tag Manager and Google Analytics (which may use cookies).',
     '- There are no accounts, no purchases, no loot boxes and no leaderboards on this site.',
     '- Each game has its own address, its own privacy policy and stores progress in the visitor’s browser.',
     '- The catalog is in English. Planet itself is playable in 13 languages.',

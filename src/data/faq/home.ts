@@ -60,7 +60,7 @@ export const homeFaqs: FaqItem[] = [
   {
     question: 'Are the games safe to play?',
     answer:
-      'A browser game cannot quietly install software or ask for device permissions. This catalog shows ads through Google AdSense, which may use cookies; we run no analytics of our own. Ads also run inside the games on their own addresses, and each game has its own privacy policy covering its advertising.',
+      'A browser game cannot quietly install software or ask for device permissions. This catalog shows ads through Google AdSense and uses Google Tag Manager with Google Analytics, which may use cookies. Ads also run inside the games on their own addresses, and each game has its own privacy policy covering its advertising.',
   },
   {
     question: 'Why are the games free?',
@@ -90,7 +90,7 @@ export const homeFaqs: FaqItem[] = [
   {
     question: 'Is this website tracked?',
     answer:
-      'We run no analytics of our own. The only things stored on your device by this site are your display settings and a small “Played before” label, and neither is ever sent to us. Google AdSense serves the ads on this site and may set its own cookies — see the Privacy Policy.',
+      'We use Google Tag Manager with Google Analytics to measure aggregate traffic (page views, approximate location, device and browser), and Google AdSense serves the ads; both may set cookies. Your display settings and a small “Played before” label are stored in your browser and never sent to us — see the Privacy Policy.',
   },
   {
     question: 'Who is Ceptile?',

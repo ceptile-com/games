@@ -68,10 +68,10 @@ Everything that lives in this repository is finished and verified: `npm run chec
 - [ ] Quick check after launch: view a live page's source for the `adsbygoogle.js` script and check DevTools console shows no CSP violations from Google ad domains
 - [ ] Add a Cloudflare CSP report-only policy if you want violation telemetry, then enforce after a clean week
 - [ ] Submit the domain to the HSTS preload list only after every `*.ceptile.com` host is HTTPS-only
-- [ ] Have counsel review `/privacy/` (14 sections, v1.0) and `/terms/` (17 sections, v1.0) before launch — each claim in both documents maps to something in the codebase and is checked by `npm run verify` (`legal & company pages` block)
+- [ ] Have counsel review `/privacy/` (14 sections, v1.2) and `/terms/` (17 sections, v1.0) before launch — each claim in both documents maps to something in the codebase and is checked by `npm run verify` (`legal & company pages` block)
 - [ ] Align the ad copy on `planet.ceptile.com`: this hub now states plainly that every game is free and ad-funded, but Planet's own `llms.txt`/FAQ still claim “no ad networks or tracking scripts”. Update those pages (and Planet's privacy policy) so both sites tell the same story
 - [ ] Confirm the `ads` flag in each `src/content/games/<slug>.json` is accurate; it drives the “Ad-supported” pill, the “Ads” fact row and the features/FAQ copy on the game page
-- [ ] If you ever enable Cloudflare Web Analytics, update `/privacy/` (it currently states no analytics are enabled) and the date in `LEGAL_UPDATED`
+- [ ] Cloudflare Web Analytics is not enabled; the only analytics are Google Analytics loaded through Google Tag Manager `GTM-5FJQNH8J`, already documented in `/privacy/` (v1.2). Update `/privacy/` and `LEGAL_UPDATED` if you add another service.
 
 ## 5. After launch
 

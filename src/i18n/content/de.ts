@@ -25,7 +25,7 @@ export const de: LocalizedPage = {
     { title: 'Kein Konto nötig', text: 'Es gibt nichts zu registrieren. Spielstände bleiben in deinem eigenen Browser.' },
     {
       title: 'Standardmäßig privat',
-      text: 'Diese Seite setzt keine Cookies, nutzt kein Analytics und lädt keine Skripte von Drittanbietern.',
+      text: 'Diese Seite zeigt Anzeigen von Google AdSense und misst aggregierten Traffic mit Google Tag Manager und Google Analytics.',
     },
   ],
   guideHeading: 'Was sind kostenlose Online-Spiele?',

@@ -243,7 +243,7 @@ Then in the Cloudflare dashboard use the preview links on the Error Pages screen
 
 ## 8. Deliberately not done
 
-- **No error tracking or analytics.** Nothing is sent anywhere; `/privacy/` says the site sets no cookies and runs no analytics, and that stays true.
+- **No error tracking.** Failures are never reported anywhere; the only third-party requests on the catalog are Google AdSense and Google Tag Manager/Google Analytics, documented in `/privacy/` (v1.2).
 - **No server-side rendering or Pages Functions.** A static site has no request path of its own, so there is nothing that could return a 500 by itself; edge failures are Cloudflare's, and they are handled by the Custom Errors above.
 - **No 200 responses pretending to be errors.** Error pages used as templates live at 200 so a proxy can fetch them; the status the browser receives always comes from the layer that failed, and `dist/404.html` is served with a real 404.
 - **No self-hosted webfont in the edge assets.** When Cloudflare serves them the origin may be unreachable, so they use the system font stack and the inline SVG mark only.

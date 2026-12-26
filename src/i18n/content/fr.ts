@@ -25,7 +25,7 @@ export const fr: LocalizedPage = {
     { title: 'Aucun compte requis', text: 'Il n’y a rien à créer. Les sauvegardes restent dans votre propre navigateur.' },
     {
       title: 'Privé par défaut',
-      text: 'Ce site n’utilise aucun cookie, aucune analyse d’audience et ne charge aucun script tiers.',
+      text: 'Ce site affiche des annonces Google AdSense et mesure le trafic agrégé avec Google Tag Manager et Google Analytics.',
     },
   ],
   guideHeading: 'Que sont les jeux en ligne gratuits ?',

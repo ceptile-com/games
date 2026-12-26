@@ -12,7 +12,7 @@ It lists every game Ceptile Games publishes, starting with [Planet](https://plan
 - **Design:** `DESIGN.md` describes the visual system (dark surface hierarchy, electric blue accent, Inter / Inter Tight, 1.5rem cards, 1px hairlines), extended with a complete light theme.
 - **Theme & UI system:** dark and light themes built from one set of semantic CSS variables (a single `data-theme` attribute on `<html>` re-maps every colour), plus a universal component layer — buttons, icon buttons, pills, panels, fields, selects, segmented controls, switches, range sliders, menus, pagination-style TOC chips, keyboard keys and accordions — all styled once in `src/styles/components.css` and used on every page. A live style guide lives at `/styleguide/` (noindex, not in the sitemap).
 - **Appearance settings:** an Appearance popover in the header (native `<details>` + segmented radios + range input + switch) controls Theme (System / Light / Dark), Text size (87.5%–137.5%) and Reduce motion. Choices persist in `localStorage["ceptile-games:settings"]` and are applied by `/theme.js` before first paint — no theme flash, no inline script (CSP-safe).
-- **Monetisation:** the games are free and ad-funded (ads run inside each game on its own address). This catalog site itself carries no ads, no ad code and no third-party requests, so the strict CSP stays intact. Copy that describes a game's ad status reads from the `ads` field in `src/content/games/<slug>.json`.
+- **Monetisation:** the games are free and ad-funded (ads run inside each game on its own address), and the catalog shows Google AdSense auto ads. Copy that describes a game's ad status reads from the `ads` field in `src/content/games/<slug>.json`.
 
 ### Architecture notes
 
@@ -171,18 +171,29 @@ After the first deploy:
 - **404** is `dist/404.html` (`src/pages/404.astro`), served by Cloudflare Pages with a real 404 status (with or without a trailing slash — in `astro dev` a small Vite middleware in `astro.config.mjs` adds the slash internally so Astro's own "404: Not Found" template never appears): live address and UTC time in a diagnostics row, **Copy details**, a report mailto, a GET search form into `/games/?q=` and recovery links. It works without JavaScript.
 - **Every other code** is a page at `/<code>/` generated from `src/data/errors.ts` through `ErrorPage.astro`. Transient errors lead with **Try again** (a reload that works even when Cloudflare serves the page at the original address); server errors say plainly that the fault is ours.
 - **Cloudflare edge errors** use the self-contained assets in `public/cloudflare/` (`5xx`, `1000s`, `blocked`, `challenge`, `rule-error`) — one HTML file each with inline CSS and the inline gamepad mark, Cloudflare tokens wired, no external requests. Point Cloudflare's Custom Error Pages / Custom Error Rules at them as described in `docs/ERROR-HANDLING.md`.
-- **In the browser**, `src/scripts/site.ts` catches uncaught errors and rejected promises and shows one `role="alert"` notice with Reload and Dismiss, shows an offline notice that clears itself when the connection returns, and every `localStorage` access is guarded. Nothing is reported anywhere: no telemetry, no third-party script, and `connect-src 'self'` makes outbound calls impossible.
+- **In the browser**, `src/scripts/site.ts` catches uncaught errors and rejected promises and shows one `role="alert"` notice with Reload and Dismiss, shows an offline notice that clears itself when the connection returns, and every `localStorage` access is guarded. Error handling sends nothing anywhere; the site's only third-party requests are Google AdSense and Google Tag Manager/Google Analytics, both allowlisted in `connect-src`.
 
 ## AdSense
 
-Every page (English, localized, error pages and `/offline/`) loads Google AdSense auto ads:
+Content pages (English and localized) load Google AdSense auto ads; error, offline, style-guide and legal/contact pages set `noAds` and load no ad code:
 
 ```html
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1307106797085034" crossorigin="anonymous"></script>
 <meta name="google-adsense-account" content="ca-pub-1307106797085034" />
 ```
 
-The CSP in `public/_headers` permits only Google's ad hosts (`pagead2.googlesyndication.com`, `*.googlesyndication.com`, `*.doubleclick.net`, `*.adtrafficquality.google`, `*.google.com`, `*.gstatic.com`, `*.googleusercontent.com`) plus `style-src 'unsafe-inline'` for the ad slots; every other third party is still blocked. The privacy policy (version 1.1) explains AdSense cookies and how to control personalised ads. `npm run verify` checks the script on multiple pages and the CSP allowlist.
+The CSP in `public/_headers` permits only Google's ad and analytics hosts (`pagead2.googlesyndication.com`, `*.googlesyndication.com`, `*.doubleclick.net`, `*.adtrafficquality.google`, `*.google.com`, `*.gstatic.com`, `*.googleusercontent.com`, `fundingchoicesmessages.google.com`, `*.googletagmanager.com`, `*.google-analytics.com`, `*.analytics.google.com`) plus `style-src 'unsafe-inline'` for the ad slots; every other third party is still blocked. The privacy policy (version 1.2) explains AdSense cookies, Google Tag Manager/Analytics and how to control them. `npm run verify` checks the scripts on sample pages and the CSP allowlist.
+
+## Google Tag Manager
+
+Every page — English, localized, error, offline and legal — loads the Google Tag Manager container `GTM-5FJQNH8J` immediately after `<head>`:
+
+```html
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5FJQNH8J"></script>
+<script is:inline src="/gtm-init.js"></script>
+```
+
+`/gtm-init.js` is a same-origin copy of the `dataLayer`/`gtag` bootstrap so the strict CSP needs no inline-script exception, and a hidden `<noscript>` iframe is placed at the start of `<body>` for clients without JavaScript. `npm run verify` checks for exactly one container tag on sampled pages, the bootstrap file, the CSP allowlist and the privacy policy text.
 
 ## Security model
 
@@ -190,7 +201,7 @@ The CSP in `public/_headers` permits only Google's ad hosts (`pagead2.googlesynd
 - **Content-Security-Policy** (from `public/_headers`): `default-src 'none'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests`. The only exception is `/cloudflare/*`, the edge error assets that Cloudflare serves in place of the site: they get `default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'` because they are single self-contained files with one inline `<style>` and are never loaded as part of the site's own pages. `'inline-speculation-rules'` only permits `<script type="speculationrules">` data blocks that Astro's prefetch injects; it does not allow executable inline JavaScript. There are still **no inline styles**: theme and text-size changes are expressed as `data-*` attributes on `<html>` (`/theme.js` runs from the same origin), never as `style` attributes.
   There are **no inline scripts and no inline styles** in the output — JSON-LD blocks are data, not script, and are not subject to `script-src`. `astro.config.mjs` sets `inlineStylesheets: 'never'` and `vite.build.assetsInlineLimit: 0` so this stays true.
 - **Other headers:** HSTS (2 years), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, a restrictive `Permissions-Policy`, `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin`, `X-XSS-Protection: 0`.
-- **Third-party requests:** the only third party loaded on the catalog is Google AdSense (ads). Fonts, styles and images are first-party; no analytics or other third-party scripts run.
+- **Third-party requests:** Google AdSense (ads) and Google Tag Manager with Google Analytics (aggregate traffic). Fonts, styles and images are first-party; no other third-party scripts run and all other hosts are blocked by CSP.
 - **External links** use `target="_blank" rel="noopener"` and stay do-follow (no `nofollow`, no `sponsored`).
 - **Client storage:** three `localStorage` keys on the visitor's own device — `ceptile-games:settings` (theme, text size, motion), `ceptile-games:played` (recently opened games, up to 8) and `ceptile-games:saved` (My games). None is ever transmitted; all are documented in `/privacy/` and verified by `npm run verify`.
 - **User input:** the search box filters server-rendered cards with `textContent`/`hidden` only — no `innerHTML`, no `eval`, so there is no injection surface.

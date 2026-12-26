@@ -25,7 +25,7 @@ export const zhCn: LocalizedPage = {
     { title: '无需账号', text: '没有任何注册步骤。游戏进度保存在你自己的浏览器中。' },
     {
       title: '默认保护隐私',
-      text: '本站不使用 Cookie，不运行统计工具，也不加载任何第三方脚本。',
+      text: '本站展示 Google AdSense 广告，并使用 Google Tag Manager 和 Google Analytics 衡量汇总流量。',
     },
   ],
   guideHeading: '什么是免费在线游戏？',

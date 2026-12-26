@@ -25,7 +25,7 @@ export const ptBr: LocalizedPage = {
     { title: 'Sem conta', text: 'Não há nada para cadastrar. Os saves ficam no seu próprio navegador.' },
     {
       title: 'Privacidade por padrão',
-      text: 'Este site não usa cookies, não roda analytics e não carrega scripts de terceiros.',
+      text: 'Este site exibe anúncios do Google AdSense e mede o tráfego agregado com Google Tag Manager e Google Analytics.',
     },
   ],
   guideHeading: 'O que são jogos online grátis?',

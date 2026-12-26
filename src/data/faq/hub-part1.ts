@@ -35,7 +35,7 @@ export const hubGroupsPart1: FaqGroup[] = [
       {
         question: 'How is Ceptile Games different from other game portals?',
         answer:
-          'Portals like Poki or CrazyGames host thousands of games from many developers. Ceptile Games is a small studio catalog: every title is our own, every game is free and ad-supported inside the game, and this catalog site itself runs no ads, no analytics and no tracking scripts.',
+          'Portals like Poki or CrazyGames host thousands of games from many developers. Ceptile Games is a small studio catalog: every title is our own, every game is free and ad-supported inside the game, and this catalog site shows ads through Google AdSense and measures aggregate traffic with Google Tag Manager and Google Analytics — nothing else.',
       },
       {
         question: 'How can I contact Ceptile Games?',

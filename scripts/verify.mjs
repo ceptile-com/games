@@ -1622,7 +1622,7 @@ try {
           'ceptile-games:saved',
           'Cloudflare',
           'Effective date',
-          'Version 1.1',
+          'Version 1.2',
           'Your privacy rights',
           'Children’s privacy',
           'Changes to this policy',
@@ -1887,6 +1887,33 @@ try {
       fail('AdSense script missing from home');
     }
     if (!homeHtml.includes('name="google-adsense-account"')) fail('google-adsense-account meta missing');
+    for (const pathname of [
+      '/',
+      '/games/',
+      '/games/planet/',
+      '/privacy/',
+      '/terms/',
+      '/contact/',
+      '/404.html',
+      '/400/',
+      '/offline/',
+      '/styleguide/',
+      '/hi/',
+      '/ar/games/planet/',
+    ]) {
+      const html = await (await fetch(`${BASE}${pathname}`)).text();
+      const gtm = (html.match(/gtm\.js\?id=GTM-5FJQNH8J/g) ?? []).length;
+      if (gtm !== 1) fail(`Google Tag Manager tag count on ${pathname}: ${gtm}`);
+      if (!html.includes('/gtm-init.js')) fail(`gtm-init.js missing on ${pathname}`);
+    }
+    const gtmInit = await (await fetch(`${BASE}/gtm-init.js`)).text();
+    if (!gtmInit.includes('dataLayer') || !gtmInit.includes('gtag')) {
+      fail('gtm-init.js does not initialise dataLayer/gtag');
+    }
+    const privacyHtml = await (await fetch(`${BASE}/privacy/`)).text();
+    for (const token of ['Google Tag Manager', 'Google Analytics', 'Version 1.2', 'GTM-5FJQNH8J']) {
+      if (!privacyHtml.includes(token)) fail(`privacy policy missing ${token}`);
+    }
     for (const pathname of ['/hi/', '/games/', '/games/planet/', '/free-online-games/', '/faq/']) {
       const html = await (await fetch(`${BASE}${pathname}`)).text();
       if (!html.includes('adsbygoogle.js')) fail(`AdSense script missing on ${pathname}`);
@@ -1929,6 +1956,9 @@ try {
       'https://pagead2.googlesyndication.com',
       'https://*.adtrafficquality.google',
       'https://fundingchoicesmessages.google.com',
+      'https://*.googletagmanager.com',
+      'https://*.google-analytics.com',
+      'https://*.analytics.google.com',
       "style-src 'self' 'unsafe-inline'",
     ]) {
       if (!headersTxt.includes(token)) fail(`_headers CSP missing ${token}`);

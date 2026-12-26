@@ -25,7 +25,7 @@ export const es: LocalizedPage = {
     { title: 'Sin cuenta', text: 'No hay que registrarse. Las partidas guardadas se quedan en tu propio navegador.' },
     {
       title: 'Privacidad por defecto',
-      text: 'Este sitio no usa cookies, no mide con analítica ni carga scripts de terceros.',
+      text: 'Este sitio muestra anuncios de Google AdSense y mide el tráfico agregado con Google Tag Manager y Google Analytics.',
     },
   ],
   guideHeading: '¿Qué son los juegos en línea gratis?',

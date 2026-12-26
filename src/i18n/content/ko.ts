@@ -25,7 +25,7 @@ export const ko: LocalizedPage = {
     { title: '계정 필요 없음', text: '가입할 것이 없습니다. 저장 데이터는 내 브라우저에 남습니다.' },
     {
       title: '기본부터 개인정보 보호',
-      text: '이 사이트는 쿠키를 쓰지 않고, 분석 도구를 실행하지 않으며, 제3자 스크립트를 불러오지 않습니다.',
+      text: '이 사이트는 Google AdSense 광고를 표시하고 Google Tag Manager와 Google Analytics로 집계 트래픽을 측정합니다.',
     },
   ],
   guideHeading: '무료 온라인 게임이란?',

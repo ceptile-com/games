@@ -10,7 +10,7 @@ export const extrasB: Record<string, LocaleExtras> = {
       lead: 'Die komplette Online-Spiele-Liste: jedes kostenlose Spiel im Katalog. Läuft im Browser, kein Download und kein Login.',
       intro: [
         'Jeder Titel von Ceptile Games ist ein Browserspiel, das du kostenlos spielst. Öffne die Seite, drücke auf Spielen und das Spiel läuft in einem Tab – auf Laptop, Smartphone, Tablet oder Chromebook.',
-        'Die Spiele werden durch Werbung im Spiel finanziert; diese Website setzt keine Cookies, nutzt kein Analytics und lädt keine Skripte von Drittanbietern.',
+        'Die Spiele werden durch Werbung im Spiel finanziert; diese Website zeigt Anzeigen von Google AdSense und misst aggregierten Traffic mit Google Tag Manager und Google Analytics.',
       ],
       faqHeading: 'Fragen zum Katalog',
       faq: [
@@ -64,7 +64,7 @@ export const extrasB: Record<string, LocaleExtras> = {
       lead: 'A lista completa de jogos online: todos os jogos grátis do catálogo. Rodam no navegador, sem download e sem login.',
       intro: [
         'Todos os títulos da Ceptile Games são jogos de navegador que você joga de graça. Abra a página, aperte Jogar e o jogo roda em uma aba — no notebook, celular, tablet ou Chromebook.',
-        'Os jogos são financiados por anúncios mostrados dentro do jogo; este site não usa cookies, não roda analytics e não carrega scripts de terceiros.',
+        'Os jogos são financiados por anúncios mostrados dentro do jogo; este site exibe anúncios do Google AdSense e usa Google Tag Manager e Google Analytics para medir o tráfego agregado.',
       ],
       faqHeading: 'Perguntas sobre o catálogo',
       faq: [
@@ -118,7 +118,7 @@ export const extrasB: Record<string, LocaleExtras> = {
       lead: '전체 온라인 게임 목록: 카탈로그의 모든 무료 게임. 브라우저에서 실행되며 다운로드와 로그인이 필요 없습니다.',
       intro: [
         'Ceptile Games의 모든 타이틀은 무료로 즐길 수 있는 브라우저 게임입니다. 페이지를 열고 Play를 누르면 노트북, 휴대폰, 태블릿, Chromebook의 탭에서 게임이 시작됩니다.',
-        '게임은 게임 내 광고로 운영됩니다. 이 사이트는 쿠키를 쓰지 않고, 분석 도구도, 제3자 스크립트도 없습니다.',
+        '게임은 게임 내 광고로 운영됩니다. 이 사이트는 Google AdSense 광고를 표시하고 Google Tag Manager와 Google Analytics로 집계 트래픽을 측정합니다.',
       ],
       faqHeading: '카탈로그 질문',
       faq: [
@@ -172,7 +172,7 @@ export const extrasB: Record<string, LocaleExtras> = {
       lead: 'L’elenco completo dei giochi online: tutti i giochi gratuiti del catalogo. Funzionano nel browser, senza download e senza login.',
       intro: [
         'Ogni titolo di Ceptile Games è un gioco per browser gratuito. Apri la pagina, premi Gioca e il gioco parte in una scheda, su laptop, telefono, tablet o Chromebook.',
-        'I giochi sono finanziati dalla pubblicità mostrata nel gioco; questo sito non usa cookie, non esegue analytics e non carica script di terze parti.',
+        'I giochi sono finanziati dalla pubblicità mostrata nel gioco; questo sito mostra annunci con Google AdSense e usa Google Tag Manager e Google Analytics per misurare il traffico aggregato.',
       ],
       faqHeading: 'Domande sul catalogo',
       faq: [

@@ -59,7 +59,7 @@ Ceptile Games is **not** trying to be a 1,000-game portal. It is a **branded cat
 
 ## Where Ceptile Games is already better
 
-1. **Speed.** Static HTML from Cloudflare's edge: ~7.7 KB gzipped HTML, ~7.3 KB CSS, ~1.1 KB JS, two self-hosted fonts, one AVIF image. No framework runtime, no third-party requests on the catalog.
+1. **Speed.** Static HTML from Cloudflare's edge: ~7.7 KB gzipped HTML, ~7.3 KB CSS, ~1.1 KB JS, two self-hosted fonts, one AVIF image. No framework runtime; the only third-party requests are Google AdSense and Google Tag Manager/Google Analytics.
 2. **No accounts, no trackers, and no ad tech on the catalog.** The games are ad-funded like the portals', but the hub that indexes them carries no ad code, no consent banners and no trackers, so it stays as fast and private as a static brochure — a real differentiator to state on every page. Every game page also states plainly that the game is ad-supported and points to the game's own privacy policy for its ad partners.
 3. **Security.** Strict CSP with no inline script or style, HSTS, COOP/CORP, Permissions-Policy, no cookies, no external requests. None of the mega portals can ship this because of ad tech.
 4. **Structured data and AI discoverability.** `VideoGame`, `ItemList`, `FAQPage`, `BreadcrumbList`, `Organization`, `WebSite`, plus `llms.txt` and a plain-language feed. Competitors are thin here.

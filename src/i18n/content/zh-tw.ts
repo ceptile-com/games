@@ -25,7 +25,7 @@ export const zhTw: LocalizedPage = {
     { title: '無需帳號', text: '沒有任何註冊步驟。遊戲進度保存在你自己的瀏覽器中。' },
     {
       title: '預設保護隱私',
-      text: '本站不使用 Cookie、不執行分析工具，也不載入任何第三方指令碼。',
+      text: '本站顯示 Google AdSense 廣告，並使用 Google Tag Manager 和 Google Analytics 衡量彙總流量。',
     },
   ],
   guideHeading: '什麼是免費線上遊戲？',

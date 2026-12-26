@@ -30,8 +30,8 @@ const practices = [
     text: 'This site and our games ship as static files served from Cloudflare\u2019s edge network. There is no application server of ours in the request path to slow down or fall over.',
   },
   {
-    title: 'Ads by Google, no analytics',
-    text: 'Pages load one third-party script — Google AdSense — for advertising. We run no analytics of our own, no social embeds and no external font CDNs.',
+    title: 'Ads by Google, analytics via GTM',
+    text: 'Pages load Google AdSense for advertising plus Google Tag Manager with Google Analytics for aggregate traffic measurement. We run no first-party analytics, no social embeds and no external font CDNs.',
   },
   {
     title: 'Locked down by default',
@@ -148,7 +148,7 @@ const jsonLd = [
         </p>
         <p class="max-w-[68ch] text-body text-ink-muted">
           The catalog website you are reading is different: it is a lightweight static site that
-          shows ads through Google AdSense and runs no analytics of its own. It is built to load
+          shows ads through Google AdSense and measures aggregate traffic with Google Tag Manager and Google Analytics. It is built to load
           quickly and to tell you what a game is before you press Play.
         </p>
         <p class="max-w-[68ch] text-body text-ink-muted">
